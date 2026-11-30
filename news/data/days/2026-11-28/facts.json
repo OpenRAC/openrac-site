@@ -1,0 +1,731 @@
+{
+ "format": 1,
+ "date": "2026-11-28",
+ "totals": {
+  "commits": 45,
+  "pullRequestsMerged": 14,
+  "pullRequestsOpened": 24,
+  "contributors": 8
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "6689079601bdd95be16075608b669272762fed76",
+       "title": "chore(import): move rac3-decomp to 6ea1aaa9 (#1023)",
+       "author": "Veradictus",
+       "date": "2026-11-28T21:51:21Z"
+      },
+      {
+       "sha": "243b97e9e05b55d5457e680810cd15781cacb96a",
+       "title": "fix(rac2): the follow camera follows a ride mod's hero down after a jump (#1022)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T19:05:00Z"
+      },
+      {
+       "sha": "726c06d161aa65e0e20995509e0a766a7fd25fb9",
+       "title": "feat: Files place, shortcuts in Controls and Settings tabs (#1020)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T16:08:12Z"
+      },
+      {
+       "sha": "51214128e823ecf3132272aea3d656d9f5a4d954",
+       "title": "fix: keep HUD text whole and stretch ship HUD with HUD Edges (#1017)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T14:56:04Z"
+      },
+      {
+       "sha": "65477c7e9857a1a60f7a58fdad58fbc24ad79360",
+       "title": "fix: smooth the rac1 text frame corners and the boot/legal pictures (#1016)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T14:48:05Z"
+      },
+      {
+       "sha": "5a74ff8d0f4d888c6759f8477e58bb64a3536fe0",
+       "title": "fix(menu): handle the texture pack key row in the menu item switches (#1015)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T11:28:07Z"
+      },
+      {
+       "sha": "7b022a07cfde224c71bb7d0fc065ca1399023003",
+       "title": "feat(textures): load PCSX2 pack pictures in the background, with optional precache (#1013)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T10:04:31Z"
+      },
+      {
+       "sha": "8f1aa141af4f4f3899cf7641442ac478934faf1d",
+       "title": "feat(menu): let the texture pack key be changed in the Developer tab (#1010)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T08:48:45Z"
+      },
+      {
+       "sha": "fc15f9c550b0073fa090bf30cfbd8477e65e7046",
+       "title": "fix(renderer): keep a line of HUD text whole when the HUD goes to the edges (#1011)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T08:24:14Z"
+      },
+      {
+       "sha": "e585c8a2f7fbee1bfc0b432b8af63f8813262c86",
+       "title": "feat(menu): make the texture pack switch a Developer tab toggle (#1009)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T08:00:19Z"
+      },
+      {
+       "sha": "d7c15aa61c7e28c980d154b895db732ccbc1476d",
+       "title": "feat(sdk): work the SDK version out from releases; patch = dev, minor = stable (#1003)",
+       "author": "nickyyOO",
+       "date": "2026-11-28T07:42:21Z"
+      },
+      {
+       "sha": "dd2ca260ddb4e74815b0ce3d4a7f960d98d4458a",
+       "title": "chore(import): move rac3-decomp to feb37067, refresh HANDOFF (#992)",
+       "author": "Veradictus",
+       "date": "2026-11-28T07:41:28Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "0ff0e0bdfd69d989a94b4fabdb8ccdcd693d933b",
+       "title": "Merge pull request #1014 from OpenRAC/release/dev",
+       "author": "nickyyOO",
+       "date": "2026-11-28T22:06:49Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 13,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 992,
+      "title": "chore(import): move rac3-decomp to feb37067, refresh HANDOFF",
+      "author": "Veradictus",
+      "untrustedBody": "Moves rac3-decomp from ca6d5e77 to feb37067: the end of the 2026-11-26/27 matching run (5c6b7700), then rac3-decomp #166 (eight functions matched across level rendering, multiplayer, frontbin and boot_elf, by another contributor) and #165. PAL is at 16,311 of 16,590 functions, NTSC-U at 15,713 of 16,582, and every program builds byte for byte. About 210 newly matched functions, file cuts, a few functions back to INCLUDE_ASM, and refreshed cross-file declarations. Also refreshes docs/HANDOFF.md. develop is merged in.\n\n## Fixes the pin needed (found by building with the discs)\n\nCI has no disc, so hostgen's signature checks only run on a machine that has one (HANDOFF section 4).\n\n- `fix(rac3)`: the decomp now declares `func_L01_003415F8` as `void` (in `L01_004E8EE0.c`). It actually returns `$s2`, and `func_L01_00341910`, which is still translated from its assembly, tests `$v0` after the call. It now has an `int (int)` entry in rac3-pal's `asm` `signatures`. The 14 entries whose functions ",
+      "mergedAt": "2026-11-28T07:52:51Z"
+     },
+     {
+      "number": 1003,
+      "title": "feat(sdk): work the SDK version out from releases; patch = dev, minor = stable",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the SDK version sat in 6 files, was bumped by hand, and two PRs could both take the same minor.\n\nAfter:\n- The version lives only in `openrac_mod.h`. CMake and the launcher read it from there, and `sdk/VERSION` is gone.\n- `bump_api.py` works out the open minor from the last stable `sdk-v1.M.0` tag. Every PR that adds something joins the same minor.\n- A push to master publishes a dev SDK `1.M.P` when the archive changed. A `launcher-v*` tag publishes the stable `1.(M+1).0` when the interface grew.\n- Minor notes live in `sdk/changes/1.<minor>/` instead of the header comment.\n- The docs (MOD_API.md, MODS.md, the SDK README, RELEASING.md, the packaging guide) describe dev and stable SDKs.\n- The interface stays 1.x, so every existing mod keeps loading.\n\nTested: SDK tool tests pass. `bump_api.py --check`, `gen_api_lock.py --check` and `gen_reference.py --check` pass. Release runs were tried on a copy with the real `sdk-v1.42.0` tag: dev gives 1.42.1, a new call gives dev 1.42.2 and st",
+      "mergedAt": "2026-11-28T07:54:48Z"
+     },
+     {
+      "number": 1009,
+      "title": "feat(menu): make the texture pack switch a Developer tab toggle",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before**\nThe texture pack was hidden and shown with Ctrl+F2.\n\n**After**\n\"Texture pack\" is a switch in the Developer tab (Tools). It shows only when a pack is in use. The hotkey is gone.\n\n**How**\nNew menu entry that calls texture_pack::set_shown. Docs updated.\n\n**Tested**\nmenu_catalog test. Not built or run in the game",
+      "mergedAt": "2026-11-28T08:10:15Z"
+     },
+     {
+      "number": 1010,
+      "title": "feat(menu): let the texture pack key be changed in the Developer tab",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before**\nThe texture pack key (Ctrl+F2) was fixed.\n\n**After**\n\"Texture pack key\" in the Developer tab (Tools) sets the key, like \"Open the menu\". Ctrl+F2 stays the default. Saved as `texture_pack_key`.\n\n**How**\nNew setting, a capture panel in the menu and a key check in the window's key handler. Docs updated.\n\n**Tested**\nmenu_catalog test. The rest is not built or run in the game",
+      "mergedAt": "2026-11-28T08:58:53Z"
+     },
+     {
+      "number": 1011,
+      "title": "fix: keep hoverbike tutorial text whole with HUD Edges",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: In rac2 hoverbike races with HUD: Edges, the \"Hoverbike Controls\" box text came apart (\"H  overbike Contro  ls:\").\n\nAfter: The text stays in one piece.\n\nHow: In the stretched race HUD each glyph moved out by its own place. Glyphs of one line now move together, by where the line is. Only the renderer changes.\n\nTested: Barlow race start in the container, before and after pictures. Not tested: other races and games, device",
+      "mergedAt": "2026-11-28T08:35:03Z"
+     },
+     {
+      "number": 1013,
+      "title": "feat(textures): load PCSX2 pack pictures in the background, with optional precache",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** A PCSX2 pack's PNGs were decoded on the game thread the first time a texture showed. The 512 MB cache is small for big packs, so a rac1 pack with ~900 textures of 2048 px or more stuttered in fights.\n\n**After:** A picture the cache lacks is read on another thread. The original shows until it is ready, then the texture is made again. This is on by default (`pcsx2_pack_background`). `pcsx2_pack_precache` (off by default) reads the pack at the start, smallest files first, into a bigger cache (2 GB, 512 MB on Android). Both are also in the Developer tab.\n\n**How:** `pcsx2_pack` has a loader thread. `replace*` take an optional `pending` flag; without it they read at once as before. `TexturePool` and the effect textures make waiting textures again when `ready_version()` changes (at most every 50 ms). Level loading stays synchronous.\n\n**Tested:** `renderer_texture` (new background and 2D image cases), `settings`, `menu_catalog`, conventions and layering checks. Not tested: a full g",
+      "mergedAt": "2026-11-28T10:20:32Z"
+     },
+     {
+      "number": 1014,
+      "title": "chore(release): dev build 2026-11-28",
+      "author": "github-actions[bot]",
+      "untrustedBody": "Develop at 51214128e: 14 changes since master.\n\n## New\n\n- feat(textures): load PCSX2 pack pictures in the background, with optional precache (#1013)\n- feat(menu): let the texture pack key be changed in the Developer tab (#1010)\n- feat(menu): make the texture pack switch a Developer tab toggle (#1009)\n- feat(sdk): work the SDK version out from releases; patch = dev, minor = stable (#1003)\n\n## Fixes\n\n- fix: keep HUD text whole and stretch ship HUD with HUD Edges (#1017)\n- fix: smooth the rac1 text frame corners and the boot/legal pictures (#1016)\n- fix(menu): handle the texture pack key row in the menu item switches (#1015)\n- fix(renderer): keep a line of HUD text whole when the HUD goes to the edges (#1011)\n- fix(renderer): draw a panel's mobys into the panel itself (#1006)\n- fix(renderer): keep the near plane for effect quads drawn with depth clamp (#1004)\n- fix(hostgen): rename play query bodies with their file's own release names (#1005)\n- fix(rac2-pal): compute the animation step wi",
+      "mergedAt": "2026-11-28T23:36:14Z"
+     },
+     {
+      "number": 1015,
+      "title": "fix(menu): handle the texture pack key row in the menu item switches",
+      "author": "nickyyOO",
+      "untrustedBody": "Before\n\ndevelop does not build: the texture pack key row (#1010) has no case in the two switches of menu_items.cpp (-Wswitch).\n\nAfter\n\nThe row is handled in both switches. Its panel is drawn by menu_controls.cpp.\n\nHow\n\nTwo 4-line cases in menu_items.cpp.\n\nTested\n\n- menu_items.cpp compiles with -Wswitch\n- menu_catalog_test passes\n- conventions check (clang-format 21.1.8) is clean\n- Not run: full game build (no disc, deps blocked here)",
+      "mergedAt": "2026-11-28T11:38:57Z"
+     },
+     {
+      "number": 1016,
+      "title": "fix: smooth the rac1 text frame corners and the boot/legal pictures",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the rac1 subtitle box had stair-stepped corners, and the legal screens (rac1 and rac2) were scaled blocky.\nAfter: the box has round corners, and both legal screens scale smoothly.\n\nHow:\n- The subtitle box is 7 flat bars; when the renderer sees that exact pattern it draws one rounded rectangle instead.\n- The rac1 boot picture is one native picture now (was 4 bands), so a texture pack can replace it: texture_packs/<game id>/ec53363c738feda6.png.\n- Native pictures and rac2's snapshot pictures are magnified with a Catmull-Rom filter.\n\nTested: renderer_gif (new corner test), renderer_shader_vulkan; rac1 and rac2 legal screens checked in a container run.\nNot tested: the rounded box in a live subtitle (could not trigger one in the container), and whether rac2 has the same box. rac2's legal text is baked into a picture without a texture hash, so it can not be replaced by a pack yet.",
+      "mergedAt": "2026-11-28T15:13:01Z"
+     },
+     {
+      "number": 1017,
+      "title": "fix: keep HUD text whole and stretch ship HUD with HUD Edges",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: With HUD: Edges in rac2, the text of race boxes came apart (\"H  overbike Contro  ls:\") and the ship missions' HUD stayed in the 4:3 area.\n\nAfter: A line of text stays in one piece. The ship HUD goes out to the sides like the race HUD.\n\nHow: Glyphs of one line move together in the stretched HUD. The ship HUD wrappers use the same stretch as the race HUD. Renderer and rac2 host only.\n\nTested: Barlow race start and Feltzin mission (NTSC) in the container, before and after pictures. Not tested: race results and race select screens, PAL, v2, device",
+      "mergedAt": "2026-11-28T15:25:13Z"
+     },
+     {
+      "number": 1020,
+      "title": "feat: Files place, shortcuts in Controls and Settings tabs",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** folders opened from buttons scattered over many pages; shortcut keys were fixed (F12 clashed with Steam); Settings was one long page; some settings did not save or were not checked.\n\n**After:**\n- One Files place: the game menu's Files tab and the launcher's Settings > Files list every folder OpenRAC keeps files in, with file counts. No other open-folder buttons. Toasts that save a file point to Files.\n- PC screenshots go to the data folder (screenshots/), as on Android.\n- Every shortcut is rebindable in Controls, in the game and in the launcher (two keys each, Ctrl/Shift/Alt, clash marks, reset).\n- Settings has tabs, the same on desktop and Android: General, Games, Controls, Files, Updates, Advanced.\n- Controls caps and buttons line up (40 px desktop, 44 px Android).\n- Fixes: mod update switches now save; folder fields are checked (full path, a folder); Discord application ID is checked; folder links are percent-encoded (spaces, #, non-ASCII), native paths on Windows; full ",
+      "mergedAt": "2026-11-28T16:21:20Z"
+     },
+     {
+      "number": 1022,
+      "title": "fix(rac2): the follow camera follows a ride mod's hero down after a jump",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: with a ride mod (RAC-Board) in Going Commando, the camera kept its height after Ratchet jumped off a ramp, so it drifted away above him.\n\nAfter: hero_set_pose also sets \"past the top of the jump\" (hero +0x49E) and the frames to landing (+0x4AE), as the rac1 pose does. The camera then follows him down as in the game's own jumps.\n\nTested: rac2 PAL Maktar ride in the container (no crash).",
+      "mergedAt": "2026-11-28T19:17:36Z"
+     },
+     {
+      "number": 1023,
+      "title": "chore(import): move rac3-decomp to 6ea1aaa9",
+      "author": "Veradictus",
+      "untrustedBody": "Moves rac3-decomp from feb37067 to 6ea1aaa9: waves 13 and 14, rac3-decomp #166 to #169, func_L01_004AB048's 0xD8 copies split off as func_L04_004BA9F8 (a catalogue row of its own; func_L04_004BAA20 is no longer a row), the level 39 fixes and incremental decomp builds. PAL is at 16,398 of 16,592 functions, NTSC-U at 15,797. The last commit, 6ea1aaa9, is the fix below that this pin needed.\n\n## Fixes the pin needed (found by building with the discs)\n\nCI has no disc, so hostgen's signature and source checks only run on a machine that has one (HANDOFF section 4).\n\n- **rac3-decomp 6ea1aaa9** (pushed to its master): `func_L01_00394AF0` (#168) declares `func_L01_003303B8` and `func_L01_00446780` at block scope with their float arguments in other positions than the file-scope declarations further down `src/levels/shared/L01_00391F98.c`. The EE's EABI passes both orders in the same registers, so SN's compiler accepts it, but Clang rejects it as conflicting types, so hostgen could not read the fi",
+      "mergedAt": "2026-11-28T22:02:05Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 1007,
+      "title": "fix(rac2): follow the save in play, so the mods' save data comes back",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "## What\n\nGoing Commando's play host had no `save_slot_current`, so `openrac_api.save_slot_current` always said -1 on Going Commando.\n\nThe mods' loader (`mods.cpp`, `follow_saves`) hands a save's mod data (interface 1.16, `<save>.moddata`) to the mods only when the game plays that save's slot. On Going Commando, a mod's data was written beside each save but never handed back when the save was loaded. The next save, with nothing set since, then removed the file. So a mod's state kept there was lost on every reload. Two mods hit this:\n\n- the item randomizer: its bought vendor slots were back in the shop after a reload;\n- ArchipelagoRAC2: its whole journal (checks, received items, the seed it's bound to) was gone after a reload.\n\nThis adds `save_slot_current` to `port/game/rac2/host/play.c`, the same as Ratchet & Clank's in `rac1/host/play.c`:\n\n- it reports the slot of the save the game was loaded from or last saved to (`lib/mc.c`'s `openrac_game_save_in_use`);\n- only while the game in pro"
+     },
+     {
+      "number": 1008,
+      "title": "feat(rac2): expose Moby_ItemRewardTrigger_Update hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "## What\n\nThis exposes Going Commando's reward trigger, `item_reward_trigger_update`, as the hook point `rac2.moby.item_reward_trigger.update`, `void(u32)` (the moby), on all three discs:\n\n| Disc | Function |\n|---|---|\n| NTSC-U v1.01 | `func_003334B0` |\n| PAL | `func_00335118` |\n| NTSC-U v2.00 | `func_003342A8` |\n\n## Why\n\nThis trigger runs the story and reward scenes that put a planet on the ship's map. At its first update it deletes itself, without playing, when its planet is on the map already:\n\n```c\nif ((p->item != -1 && g_map_visited_flags[p->item] != 0) || ...) { moby_mark_spawned(m); break; }\n```\n\nA randomizer that hands out coordinates itself, such as the item randomizer's Shuffle coordinates or ArchipelagoRAC2, then loses that scene and its reward whenever the player already has the planet. For example, Oozla's end-of-store scene never plays when Maktar Nebula is a starting planet.\n\nAPRac2 on PCSX2 avoids this by patching the starmap to read the planet list instead of the per-pl"
+     },
+     {
+      "number": 1009,
+      "title": "feat(menu): make the texture pack switch a Developer tab toggle",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before**\nThe texture pack was hidden and shown with Ctrl+F2.\n\n**After**\n\"Texture pack\" is a switch in the Developer tab (Tools). It shows only when a pack is in use. The hotkey is gone.\n\n**How**\nNew menu entry that calls texture_pack::set_shown. Docs updated.\n\n**Tested**\nmenu_catalog test. Not built or run in the game",
+      "mergedAt": "2026-11-28T08:10:15Z"
+     },
+     {
+      "number": 1010,
+      "title": "feat(menu): let the texture pack key be changed in the Developer tab",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before**\nThe texture pack key (Ctrl+F2) was fixed.\n\n**After**\n\"Texture pack key\" in the Developer tab (Tools) sets the key, like \"Open the menu\". Ctrl+F2 stays the default. Saved as `texture_pack_key`.\n\n**How**\nNew setting, a capture panel in the menu and a key check in the window's key handler. Docs updated.\n\n**Tested**\nmenu_catalog test. The rest is not built or run in the game",
+      "mergedAt": "2026-11-28T08:58:53Z"
+     },
+     {
+      "number": 1011,
+      "title": "fix: keep hoverbike tutorial text whole with HUD Edges",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: In rac2 hoverbike races with HUD: Edges, the \"Hoverbike Controls\" box text came apart (\"H  overbike Contro  ls:\").\n\nAfter: The text stays in one piece.\n\nHow: In the stretched race HUD each glyph moved out by its own place. Glyphs of one line now move together, by where the line is. Only the renderer changes.\n\nTested: Barlow race start in the container, before and after pictures. Not tested: other races and games, device",
+      "mergedAt": "2026-11-28T08:35:03Z"
+     },
+     {
+      "number": 1012,
+      "title": "feat: show how much OpenRAC checked each mod in the launcher",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the launcher showed no sign of how much a mod was checked, and a native update that could reach more went in by itself.\n\nAfter: labels on My mods, the install screen and a mod's Safety part; \"Before you install mods\" once on the Mods tab; a Checked by OpenRAC only filter. A Not checked mod that runs code needs \"I trust <author>\" (once per author; index_apply refuses it too). A native update that can reach more waits for a click. Held mods are not offered. community.json is read beside index.json; readme and changelogs come from details-<id>.json when its SHA-256 matches.\n\nHow: core index.rs, resolver.rs, mod_updates.rs, config.rs; TrustLabel.svelte, ModsIntro.svelte, lib/modTrust.svelte.ts.\n\nTested: cargo test (the 2 failures need decomp files the container lacks, same on develop), clippy, yarn verify, yarn test:android, desktop and Android view.",
+      "mergedAt": "2026-11-29T11:38:11Z"
+     },
+     {
+      "number": 1013,
+      "title": "feat(textures): load PCSX2 pack pictures in the background, with optional precache",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** A PCSX2 pack's PNGs were decoded on the game thread the first time a texture showed. The 512 MB cache is small for big packs, so a rac1 pack with ~900 textures of 2048 px or more stuttered in fights.\n\n**After:** A picture the cache lacks is read on another thread. The original shows until it is ready, then the texture is made again. This is on by default (`pcsx2_pack_background`). `pcsx2_pack_precache` (off by default) reads the pack at the start, smallest files first, into a bigger cache (2 GB, 512 MB on Android). Both are also in the Developer tab.\n\n**How:** `pcsx2_pack` has a loader thread. `replace*` take an optional `pending` flag; without it they read at once as before. `TexturePool` and the effect textures make waiting textures again when `ready_version()` changes (at most every 50 ms). Level loading stays synchronous.\n\n**Tested:** `renderer_texture` (new background and 2D image cases), `settings`, `menu_catalog`, conventions and layering checks. Not tested: a full g",
+      "mergedAt": "2026-11-28T10:20:32Z"
+     },
+     {
+      "number": 1014,
+      "title": "chore(release): dev build 2026-11-28",
+      "author": "github-actions[bot]",
+      "untrustedBody": "Develop at 51214128e: 14 changes since master.\n\n## New\n\n- feat(textures): load PCSX2 pack pictures in the background, with optional precache (#1013)\n- feat(menu): let the texture pack key be changed in the Developer tab (#1010)\n- feat(menu): make the texture pack switch a Developer tab toggle (#1009)\n- feat(sdk): work the SDK version out from releases; patch = dev, minor = stable (#1003)\n\n## Fixes\n\n- fix: keep HUD text whole and stretch ship HUD with HUD Edges (#1017)\n- fix: smooth the rac1 text frame corners and the boot/legal pictures (#1016)\n- fix(menu): handle the texture pack key row in the menu item switches (#1015)\n- fix(renderer): keep a line of HUD text whole when the HUD goes to the edges (#1011)\n- fix(renderer): draw a panel's mobys into the panel itself (#1006)\n- fix(renderer): keep the near plane for effect quads drawn with depth clamp (#1004)\n- fix(hostgen): rename play query bodies with their file's own release names (#1005)\n- fix(rac2-pal): compute the animation step wi",
+      "mergedAt": "2026-11-28T23:36:14Z"
+     },
+     {
+      "number": 1015,
+      "title": "fix(menu): handle the texture pack key row in the menu item switches",
+      "author": "nickyyOO",
+      "untrustedBody": "Before\n\ndevelop does not build: the texture pack key row (#1010) has no case in the two switches of menu_items.cpp (-Wswitch).\n\nAfter\n\nThe row is handled in both switches. Its panel is drawn by menu_controls.cpp.\n\nHow\n\nTwo 4-line cases in menu_items.cpp.\n\nTested\n\n- menu_items.cpp compiles with -Wswitch\n- menu_catalog_test passes\n- conventions check (clang-format 21.1.8) is clean\n- Not run: full game build (no disc, deps blocked here)",
+      "mergedAt": "2026-11-28T11:38:57Z"
+     },
+     {
+      "number": 1016,
+      "title": "fix: smooth the rac1 text frame corners and the boot/legal pictures",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the rac1 subtitle box had stair-stepped corners, and the legal screens (rac1 and rac2) were scaled blocky.\nAfter: the box has round corners, and both legal screens scale smoothly.\n\nHow:\n- The subtitle box is 7 flat bars; when the renderer sees that exact pattern it draws one rounded rectangle instead.\n- The rac1 boot picture is one native picture now (was 4 bands), so a texture pack can replace it: texture_packs/<game id>/ec53363c738feda6.png.\n- Native pictures and rac2's snapshot pictures are magnified with a Catmull-Rom filter.\n\nTested: renderer_gif (new corner test), renderer_shader_vulkan; rac1 and rac2 legal screens checked in a container run.\nNot tested: the rounded box in a live subtitle (could not trigger one in the container), and whether rac2 has the same box. rac2's legal text is baked into a picture without a texture hash, so it can not be replaced by a pack yet.",
+      "mergedAt": "2026-11-28T15:13:01Z"
+     },
+     {
+      "number": 1017,
+      "title": "fix: keep HUD text whole and stretch ship HUD with HUD Edges",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: With HUD: Edges in rac2, the text of race boxes came apart (\"H  overbike Contro  ls:\") and the ship missions' HUD stayed in the 4:3 area.\n\nAfter: A line of text stays in one piece. The ship HUD goes out to the sides like the race HUD.\n\nHow: Glyphs of one line move together in the stretched HUD. The ship HUD wrappers use the same stretch as the race HUD. Renderer and rac2 host only.\n\nTested: Barlow race start and Feltzin mission (NTSC) in the container, before and after pictures. Not tested: race results and race select screens, PAL, v2, device",
+      "mergedAt": "2026-11-28T15:25:13Z"
+     },
+     {
+      "number": 1018,
+      "title": "feat: play shared maps straight from OpenRAC",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\nA shared map from OpenRAC Editor could only be opened in the editor. Playing it needed the editor, a project and the editor-runtime mod.\n\n## After\nThe launcher's Mods tab adds a `.openrac-map` in about a second and the map plays at once, with no editor, no download and no extra mod. The map carries no disc bytes: it holds only the maker's own bytes and rebuilds each level file from the player's disc and extracted levels.\n\n## How\n- `launcher/core/src/maps.rs` + `wad.rs`: read map.json, check every source and file by sha256, rebuild the pack files (WAD packing byte for byte like the editor's) and install one pack for each disc.\n- The editor's cutscene and behaviour player is built into rac1 (`port/game/rac1/editor_runtime`), hidden from the mod list, on every rac1 disc.\n- Built-in mods get the play hooks. Their world calls run only on levels their pack has, so the game's own levels never call them. A listed mod can still take the moby gate from a built-in one.\n- Keyboard and mo",
+      "mergedAt": "2026-11-29T17:40:55Z"
+     },
+     {
+      "number": 1019,
+      "title": "fix(rac2): PAL animation step computes with the EE's floats",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before**\nPAL rac2 froze in Aranos Prison when Ratchet jumped on the rotating platform after the Clank part. The animation step ran on host floats: a zero rate became infinity, then NaN, and its loop never ended.\n\n**After**\nThe step computes with the EE's floats like NTSC.\n\n**How**\nThe `ps2_float` list named the step `game_FUN_002A0F68`, but hostgen matches `func_002A0F68`. `release_carry.py` now writes `func_<address>` and PAL's `hostgen.json` is updated.\n\n**Tested**\nhostgen without a disc: the generated step uses `openrac_ps2_*` and the \"no C here\" warning is gone. `test_release` passes. Not tested in the game: no PAL disc here"
+     },
+     {
+      "number": 1020,
+      "title": "feat: Files place, shortcuts in Controls and Settings tabs",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** folders opened from buttons scattered over many pages; shortcut keys were fixed (F12 clashed with Steam); Settings was one long page; some settings did not save or were not checked.\n\n**After:**\n- One Files place: the game menu's Files tab and the launcher's Settings > Files list every folder OpenRAC keeps files in, with file counts. No other open-folder buttons. Toasts that save a file point to Files.\n- PC screenshots go to the data folder (screenshots/), as on Android.\n- Every shortcut is rebindable in Controls, in the game and in the launcher (two keys each, Ctrl/Shift/Alt, clash marks, reset).\n- Settings has tabs, the same on desktop and Android: General, Games, Controls, Files, Updates, Advanced.\n- Controls caps and buttons line up (40 px desktop, 44 px Android).\n- Fixes: mod update switches now save; folder fields are checked (full path, a folder); Discord application ID is checked; folder links are percent-encoded (spaces, #, non-ASCII), native paths on Windows; full ",
+      "mergedAt": "2026-11-28T16:21:20Z"
+     },
+     {
+      "number": 1021,
+      "title": "fix(sdk): a second built-in mod keeps the first one's hooks",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: mods built into the program share the SDK's statics. When a second built-in mod loaded, it let go of every hook the first one took. With editor-runtime built in beside keyboard-mouse, the follow camera hook then called a null replacement and the game crashed when a level's camera started (SIGSEGV at 0x10, around frame 900).\n\nAfter: built-in mods keep each other's hooks.\n\nHow: a new `detail::load_built_in` loads a built-in mod without letting go of an earlier load's hooks. `detail::load` (a mod in its own library) still does that first, then calls it. Both keyboard-mouse mods use the new one. A built-in editor-runtime must call it too.\n\nTested: SDK test `mod_hpp_test` with a new check (it segfaults with the old load). rac1 PAL in the container with editor-runtime built in: levels 1, 3 and 11 crashed at frame 902 before, and now run 2500 frames. Not tested: rac2 (one-line change), real mouse input, Windows, Android.",
+      "mergedAt": "2026-11-29T11:33:59Z"
+     },
+     {
+      "number": 1022,
+      "title": "fix(rac2): the follow camera follows a ride mod's hero down after a jump",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: with a ride mod (RAC-Board) in Going Commando, the camera kept its height after Ratchet jumped off a ramp, so it drifted away above him.\n\nAfter: hero_set_pose also sets \"past the top of the jump\" (hero +0x49E) and the frames to landing (+0x4AE), as the rac1 pose does. The camera then follows him down as in the game's own jumps.\n\nTested: rac2 PAL Maktar ride in the container (no crash).",
+      "mergedAt": "2026-11-28T19:17:36Z"
+     },
+     {
+      "number": 1023,
+      "title": "chore(import): move rac3-decomp to 6ea1aaa9",
+      "author": "Veradictus",
+      "untrustedBody": "Moves rac3-decomp from feb37067 to 6ea1aaa9: waves 13 and 14, rac3-decomp #166 to #169, func_L01_004AB048's 0xD8 copies split off as func_L04_004BA9F8 (a catalogue row of its own; func_L04_004BAA20 is no longer a row), the level 39 fixes and incremental decomp builds. PAL is at 16,398 of 16,592 functions, NTSC-U at 15,797. The last commit, 6ea1aaa9, is the fix below that this pin needed.\n\n## Fixes the pin needed (found by building with the discs)\n\nCI has no disc, so hostgen's signature and source checks only run on a machine that has one (HANDOFF section 4).\n\n- **rac3-decomp 6ea1aaa9** (pushed to its master): `func_L01_00394AF0` (#168) declares `func_L01_003303B8` and `func_L01_00446780` at block scope with their float arguments in other positions than the file-scope declarations further down `src/levels/shared/L01_00391F98.c`. The EE's EABI passes both orders in the same registers, so SN's compiler accepts it, but Clang rejects it as conflicting types, so hostgen could not read the fi",
+      "mergedAt": "2026-11-28T22:02:05Z"
+     },
+     {
+      "number": 1024,
+      "title": "test(enhanced): update Pokitaru's ocean inside the sky pass",
+      "author": "Lynder063",
+      "untrustedBody": "Before: in 1.1.0, landing on Pokitaru with Enhanced Graphics (Vulkan) stops the game: \"sky: dispatch binds an undeclared storage buffer or lacks matching access\". It came with #491 (stricter render graph); 1.0.2 has the ocean without that check. #731 already fixed it on develop, but no test covered it.\n\nAfter: effect_material_ocean_spectrum updates the ocean inside a \"sky\" colour pass, as floating objects do in the game. It fails without #731 and passes with it.\n\nHow: one block in effect_material_test.cpp, before the first ocean draw. No game code changes.\n\nTested: rac1 NTSC-U on Windows (RX 9070 XT, Vulkan). 1.1.0 crashes on Pokitaru with the level 11 bake; develop runs 1500 frames there with the ocean on. effect_material, effect_material_ocean and effect_material_ocean_spectrum pass; with #731's water_resources.cpp change undone the new check fails (\"transfer image access is outside the owning graph pass declaration\"). Conventions (clang-format 21.1.8) and layering checks are clean.\n",
+      "mergedAt": "2026-11-29T17:44:25Z"
+     },
+     {
+      "number": 1025,
+      "title": "fix(port): the Mirrored Levels cheat mirrors the world again",
+      "author": "Lynder063",
+      "untrustedBody": "Before: with \"Levels are mirrored\" on (Goodies, Cheats), only Ratchet's left and right controls swap. The world, Ratchet and his shadow are drawn as without the cheat.\n\nAfter: the world is drawn mirrored left and right, as on the PS2, with the controls the game already swaps.\n\nHow: the game reverses its camera's left row when the cheat is on (update_camera's cross product). The port built its view from forward and up only, so it lost that. The view now flips its side axis when the game's left row is reversed, blend_pose keeps the reversed left between ticks, and usable_view accepts a view with determinant -1.\n\nTested: rac1 NTSC-U on Windows (Vulkan, RX 9070 XT), Kerwan with the cheat flag set (OPENRAC_WRITE=60:15EDB4:1): the world is mirrored, no geometry missing. Cheat off: same picture as before. frontend_geometry (new check for a mirrored blend; the old \"mirrored view is refused\" check now expects it drawn), camera_debug, renderer_math and cull_coverage pass. Conventions and layerin",
+      "mergedAt": "2026-11-29T17:52:09Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [
+    {
+     "tag": "sdk-v1.42.1",
+     "name": "Mod SDK 1.42.1",
+     "publishedAt": "2026-11-28T23:37:58Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "Lynder063",
+    "nickyyOO",
+    "SavedbyBlood9",
+    "Veradictus"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "178ba5c83be7142cc75a60b0ca243a750bdb7fd5",
+       "title": "feat(us): match 7 NTSC-U level natives that waited on a flag line",
+       "author": "llesieur99",
+       "date": "2026-11-28T21:36:00Z"
+      },
+      {
+       "sha": "6ea1aaa9b7c80a0a511309c523fa03aaa4d051a2",
+       "title": "fix(levels): give func_L01_00394AF0's two clashing callee prototypes per-caller aliases",
+       "author": "Veradictus",
+       "date": "2026-11-28T21:10:51Z"
+      },
+      {
+       "sha": "e72dff03cd630a443c1495b05b59966800748182",
+       "title": "docs(nonmatching): func_L39_006BE7E0, wave 13c's closer draft under the line it needs",
+       "author": "llesieur99",
+       "date": "2026-11-28T19:53:25Z"
+      },
+      {
+       "sha": "398532a2d552085be4121900166d026a5fdd6d21",
+       "title": "chore(progress): carry func_0012F0B8 and level 39's new rows to NTSC-U; 16,398 PAL and 15,797 NTSC-U functions",
+       "author": "Veradictus",
+       "date": "2026-11-28T19:45:48Z"
+      },
+      {
+       "sha": "fa1ecf03cd901d119f9763f7d26f007c2c8be007",
+       "title": "feat(boot_elf): match func_0012F0B8; func_L39_004ED888 as a near miss (#169)",
+       "author": "gelatinous-bullion",
+       "date": "2026-11-28T18:53:11Z"
+      },
+      {
+       "sha": "ecc4e610b097eb8a7b2d0559b1dd74760dcbd017",
+       "title": "fix(tools): patch ee-as 2.10-ee's overlapping memcpy instead of picking a locale",
+       "author": "Veradictus",
+       "date": "2026-11-28T18:53:11Z"
+      },
+      {
+       "sha": "02939f6ae641ca6ab6435804e3fc4824a470609e",
+       "title": "feat(levels): level 39's wrterror and wrtwarning rows of their own; match func_L39_004B6108",
+       "author": "llesieur99",
+       "date": "2026-11-28T18:27:41Z"
+      },
+      {
+       "sha": "c47f84b31950cba07122c4fa8344db2eec94353d",
+       "title": "feat(levels): func_L01_0043E8D0 is hand-written assembly (ASM_FUNC)",
+       "author": "llesieur99",
+       "date": "2026-11-28T18:27:41Z"
+      },
+      {
+       "sha": "07f290e069c99d307f2d12142bf8f43502b5ccba",
+       "title": "feat(levels): match func_L01_002F78B0 with its file's read-only data defined after it",
+       "author": "llesieur99",
+       "date": "2026-11-28T18:27:41Z"
+      },
+      {
+       "sha": "1c2bbe0ec217e9c0e3eaffabce1b82888ed6aca6",
+       "title": "chore(progress): carry func_L01_004AB048's split and the level 39 fix to NTSC-U; 16,392 PAL and 15,793 NTSC-U functions",
+       "author": "Veradictus",
+       "date": "2026-11-28T17:51:47Z"
+      },
+      {
+       "sha": "ac5c6a16abb9b9b2b0e8ee95846e3c2b6d233f7a",
+       "title": "fix(tools): run Sony's ee-as under a UTF-8 locale; level 39 builds again",
+       "author": "Veradictus",
+       "date": "2026-11-28T17:25:42Z"
+      },
+      {
+       "sha": "66b6cb78e53c7292fba53bf6c4e7bc630ea7d579",
+       "title": "feat(levels): split func_L01_004AB048's 0xD8 copies off as func_L04_004BA9F8 and match it",
+       "author": "Veradictus",
+       "date": "2026-11-28T17:25:42Z"
+      },
+      {
+       "sha": "2ed1b2acd3193c32ca23c63b71061a3a943b4c80",
+       "title": "docs(nonmatching): func_L23_003099D0 at 104 words with a vadd that hands back its sum",
+       "author": "Veradictus",
+       "date": "2026-11-28T17:25:42Z"
+      },
+      {
+       "sha": "fa5cb596b73bfd015718cfce28cd1653bf9a79ed",
+       "title": "docs(nonmatching): wave 14 cut pass, 11 near misses under the lines they need",
+       "author": "llesieur99",
+       "date": "2026-11-28T17:06:31Z"
+      },
+      {
+       "sha": "1a8f86c39afc1a8981e350ec4ff5ae7295b43dac",
+       "title": "docs(build): incremental builds, their key, proof and timings",
+       "author": "Veradictus",
+       "date": "2026-11-28T16:45:23Z"
+      },
+      {
+       "sha": "28d90713c22ed4c0ed4f90912bdea6aef85d4de7",
+       "title": "feat(build): reuse unchanged objects across builds (tools/objcache.py)",
+       "author": "Veradictus",
+       "date": "2026-11-28T16:45:23Z"
+      },
+      {
+       "sha": "4982e6703417e6dce11f5341086bc009056a8259",
+       "title": "perf(tools): read asm_filter's tables once while unchanged, index folders by lower-case name in includes.py",
+       "author": "Veradictus",
+       "date": "2026-11-28T16:45:23Z"
+      },
+      {
+       "sha": "ba7871fbe1c1087a7e26f53ae2aeb683f6bcf141",
+       "title": "chore(progress): carry #167, #168 and waves 13-14 to NTSC-U; 15,792 of 16,582 NTSC-U functions",
+       "author": "Veradictus",
+       "date": "2026-11-28T16:02:22Z"
+      },
+      {
+       "sha": "5ba01ef347dc45bc973e5e06170416cf52729c35",
+       "title": "feat(us/levels): give 56 NTSC-U level functions their own C (#167)",
+       "author": "The-Jian-TOR",
+       "date": "2026-11-28T15:39:18Z"
+      },
+      {
+       "sha": "5e08ee0beea0d34dcf7f9b17eab72e97182f19f5",
+       "title": "feat(levels): match 8 shared level functions that finish their files (#168)",
+       "author": "cadelass",
+       "date": "2026-11-28T15:39:02Z"
+      },
+      {
+       "sha": "1fefc6338764dd676c3e7dd0862a20d841d60373",
+       "title": "feat(levels): match func_L01_003415F8 of wave 14's last retry",
+       "author": "llesieur99",
+       "date": "2026-11-28T14:26:05Z"
+      },
+      {
+       "sha": "d8741205cb4e6350ddc5e69f2bdb8cf3f9f2811d",
+       "title": "docs(nonmatching): wave 14's near misses, 53 new drafts and 55 closer ones",
+       "author": "llesieur99",
+       "date": "2026-11-28T13:56:55Z"
+      },
+      {
+       "sha": "c1b39ed0f8d496e7f984eb59d9be12b2f5be2941",
+       "title": "feat(levels): match 7 functions of wave 14 with a file line, a cut or a shared declaration",
+       "author": "llesieur99",
+       "date": "2026-11-28T13:54:00Z"
+      },
+      {
+       "sha": "07c8ecee4068a0ec23bb088ec49b6fb9b7610c32",
+       "title": "feat(levels,boot_elf,frontbin): match 39 PAL functions of wave 14",
+       "author": "llesieur99",
+       "date": "2026-11-28T13:50:41Z"
+      },
+      {
+       "sha": "e696a533d7668a631b767cec887be2987cc1d02a",
+       "title": "feat(boot_elf): issue #67's $gp store and load forms; match 4 Sony library functions",
+       "author": "llesieur99",
+       "date": "2026-11-28T13:16:49Z"
+      },
+      {
+       "sha": "1e620b0dd7cdabe2bf2cd716e474570f7e096d7d",
+       "title": "feat(levels): CpuGetCount() for COP0 Count; match func_L39_0057CEB0",
+       "author": "llesieur99",
+       "date": "2026-11-28T13:10:52Z"
+      },
+      {
+       "sha": "ca0962c0c3e8b7475b88bb196571abf7a6566fec",
+       "title": "feat(levels): DNAS_BYTES for the DER tables of two DNAS blocks; match func_L39_004B8208 and func_L39_004BAA78",
+       "author": "llesieur99",
+       "date": "2026-11-28T13:06:33Z"
+      },
+      {
+       "sha": "483c9839033710bd1d1ea596e5ddb83cde0c238d",
+       "title": "docs(nonmatching): wave 13's near misses, 24 new drafts and 23 closer ones",
+       "author": "llesieur99",
+       "date": "2026-11-28T08:01:35Z"
+      },
+      {
+       "sha": "279aae5a19a7b4ba83343d207b201a882d68cc0f",
+       "title": "feat(levels): match 3 PAL functions of wave 13's second pass",
+       "author": "llesieur99",
+       "date": "2026-11-28T08:01:35Z"
+      },
+      {
+       "sha": "a3961de00618330f54a2e59994fe936ac7ba66ee",
+       "title": "feat(boot_elf,levels): match 9 functions of wave 13 with new file lines and file layouts",
+       "author": "llesieur99",
+       "date": "2026-11-28T06:45:30Z"
+      },
+      {
+       "sha": "fd32b2d18df49a6e7d87c9d507f4aec96c9469b5",
+       "title": "feat(levels): match 9 PAL functions of wave 13",
+       "author": "llesieur99",
+       "date": "2026-11-28T06:45:30Z"
+      },
+      {
+       "sha": "feb370679d738faedc8e33a7132a859b645c1baa",
+       "title": "chore(nonmatching): drop the functional draft of matched func_L39_004B5938 (#165)",
+       "author": "The-Jian-TOR",
+       "date": "2026-11-28T06:03:42Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 32,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 168,
+      "title": "feat(levels): match 8 shared level functions that finish their files",
+      "author": "cadelass",
+      "untrustedBody": "## Functions\n\nEight shared level functions, all C. Each finishes its source file: no `INCLUDE_ASM` is left in the eight files they came from or in the new one.\n\n| Function | Bytes | Levels | File |\n| --- | ---: | ---: | --- |\n| `func_L01_00386B38` | 5988 | 34 | `L01_00386B38.c` |\n| `func_L01_0038BB10` | 3728 | 34 | `L01_0038BB10.c` |\n| `func_L01_005055A0` | 3316 | 32 | `L01_004FE668.c` |\n| `func_L01_003241A0` | 3248 | 10 | `L01_003241A0.c` |\n| `func_L01_0032A168` | 3076 | 21 | `L01_00329AD0.c` |\n| `func_L01_004501E8` | 2504 | 34 | `L01_004501E8.c` (new) |\n| `func_L01_00394AF0` | 1324 | 34 | `L01_00391F98.c` |\n| `func_L01_0044ED88` | 1268 | 26 | `L01_0044E130.c` |\n\nTheir drafts and rows under `nonmatching/` are removed, including the wave 14 drafts of these functions. The second commit refreshes the progress reports.\n\n## Near misses (third commit)\n\nCloser drafts than the ones on master, measured with `tools/check.py` at level 01 with each file's flags. Their `nonmatching/README.md` rows",
+      "mergedAt": "2026-11-28T15:39:02Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 167,
+      "title": "feat(us/levels): give 56 NTSC-U level functions their own C",
+      "author": "The-Jian-TOR",
+      "untrustedBody": "## Functions\n\nOne commit, one cluster: NTSC-U twins whose bytes differ from PAL's, so the carried PAL C cannot build them. Each gets its own file in `src/us/levels/`. All are plain C; the only `__asm__` lines are `.extern X, N` size hints.\n\n- **Level 01 family (33):** `func_L01_002F8D80`, `func_L01_002F9F48`, `func_L01_002FB7B0`, `func_L01_00308F20`, `func_L01_0030EF98`, `func_L01_0030F1F8`, `func_L01_00322B80`, `func_L01_00323518`, `func_L01_00329678`, `func_L01_00342DB8`, `func_L01_0035FCB8`, `func_L01_0036CEF8`, `func_L01_00375C70`, `func_L01_0037BB28`, `func_L01_0037C818`, `func_L01_00382620`, `func_L01_003856B0`, `func_L01_00389198`, `func_L01_00393BC0`, `func_L01_003A2A38`, `func_L01_003A6168`, `func_L01_003C93E0`, `func_L01_003CCE70`, `func_L01_003D5BB0`, `func_L01_003D7100`, `func_L01_003E5728`, `func_L01_0045FB90`, `func_L01_00471390`, `func_L01_004725A0`, `func_L01_00488C28`, `func_L01_004B66E0`, `func_L01_004EB5D0`, `func_L01_004F1738`\n- **Levels 03 to 19 (8):** `func_L03_00"
+     },
+     {
+      "number": 168,
+      "title": "feat(levels): match 8 shared level functions that finish their files",
+      "author": "cadelass",
+      "untrustedBody": "## Functions\n\nEight shared level functions, all C. Each finishes its source file: no `INCLUDE_ASM` is left in the eight files they came from or in the new one.\n\n| Function | Bytes | Levels | File |\n| --- | ---: | ---: | --- |\n| `func_L01_00386B38` | 5988 | 34 | `L01_00386B38.c` |\n| `func_L01_0038BB10` | 3728 | 34 | `L01_0038BB10.c` |\n| `func_L01_005055A0` | 3316 | 32 | `L01_004FE668.c` |\n| `func_L01_003241A0` | 3248 | 10 | `L01_003241A0.c` |\n| `func_L01_0032A168` | 3076 | 21 | `L01_00329AD0.c` |\n| `func_L01_004501E8` | 2504 | 34 | `L01_004501E8.c` (new) |\n| `func_L01_00394AF0` | 1324 | 34 | `L01_00391F98.c` |\n| `func_L01_0044ED88` | 1268 | 26 | `L01_0044E130.c` |\n\nTheir drafts and rows under `nonmatching/` are removed, including the wave 14 drafts of these functions. The second commit refreshes the progress reports.\n\n## Near misses (third commit)\n\nCloser drafts than the ones on master, measured with `tools/check.py` at level 01 with each file's flags. Their `nonmatching/README.md` rows",
+      "mergedAt": "2026-11-28T15:39:02Z"
+     },
+     {
+      "number": 169,
+      "title": "feat: match func_L39_004ED888 and func_0012F0B8; run ee-as with LC_ALL=C",
+      "author": "gelatinous-bullion",
+      "untrustedBody": "## Summary\n\nTwo matches and a build fix for level 39.\n\n- **`func_L39_004ED888` (OpenSSL 0.9.x `SHA1_Update`)**: the public source, with `p[sw] = l; sw++;` in place of `p[sw++] = l;`. **It matches only with a wibo whose `HeapAlloc` leaves non-zero bytes after each block** (see below). With stock wibo, 20 words differ.\n- **`func_0012F0B8` (libpad's port open, like ps2sdk's `padPortOpen`)**: the slot's fields are pointers (pad area, this slot's buffer, the IOP's buffer), and the RPC reply's buffer is read as a pointer, `*(void **)&req[5]`, as ps2sdk does. Under ee29's strict aliasing those alias sets give retail's store order and registers. The near-miss draft and its README row go away.\n- **`fix(tools)`: run Sony's ee-as with `LC_ALL=C`**. Under `LANG=C.UTF-8` (the Ubuntu and WSL default), ee-as 2.10 assembles the `%hi` part of `lbu $2,D_L39_00443890($5)` as a second `lbu`, and the DNAS step leaves that word unencrypted. That is why level 39 failed at `func_L39_004D05D8` +0x198 on such m"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 7045720,
+      "total": 7530088
+     },
+     "functions": {
+      "done": 16311,
+      "total": 16590
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7191000,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16398,
+      "total": 16592
+     }
+    }
+   },
+   "contributors": [
+    "cadelass",
+    "gelatinous-bullion",
+    "llesieur99",
+    "The-Jian-TOR",
+    "Veradictus"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 398,
+      "title": "feat: trust labels, scan holds and weekly picks for the mod index",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: every mod looked the same; new versions of outside native mods waited for a person.\n\nAfter: each mod has a label (OpenRAC, Verified, Trusted author, Not checked) from trust/verified.json and trust/trusted.json (logins only; .github/CODEOWNERS asks a maintainer to review any change to them). Every new native version is scanned; what it can reach goes in the index, and anything dangerous holds the version and opens a `held` issue (`cleared` or `revoke` by a maintainer). Built by CI is checked every hour. Weekly picks, details-<id>.json, community.json and index/policy.json switches.\n\nHow: tools/trust.py, build_index.py gate(), submit_bot.py held issues; the Update form is gone.\n\nTested: 167 tests pass (tools/tests)."
+     },
+     {
+      "number": 400,
+      "title": "List expanded-quick-select",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #399, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #399"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 399,
+      "title": "Submit: Expanded Quick Select",
+      "author": "glawks"
+     }
+    ],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "nickyyOO"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1424 @@
+{
+ "format": 1,
+ "date": "2026-11-24",
+ "totals": {
+  "commits": 64,
+  "pullRequestsMerged": 37,
+  "pullRequestsOpened": 69,
+  "contributors": 15
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "11e04618defb09c21c97334af1e49e730e2d61b5",
+       "title": "fix(rac3): draw the open water as microprogram 10 does (#868)",
+       "author": "Veradictus",
+       "date": "2026-11-24T22:56:05Z"
+      },
+      {
+       "sha": "5fbfe35afdfd5144a53b4984d6a9075874a7ddcc",
+       "title": "fix(rac3): draw the dropship's hull opaque, as the ties' own ALPHA_1 says (levels format 18) (#869)",
+       "author": "Veradictus",
+       "date": "2026-11-24T22:27:02Z"
+      },
+      {
+       "sha": "e97be74f3b68559291b8c0f086cc6350b0003633",
+       "title": "feat(rac2): mod API for ride mods (hero pose, collision, held item, HUD text) (#864)",
+       "author": "nickyyOO",
+       "date": "2026-11-24T17:50:56Z"
+      },
+      {
+       "sha": "07ff6a6ccdeafc861f2d53f30e93881a79474141",
+       "title": "ci: bump the actions group across 2 directories with 2 updates (#793)",
+       "author": "dependabot[bot]",
+       "date": "2026-11-24T15:54:36Z"
+      },
+      {
+       "sha": "dcd0ae806d3816e8d1ac91532f4b35fcf3b9951a",
+       "title": "fix(rac3): keep the whole TEX0 in every effect and HUD texture call (#861)",
+       "author": "Veradictus",
+       "date": "2026-11-24T14:12:53Z"
+      },
+      {
+       "sha": "0544887646c3ab6fbcee829e5e244fcd70c3c7c2",
+       "title": "fix(rac3): draw the dropship's heat haze from the decomp's whole TEX0 (#860)",
+       "author": "Veradictus",
+       "date": "2026-11-24T13:15:59Z"
+      },
+      {
+       "sha": "d83ca5263043274919e857ece5d16789abba7da0",
+       "title": "fix(rac3): loading screen's stars and galaxy wide, smooth approach (#844)",
+       "author": "Veradictus",
+       "date": "2026-11-24T10:13:18Z"
+      },
+      {
+       "sha": "c8e63125c7823415b6c8315e4907bdeaac25ddfd",
+       "title": "fix(rac1): draw particles in levels mounted in expanded memory (#843)",
+       "author": "nickyyOO",
+       "date": "2026-11-24T10:11:29Z"
+      },
+      {
+       "sha": "420621148252d3e1c7ba3bcd542aeffd63304277",
+       "title": "chore(import): rac3 decomp carries PRs 142, 143 and 145 to NTSC-U (#842)",
+       "author": "Veradictus",
+       "date": "2026-11-24T09:39:30Z"
+      },
+      {
+       "sha": "05e00cbd8a89e148f905c74f3d1c0aff0efe9700",
+       "title": "chore(import): rac3-decomp 9f380a0a, the L07 assembly fix upstream (#841)",
+       "author": "Veradictus",
+       "date": "2026-11-24T09:15:23Z"
+      },
+      {
+       "sha": "26f015e5b2fef0af4a0e7de6d222cdfc3264fd48",
+       "title": "chore(sources): rac3-decomp d3f574b8 (PRs 142, 143 and 145) (#840)",
+       "author": "Veradictus",
+       "date": "2026-11-24T09:06:09Z"
+      },
+      {
+       "sha": "400c1cec84973fce823100d985a3f4b420590c69",
+       "title": "fix(rac3): draw the open water natively (Florana's rivers and eleven more levels) (#839)",
+       "author": "Veradictus",
+       "date": "2026-11-24T09:03:03Z"
+      },
+      {
+       "sha": "6c1daf18c047a3b4bad4cb7e38ee11395dfaed6a",
+       "title": "chore(rac3-ntsc): regenerate the release carry from rac3-pal's tables (#838)",
+       "author": "Veradictus",
+       "date": "2026-11-24T09:01:47Z"
+      },
+      {
+       "sha": "845c2a20114198a95af8074ef4c028d89cb695a0",
+       "title": "fix(rac3): keep the Vid-comic password panel shut on the Phoenix (#837)",
+       "author": "Veradictus",
+       "date": "2026-11-24T09:00:48Z"
+      },
+      {
+       "sha": "0d83738f9456839d6af350d58c915ff0ff30ca89",
+       "title": "fix(rac3): skip the loading flight on Start and show the destination's planet (#836)",
+       "author": "Veradictus",
+       "date": "2026-11-24T08:49:24Z"
+      },
+      {
+       "sha": "60a5410e474010bb185b6b8b21112a373c56e967",
+       "title": "fix(port): tell the frame recorder's dropped anchors again in each level and game context (#835)",
+       "author": "Veradictus",
+       "date": "2026-11-24T08:40:26Z"
+      },
+      {
+       "sha": "2b9f615dde3ee9e84b2d00486e14ae65b29fa488",
+       "title": "fix(rac3): draw the dropship's heat haze as round native haze patches (#834)",
+       "author": "Veradictus",
+       "date": "2026-11-24T08:40:12Z"
+      },
+      {
+       "sha": "25e9180ea7cb8eee24df88a08b693f1ff3654a81",
+       "title": "fix(rac3): draw Inferno Mode's Ratchet as the Infernox class the game swaps in (#833)",
+       "author": "Veradictus",
+       "date": "2026-11-24T08:39:01Z"
+      },
+      {
+       "sha": "c839384e065e512093754ea0dceaad7fa02ca7f4",
+       "title": "fix(rac3): draw the loading screen's world on the flight that leaves a planet (#832)",
+       "author": "Veradictus",
+       "date": "2026-11-24T08:34:11Z"
+      },
+      {
+       "sha": "4a744a18748cf9ab0a27c60ef1c23be4c73b7161",
+       "title": "fix(renderer): take the 2D layer's flat covers out to the screen's right and bottom edges (#831)",
+       "author": "Veradictus",
+       "date": "2026-11-24T08:26:59Z"
+      },
+      {
+       "sha": "544a9d3205910c29f290fdab50f6044e84ce3955",
+       "title": "perf(renderer): reduce startup and per-frame heap allocations (#820)",
+       "author": "pezzadev",
+       "date": "2026-11-24T08:25:21Z"
+      },
+      {
+       "sha": "b3370553cad619fc082e3ecb8c70b9381b280575",
+       "title": "fix(rac3): wrench sweep and camera line tests reach their vector math and coll_line (#830)",
+       "author": "Veradictus",
+       "date": "2026-11-24T07:53:09Z"
+      },
+      {
+       "sha": "998f718e146f6642877e7f976c00f65bab4560f7",
+       "title": "fix(rac3): keep the loading screen ship's glass on the hull between ticks (#829)",
+       "author": "Veradictus",
+       "date": "2026-11-24T07:13:39Z"
+      },
+      {
+       "sha": "7e1e197d125132e6d2c1a8c852be85e018dae710",
+       "title": "feat(sdk): paint that draws a moby's effects in its colour, interface 1.39 (#828)",
+       "author": "Veradictus",
+       "date": "2026-11-24T07:06:13Z"
+      },
+      {
+       "sha": "0aea934c288c9ea034c5cc75c94608c12690153d",
+       "title": "feat(sdk): an accent colour for the paint material, interface 1.38 (#826)",
+       "author": "Veradictus",
+       "date": "2026-11-24T06:44:32Z"
+      },
+      {
+       "sha": "f8c584cdfc6573e090d9e22da55404aa1df90765",
+       "title": "fix(rac2): name the target record function in the death trace for every release (#825)",
+       "author": "Veradictus",
+       "date": "2026-11-24T06:24:39Z"
+      },
+      {
+       "sha": "7c37f0c3f6156834ac582b396cca97937f944cbe",
+       "title": "feat(lighting): add cloud shadows and Early Lit cache quality (#818)",
+       "author": "pezzadev",
+       "date": "2026-11-24T06:22:21Z"
+      },
+      {
+       "sha": "514b3cb89160a68fa4eb857c6dc4567fea41b9a5",
+       "title": "fix(baker): keep authored probe regions independent of floor fitting (#816)",
+       "author": "pezzadev",
+       "date": "2026-11-24T06:05:45Z"
+      },
+      {
+       "sha": "08468da0e2ae23fea7a939b8a9c9b992255ff993",
+       "title": "feat(launcher): the save editor reads NG++ tiers layouts 1 to 4 and writes 4 (#824)",
+       "author": "Veradictus",
+       "date": "2026-11-24T05:39:05Z"
+      },
+      {
+       "sha": "bc5659995222070fe81442240e60a2b97f142b2f",
+       "title": "fix(rac3): draw the dropship's heat haze from a native snapshot of the frame (#823)",
+       "author": "Veradictus",
+       "date": "2026-11-24T05:29:50Z"
+      },
+      {
+       "sha": "6bb88f35565a64a70462641eeee65b265e1b5ee8",
+       "title": "fix(rac2): never copy Siberius's cart riders or enemies on a moving platform (#822)",
+       "author": "Veradictus",
+       "date": "2026-11-24T05:21:01Z"
+      },
+      {
+       "sha": "a416b359026c995ba6679d9b47b9c845005ed58e",
+       "title": "fix(rac2): Siberius — enemy copies leave their squad as they die, off-screen picks take copies but not hidden riders (#821)",
+       "author": "Veradictus",
+       "date": "2026-11-24T05:02:17Z"
+      },
+      {
+       "sha": "df037ba0a56af85af58247e9bf656560b758c7ef",
+       "title": "fix(rac3): restore multiplayer bindings in no-disc builds (#817)",
+       "author": "pezzadev",
+       "date": "2026-11-24T04:32:20Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 33,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 793,
+      "title": "ci: bump the actions group across 2 directories with 2 updates",
+      "author": "dependabot[bot]",
+      "untrustedBody": "Bumps the actions group with 1 update in the / directory: [actions/setup-java](https://github.com/actions/setup-java).\nBumps the actions group with 1 update in the /.github/actions/compiler-cache directory: [hendrikmuhs/ccache-action](https://github.com/hendrikmuhs/ccache-action).\n\nUpdates `actions/setup-java` from 6.2.0 to 6.3.0\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/actions/setup-java/releases\">actions/setup-java's releases</a>.</em></p>\n<blockquote>\n<h2>v6.3.0</h2>\n<h2>Behavior change: Java problem matcher is now opt-in</h2>\n<p>Starting with v6.3.0, <code>setup-java</code> no longer registers the Java problem matcher by default (<a href=\"https://redirect.github.com/actions/setup-java/issues/1326\">#1326</a>, fixes <a href=\"https://redirect.github.com/actions/setup-java/issues/1322\">#1322</a>). Java compiler warnings, compiler errors, and uncaught exceptions are no longer turned into annotations on pull request diffs unless you opt i",
+      "mergedAt": "2026-11-24T15:54:36Z"
+     },
+     {
+      "number": 816,
+      "title": "fix(baker): keep authored probe regions independent of floor fitting",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Bake authored probe boxes at their configured bounds and spacing. Automatic floor fitting uses the level's dense spacing.\n- Retire `fit_to_floor` and ignore the old field when reading existing profiles. Update the native bake plan and cache revision.\n\n## Verification\n\n- Windows native pipeline and baker CLI suites passed (55 tests), including a regression that compares automatic grid placement before and after adding a fine authored box.\n- A native Windows bake of RAC1 NTSC level 11 with its original failing profile completed with 384 grids. The previous baker exceeded the 1,024-grid limit on the same export.\n- Strict port conventions, layering, shared files, and Android packaging checks passed. Two standalone packaging tests require Windows symlink privileges unavailable locally. An Android device bake and PAL disc bake were not run.",
+      "mergedAt": "2026-11-24T06:05:47Z"
+     },
+     {
+      "number": 817,
+      "title": "fix(rac3): restore multiplayer bindings in no-disc builds",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\nDeclare the multiplayer scissor and moby grid relink signatures in the PAL hostgen configuration and regenerate the NTSC-U declarations. Hostgen emits no-disc stubs for verified map copies referenced through generated C macros. Disc-backed generation still uses the entries it discovers.\n\nRename the hub's password error constant to avoid colliding with the Windows SDK macro while preserving its protocol value.\n\nThe initial scissor failure also occurred on develop before the baker change in #816.\n\n## Verification\n\n- Generated no-disc headers and compile-checked all 36 host C sources for each of PAL and NTSC-U with Clang.\n- Hostgen suite passed (384 tests, 153 skipped), including the no-disc map copy regression.\n- The NTSC-U generated configuration check and `git diff --check` passed.",
+      "mergedAt": "2026-11-24T04:32:21Z"
+     },
+     {
+      "number": 818,
+      "title": "feat(lighting): add cloud shadows and Early Lit cache quality",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Project animated cloud shadows onto direct sunlight in Early Lit and full-resolution shading. Rilgar enables the effect when Enhanced Shadows are active. Cloud tuning is available under Enhanced Developer Settings.\n- Add Early Lit cache quality to the game menu and launcher. Normal uses 4×4 cells and is selected by all Enhanced presets. High uses 2×2 cells.\n- Handle empty Early Lit guides, align cloud attenuation and cascade filtering across lighting paths, and apply cloud attenuation to backlit foliage.\n\n## Verification\n\n- Targeted Windows settings, menu catalog, foliage, Early Lit, sun-shadow, and renderer shader checks passed (9 CTest entries including setup).\n- Strict touched-line C++ conventions, module layering, PAL/NTSC host-hook parity, launcher type checking, and Prettier for the changed launcher file passed.\n- Launcher Enhanced tests passed. The full local launcher core run had one unrelated failure because this worktree lacks `games/rac5/decomp/README.md`.\n- Ea",
+      "mergedAt": "2026-11-24T06:22:22Z"
+     },
+     {
+      "number": 820,
+      "title": "perf(renderer): reduce startup and per-frame heap allocations",
+      "author": "pezzadev",
+      "untrustedBody": "Reduce CPU heap allocation during renderer setup and recurring Vulkan work. Reuse validated graph plans across equivalent imports, retain storage for changing raster inputs, pool statistics and temporary glslang operands, and parse Vulkan shader stages once during program linking. Cache matching continues to validate ownership, initial contents, and buffer bounds.\n\nIn the local 1920×1080 RAC1 NTSC Gaspar benchmark, both Classic and Enhanced recorded zero render-thread C++ heap allocations over 180 measured frames after 60 warm-up frames. Cold Enhanced allocations during the first 60 rendered frames fell from 151,484 to 97,224. The glslang operand pool increases cumulative allocated bytes by about 0.51 MiB while reducing allocation count. These measurements cover the renderer benchmark.\n\nValidation completed on Windows with Vulkan\n\n- Built and passed frame_graph_test, graph_compute_test, colour_graph_test, graph_submission_test, renderer_shader_test, stats_test, and perf_capture_test.\n-",
+      "mergedAt": "2026-11-24T08:25:23Z"
+     },
+     {
+      "number": 821,
+      "title": "fix(rac2): Siberius — enemy copies leave their squad as they die, off-screen picks take copies but not hidden riders",
+      "author": "Veradictus",
+      "untrustedBody": "Going Commando, Siberius (NTSC-U v1.01).\n\n**Squad lists.** An NG++ copy stayed on its squad's list after it died; only a slot CreateMoby gave out again took it off (#703). The squad's controller kept writing its alerts (+0x244, +0x2D0) into whatever sat in that slot, past a reused slot's 0x80 bytes of pvars (a claw's), and its count of live members never reached zero. A copy now comes off as its update or a mod's kill leaves it dead, and a tidy before each moby loop takes off any entry past the placed mobys that is no longer its live copy of the same class. #703's path stays.\n\n**Off-screen picks.** `undrawn_enemy()` (since #797/#808) rejected every pvars word outside the game's RAM, so copies were never off-screen targets. A copy's own pvars, as `enemy_copies.c` laid them out (`rac2_copy_pvars`), are now accepted; any other such word is still refused. The widened picks also no longer mark what the renderer would never draw: an enemy held hidden (+0x34 & 0x81, alpha < 8), as the cart ri",
+      "mergedAt": "2026-11-24T05:02:18Z"
+     },
+     {
+      "number": 822,
+      "title": "fix(rac2): never copy Siberius's cart riders or enemies on a moving platform",
+      "author": "Veradictus",
+      "untrustedBody": "Copies of Siberius's cart riders (3369) and shooters (3370) went invisible when killed with any weapon, claws still showing, and needed a second hit. The cart classes are now never copied, and nothing standing on a moving platform is either. Originals are untouched. Also registers `OPENRAC_RAC2_DEATH_TRACE` in common/env.h's table. Tests: rac2_enemy_copies (new cart_riders case), env_test.",
+      "mergedAt": "2026-11-24T05:21:02Z"
+     },
+     {
+      "number": 823,
+      "title": "fix(rac3): draw the dropship's heat haze from a native snapshot of the frame",
+      "author": "Veradictus",
+      "untrustedBody": "Up Your Arsenal: on Veldin, the Galactic Rangers' dropship's thrusters drew black boxes where their heat haze should be.\n\n**Which effect.** Veldin's class table (`lvl.vtbl`) maps class 6877 to the update 0x003C3D08. That update registers draw callback 0x003C8D60. Class 6877 is placed twice on Veldin, and its code is in exactly the ten levels the Rangers appear in. The callback draws two things:\n- The flames (0x003C88E0, through 0x0040BF20): additive, ALPHA 0x48, so they cannot go black.\n- The haze (0x003C8400): per thruster, a mask strip of effect texture 0x3B (ALPHA 0x6A, writes destination alpha), then a strip of GetEffectTex(-1), the frame copy, blended by that alpha (ALPHA 0x54, (Cs - Cd) Ad + Cd).\n\nThe haze is the only part that can turn black.\n\n**Cause.** The haze strips sampled the chip's frame copy at its GS block, the 2D path's emulation of the copy packet (0x141AD0). On the recorder's frames that copy holds no world, so the strip replaced the picture with black.\n\n**Fix (nativ",
+      "mergedAt": "2026-11-24T05:29:51Z"
+     },
+     {
+      "number": 824,
+      "title": "feat(launcher): the save editor reads NG++ tiers layouts 1 to 4 and writes 4",
+      "author": "Veradictus",
+      "untrustedBody": "NG++ 0.6.18 puts the Zodiac and the RYNO II on one path, Heavy, Mega, Ultra, Alpha to Omega, Ultima (marker `ngpp-tiers 4`). The editor now shows both as None to Ultima (max 12), reads layouts 1 to 4 (the RYNO II's Alpha and up move up two from layouts 1 to 3; the Zodiac's levels from layouts 1 and 2 move as before) and writes layout 4. Tests cover each layout.",
+      "mergedAt": "2026-11-24T05:39:06Z"
+     },
+     {
+      "number": 825,
+      "title": "fix(rac2): death trace builds for NTSC v2.00 and PAL",
+      "author": "Veradictus",
+      "untrustedBody": "#821's death_trace.c included moby_checks.h without `#define RAC2_MOBY_TARGET_RECORD func_002AB1F0` before it, as every other rac2 host file does. The header's default name is not renamed for the other releases, so rac2-ntsc2 and rac2-pal failed with an undeclared func_002AB1F0. The env-table failure from #821 was already fixed by #822.",
+      "mergedAt": "2026-11-24T06:24:40Z"
+     },
+     {
+      "number": 826,
+      "title": "feat(sdk): an accent colour for the paint material, interface 1.38",
+      "author": "Veradictus",
+      "untrustedBody": "The paint material recoloured a whole model, so a model's coloured details (Carbonox's red visor, its teal lamps) were flattened into the body colour.\n\n`OPENRAC_MOBY_MATERIAL_PAINT_ACCENT_AT(level, accent_rgb)` paints the model's strongly saturated texels in a second colour, brighter, lit as the body is. The accent rides in the material's bits 12 to 24, so no table member is added and older mods work unchanged; a port before 1.38 refuses it, so a mod checks `has_paint_accent()`.\n\nTests: moby_energy_shader (production mesh.frag, GL and Vulkan), moby_material_pack, mod_material.",
+      "mergedAt": "2026-11-24T06:44:33Z"
+     },
+     {
+      "number": 828,
+      "title": "feat(sdk): paint that draws a moby's effects in its colour, interface 1.39",
+      "author": "Veradictus",
+      "untrustedBody": "Paint repainted a moby's model but left the effects it makes in their own colours, and `weapon_look` refused paint, so a weapon's shots could only be recoloured by energy (which keeps most of the body's own colours).\n\n- `OPENRAC_MOBY_MATERIAL_PAINT_EFFECTS` (0x2000000): a bit on a paint material (with or without an accent). The moby's callback quads and the particles tied to it take the paint's colour at their own brightness, brighter with the paint's level, as energy's do. The model is painted as before.\n- `weapon_look` takes every material `moby_material` takes, paint included.\n- Interface 1.39, SDK 1.39.0, launcher API_MINOR, `has_paint_effects()`, MODS.md, locks and reference regenerated.\n- Tests: energy_effects and mod_material extended (both pass locally).",
+      "mergedAt": "2026-11-24T07:06:14Z"
+     },
+     {
+      "number": 829,
+      "title": "fix(rac3): keep the loading screen ship's glass on the hull between ticks",
+      "author": "Veradictus",
+      "untrustedBody": "Player report: on the loading screen between planets the ship's glass is left behind, out of step with the ship.\n\nThe cockpit glass is not in the hull's model. The boot program's copy of Going Commando's `render_environment_mapped_object` (`0x003A7EF8`, NTSC-U `0x003A7DB0`: GetEffectTex 0x15, colour `0x3CA5A281`, 38 world quads at joint 0 of the ship) writes it each tick as world quads, called by the flight (`0x003C1848` from the planet's draw callback `0x003C1660`) and as the ship's draw callback (`0x003A6C90`). The boot program's callback lists are not run through `wide_view.c`, so those quads had no owner and no id. A frame between ticks drew the hull part way from the last tick, but the glass where this tick had it. At the loading screen's 20 ticks a second, the glass slid off the ship.\n\n`0x003A7EF8` is now a wrap (`host/render.c`). While it runs, the ship is the draw owner, so its quads get the ship as their parent and stable ids. A frame between ticks then moves them from the las",
+      "mergedAt": "2026-11-24T07:13:40Z"
+     },
+     {
+      "number": 830,
+      "title": "fix(rac3): wrench sweep and camera line tests reach their vector math and coll_line",
+      "author": "Veradictus",
+      "untrustedBody": "Player report: box and enemy collisions are wonky, and the wrench misses a lot.\n\n**Root cause.** `wrench_sweep_test` (`func_L01_00446BF0`, called by `wrench_update` every swing) steps lines from hand to tip between the swing's start and end, testing each with coll_line. It adds the segment origins back through two file-local helpers written as VU0 inline assembly on GCC's `\"j\"` registers (`vec_add_copy_00446BF0`, `vec_add_l_00446BF0`). Clang does not know that register class, so hostgen made both helpers stubs. Every tested line then ran from `(p-a)t` to `(q-b)t`, near the world origin and not along the swing, so the wrench only hit by accident. The play logs show the two stubs reached 30 to 505 times a session.\n\n**Changes**\n- `clangast.vu0_macro_c`: VU0 macro-mode statements on `\"j\"` operands (`lqc2`, `sqc2`, `vadd`/`vsub` `.xyz`/`.xyzw`, `vmr32.xyzw`) are written as C on four floats a register, with operands loaded before and stored after, as the console's register allocation does. 1",
+      "mergedAt": "2026-11-24T07:53:10Z"
+     },
+     {
+      "number": 831,
+      "title": "fix(renderer): take the 2D layer's flat covers out to the screen's right and bottom edges",
+      "author": "Veradictus",
+      "untrustedBody": "Up Your Arsenal's pause menu darkening is recorded through the native 2D layer. The game draws it from -0.5 to 511.5 by -0.5 to 447.5, which on the GS covers every pixel (a pixel is filled from ceil(x0) to ceil(x1) - 1), but drawn at those coordinates natively the right and bottom half pixel stayed undarkened, a bright line along the window's right and bottom edges.\n\n`GifInterpreter::native_item` now moves a flat item's edge that lands in the screen's last column or line on to the edge, the same rule the packet path's plain fills already follow (`sprite()`, `fill_to_the_edges`). Edges inside the screen and those wholly past it are unchanged; textured items are unchanged.\n\nTest: `flat_item_to_the_edges` in renderer_gif_test (fails before, passes after).",
+      "mergedAt": "2026-11-24T08:27:00Z"
+     },
+     {
+      "number": 832,
+      "title": "fix(rac3): draw the loading screen's world on the flight that leaves a planet",
+      "author": "Veradictus",
+      "untrustedBody": "Leaving a planet, the loading flight is the level's own copy of the loading screen (Veldin's 0x004D7AE0 loop and 0x004D7658 level_load), not the boot program's. The window took the loaded level for the world and drew the planet being left round the ship with the flight's camera: Veldin's sky and terrain over the loading screen.\n\nlevel_load sets level_current to the next level as the loop starts; while it differs from the loaded story level, `openrac_game_flight` now names the loading world (level 97), as the boot program's flight from the front end already is.\n\nHost C only (no hostgen change); `tools.c` checked with the build's own flags (`-fsyntax-only -Werror`).",
+      "mergedAt": "2026-11-24T08:34:12Z"
+     },
+     {
+      "number": 833,
+      "title": "fix(rac3): draw Inferno Mode's Ratchet as the Infernox class the game swaps in",
+      "author": "Veradictus",
+      "untrustedBody": "Breaking an Inferno crate (crate_break, Veldin's 0x0033C520) sets the armour worn to 4 and calls hero_mesh_swap (0x00425A08), which copies the class data of the level's class 0x1F3A (Infernox) over Ratchet's slot: packet table, counts, texture usage and the slot's words at 0x00200670/0x00200DF0. It loads no pack and leaves the kept armour (0x001D4B60) and the skin byte (0x001427AB) alone.\n\nThe profile picked Ratchet's model only from those two, so in Inferno Mode the port kept drawing his armour or skin pack instead of Infernox.\n\n- `hero_class` now draws class 0x1F3A while his slot holds 0x1F3A's packet table (slots by class at the class data + 0xA50, the same in every level's copy, PAL and NTSC-U). The export has that class with his skeleton (111 joints).\n- Ending Inferno Mode re-attaches the pack, so he goes back to the armour or skin look. Normal armours and skins are picked as before.\n- `rac3_profile` test covers the swap, a skin worn during it, and the restore.",
+      "mergedAt": "2026-11-24T08:39:02Z"
+     },
+     {
+      "number": 834,
+      "title": "fix(rac3): draw the dropship's heat haze as round native haze patches",
+      "author": "Veradictus",
+      "untrustedBody": "The dropship's thrusters drew their heat haze as big pale-blue squares. Each patch of the game's haze (0x003C8400) is two strips: a mask of effect texture 0x3B that keeps the colour and writes only the destination alpha (ALPHA 0x6A), then the frame copy blended in by that alpha (ALPHA 0x54). #823 gave the copy a native snapshot, but the target never held a round mask, so every copy still covered its whole square, tinted by its vertex colour.\n\nNow the frontend turns each mask and copy pair over the same corners into a round patch of the native heat haze (the renderer the mods' haze uses): centred on the square, with half its side as the radius and the mask's alpha as the strength. It fades to the edge and is sized by the window's projection, so it is right at any resolution and aspect. The pairs leave the strip list. A copy strip with no mask still takes #823's path. Only frames that draw the world do this.\n\nTests: renderer_gif_test (frame_copy_haze_patches).",
+      "mergedAt": "2026-11-24T08:40:13Z"
+     },
+     {
+      "number": 835,
+      "title": "fix(port): tell the frame recorder's dropped anchors again in each level and game context",
+      "author": "Veradictus",
+      "untrustedBody": "The frame recorder's warning \"N of M commands anchored where the display list has no tag (dropped)\" was capped at 20 a session (`log::Capped told(20)` in `frontend/frame.cpp`). In the reported Up Your Arsenal log the front end and its movies used all 20 by line 10310, so the weapon upgrade screen later on (\"touch controls: dialog\", line 13991) could not show whether it dropped any commands.\n\n**Change (diagnostics only, no drawing changes):**\n- `capture_2d_path` notes the level program and the game's touch context (`openrac_game_touch`: play, menu, the upgrade's dialog, a scene) before it walks the list.\n- The warning is told up to five times in each such situation, and again when it changes. It now names the frame, the level and the context.\n\n**Tests:** `frame.cpp` compiles with the release preset's flags on the Mac. The game was not run; the next log from the user's play tells whether the upgrade screen drops recorded commands.",
+      "mergedAt": "2026-11-24T08:40:27Z"
+     },
+     {
+      "number": 836,
+      "title": "fix(rac3): skip the loading flight on Start and show the destination's planet",
+      "author": "Veradictus",
+      "untrustedBody": "- Start (Skip cutscenes on) now ends the loading flight once the level's files are read: the lap playing and the approach end, on the boot flight and on flights leaving a planet (the levels' own copy, reached from the frame hook). Before, it only dropped the 8 s hold on the boot flight, and did nothing leaving a planet.\n- The planet quad showed another picture: the paging cursor returns to the same GS blocks several times a frame and the record lookup took the first match. Records are now read last-first (shared effect_texture.h, the chip's latest upload), and the planet quad is drawn from the destination's picture in the flight state (+0 picture, +8 TEX0).\n- NTSC-U: the levels' copies are not paired (0 in rac3_addresses.h), so it gets the boot-flight part only.\n\nHost C only; the changed files checked with the build's flags (-fsyntax-only -Werror -Wall -Wextra). Not run.",
+      "mergedAt": "2026-11-24T08:49:25Z"
+     },
+     {
+      "number": 837,
+      "title": "fix(rac3): keep the Vid-comic password panel shut on the Phoenix",
+      "author": "Veradictus",
+      "untrustedBody": "Arriving on the Starship Phoenix opened the game's own \"Enter Password\" panel (text 0x18C2, ten underscores) over the corridor, every visit. Retail never shows it there.\n\n**Cause.** The panel is func_L03_003A3838 (Phoenix and Insomniac Museum only). It opens when its entry-flag getter returns nonzero. The level catalogue folds 8-byte `$gp` leaves by fingerprint, and on levels 03 and 24 it filed them under the wrong rows:\n\n| place (PAL) | what it is | catalogue row |\n|---|---|---|\n| 03:00482B80 / 24:0047A250 | the panel's flag getter (gp-0x379C) | func_L01_004CB548 |\n| 03:00482B88 / 24:0047A258 | the panel's flag clear | func_L01_004DB2E8 |\n| 03:004B8F30 / 24:004B03B8 | func_L01_004CB548's real twin (the flag func_L01_004CB540 sets: help box, HUD) | func_L01_004D8928 |\n| 03:004C6310, 03:004C8CD0 (24: 004BD798, 004C0158) | the real twins of func_L01_004D8928 / func_L01_004DB2E8 | their own L03 rows |\n\nPaired through those rows, Veldin's flag 0x001DB084 had two places on the Phoenix, so t",
+      "mergedAt": "2026-11-24T09:00:49Z"
+     },
+     {
+      "number": 838,
+      "title": "chore(rac3-ntsc): regenerate the release carry from rac3-pal's tables",
+      "author": "Veradictus",
+      "untrustedBody": "The release-carry check failed on develop after #830 and #836: NTSC-U's hostgen tables were not what release_carry_rac3.py writes. This is the tool's output, unchanged.",
+      "mergedAt": "2026-11-24T09:01:48Z"
+     },
+     {
+      "number": 839,
+      "title": "fix(rac3): draw the open water natively (Florana's rivers and eleven more levels)",
+      "author": "Veradictus",
+      "untrustedBody": "Florana's water was invisible while swimming in it worked.\n\n**Cause.** Up Your Arsenal's open water (rivers and pools at one height, class 2871 on Florana) is not one of the game's liquid strips. Its draw callback, `func_L02_00310838` (DrawFrame's third callback list), loads a VU1 program of its own (microprogram 10). It sends that program a prebuilt GS packet and 0x2B quadwords of parameters, and the program tessellates the plane. The port runs no VU1 programs, so nothing was drawn. The collision and the swimming are the game's C, which is why they still worked.\n\n**Fix.** `port/game/rac3-pal/host/water_plane.c` replaces that callback (a `host` row in libraries.tsv, bound at all of its places) and draws it natively from the same inputs. It uses the routines the game's other liquids already go through (class 6576's LiquidSurfaceDraw): VU1_addGSregister for the GS state, then the world-space strip routine (Veldin's `0x00408AAC` after its setup `0x00407588`). The window already draws thos",
+      "mergedAt": "2026-11-24T09:03:04Z"
+     },
+     {
+      "number": 840,
+      "title": "chore(sources): rac3-decomp d3f574b8",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 pin to rac3-decomp master d3f574b8 (merged PRs 142, 143, 145) and regenerates the NTSC-U release tables (release_rac3.py, rac3_level_pairs.py, release_carry_rac3.py).",
+      "mergedAt": "2026-11-24T09:06:09Z"
+     },
+     {
+      "number": 841,
+      "title": "chore(import): rac3-decomp 9f380a0a, the L07 assembly fix upstream",
+      "author": "Veradictus",
+      "untrustedBody": "Moves OpenRAC's only rac3-decomp patch (func_L07_003C8BA0's assembly lines with \\n escapes) into rac3-decomp master as 9f380a0a, drops the patch and moves the pin, so games/rac3/decomp sits on master with no local changes. The source text is the same, so the port's tables don't change.",
+      "mergedAt": "2026-11-24T09:15:24Z"
+     },
+     {
+      "number": 842,
+      "title": "chore(import): rac3 decomp carries PRs 142, 143 and 145 to NTSC-U",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 decomp pin to 626eebd0 (NTSC-U carry; fixes the Checks failure on rac3-decomp master).",
+      "mergedAt": "2026-11-24T09:39:31Z"
+     },
+     {
+      "number": 843,
+      "title": "fix(rac1): draw particles in levels mounted in expanded memory",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: a rac1 level mounted in expanded memory (256 MiB, e.g. a big custom map) drew no particles at all: no fire, sparks or smoke.\nAfter: particles draw there as in any other level.\nHow: the particle pass no longer skips a pool past 0x01FE0000, and texture addresses are no longer masked to 32 MiB.\nTested: OpenRAC Museum (expanded memory) shows its fire, sparks and mist; normal levels unchanged.",
+      "mergedAt": "2026-11-24T10:11:30Z"
+     },
+     {
+      "number": 844,
+      "title": "fix(rac3): loading screen's stars and galaxy wide, smooth approach",
+      "author": "Veradictus",
+      "untrustedBody": "Two loading-flight reports: the star field stopped at 4:3 while the ship's trail filled the window, and the ship dropped frames in the last part (the approach).\n\n**Stars and galaxy.** They are the scene pack's own sky: pack word 0 bit 0 means word 9 is a sky at the data base. LoadSky's boot copy (`0x00398A48`) makes it the boot program's sky, and the loading draw (`0x003BCEB0` → `0x003BD108` → SkyDraw `0x003CE568`) turns each of its three shells into `0x001DA610`, then draws it with SkyDrawShell's copy `0x003CE798` (the levels' `0x004A8158`). The three shells are the star field, a 256x256 picture and the 512x512 galaxy. Its triangles went out as GS packets, which the window drew in the 4:3 middle.\n- extractor: level 97 now carries that sky (`Level.sky_at`). Levels format for rac3 is now 17, with the launcher stamps moved to match.\n- `host/render.c`: `0x003CE798` is drawn natively, like the levels' copy: the shells sit around the camera and use the window's own view, so a wide window sh",
+      "mergedAt": "2026-11-24T10:13:18Z"
+     },
+     {
+      "number": 860,
+      "title": "fix(rac3): draw the dropship's heat haze from the decomp's whole TEX0",
+      "author": "Veradictus",
+      "untrustedBody": "The Galactic Rangers' dropship on Veldin still drew its thrusters' heat haze as overlapping pale-blue squares after #823 and #834. Neither change ever ran in a game: the strips they look for never reached them.\n\n**Cause.** The port draws 0x003C8400 from the decomp's functional C, `nonmatching/functional/func_L01_003C8400.c`. That file declared GetEffectTex (`func_00389598`) as returning `s32`, so hostgen kept a 32-bit cast. The copy strips' TEX0 reached the display list as `0x20213240` instead of `0x6_2021_3240`, with no TH and no TCC. `frame_copy_texture` never matched it, so no strip was marked as a frame copy. #823's snapshot was never used, #834 found no mask/copy pairs, and the copies were drawn as squares from the 2D path's target.\n\n**Fix.** rac3-decomp 3e4df279 declares `extern long func_00389598(s32)` in that file. This PR moves the pin there, which also brings in master's 242c17bd (20 matched functions).\n\n**Verification.** A hidden, muted run on box2 (llvmpipe) of the user's V",
+      "mergedAt": "2026-11-24T13:16:00Z"
+     },
+     {
+      "number": 861,
+      "title": "fix(rac3): keep the whole TEX0 in every effect and HUD texture call",
+      "author": "Veradictus",
+      "untrustedBody": "Follow-up to #860: the rest of the 32-bit GetEffectTex declarations.\n\n- Moves the rac3 pin to rac3-decomp `5eb0ce11`. That commit declares GetEffectTex (`func_00389598`, level 39's `func_L39_00589890`) and the HUD texture lookups (`func_00396A38`, `func_00396E18`, and their aliases) as returning 64 bits. It also widens the locals and parameters that carry the TEX0: the sprite draws `func_00397638` / `func_00397A18` take `unsigned long tex`, and `func_L09_00317890` / `func_L09_00317B20` take it as `long`. The retail bytes don't change; every function in the changed files was checked at every place.\n- `returns_64` now also lists GetEffectTex's level copies: PAL `func_L01_00404040`, NTSC-U `func_L01_00401CD0`, and NTSC-U's multiplayer `func_L39_00588720`. `func_L01_00365E28` (the vortex arc strip) only matches with a 32-bit declaration, and NTSC-U's level 39 callers are translated assembly that took an int. Before this, both cut the TEX0 at the level copy.\n\nGenerated C, PAL, before and af",
+      "mergedAt": "2026-11-24T14:12:54Z"
+     },
+     {
+      "number": 864,
+      "title": "feat(rac2): mod API for ride mods (hero pose, collision, held item, HUD text)",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: Going Commando had no hero update hook and none of the mod calls a ride mod needs.\n\nAfter:\n- rac2.player.update hook point and hero_set_pose on all discs (USA v1.01, v2.00, PAL)\n- collision_triangles for the level and for mobys\n- hero_held and moby_hide; moby flags (creature, placed, drawn, hidden)\n- HUD text lines drawn\n- mod functions also found by hook name (rac2 functions are named by address)\n\nTested: RAC-Board rides on Endako and Oozla (PAL): crates, enemies, ship, damage, swamp, fall.",
+      "mergedAt": "2026-11-24T17:50:58Z"
+     },
+     {
+      "number": 868,
+      "title": "fix(rac3): draw the open water as microprogram 10 does",
+      "author": "Veradictus",
+      "untrustedBody": "Florana's water was a grey sheet that followed the camera. #839 drew it without reading the VU1 program that actually builds it, and the guesses were wrong.\n\n**What the original does.** The draw callback (`func_L02_00310838`, 12 levels) frames a grid from the view and hands it to VU1 microprogram 10 (boot program `0x00116070`, 470 instructions). I disassembled the program and ran it offline on synthetic parameter blocks, then checked a C model of it against every vertex: position, both layers' ST/Q, colour and per-row fog all match.\n- **Grid.** The first row is the middle of the line where the view's bottom edge meets the plane: a bottom corner ray picked by the camera's roll in eighths, run along the horizontal right axis to the opposite side plane. After it come 50 rows 1 unit apart (`0x001DC568`), 50 rows 2 apart and 5 rows 200 apart along the horizontal forward axis, 1150 units in all. Each row has 33 points either side, the step the bottom line's length over 64, and it widens with",
+      "mergedAt": "2026-11-24T22:56:06Z"
+     },
+     {
+      "number": 869,
+      "title": "fix(rac3): draw the dropship's hull opaque, as the ties' own ALPHA_1 says (levels format 18)",
+      "author": "Veradictus",
+      "untrustedBody": "The Galactic Rangers' dropship on Veldin drew see-through: the cliffs, the towers and its own far side showed through the hull.\n\n**Cause.** The hull is not a moby. Class 6877 has no model in the level (its class data word stays 0); each tick it moves three ties of the level (6759, 6760 and 6762, placements 119 to 124 for the two ships) to its place, and the window draws moved ties with the mobys (`LevelScene::add_moved_scenery`). The hull pictures (tie_0020, 0021, 0022, 0028) are at alpha 0x0B to 0x1E, with some texels at 0. Each tie material's fifth A+D quadword is its own ALPHA_1. Most use 0x44, but those materials use 0x20, `(Cs - Cs) * FIX + Cs`: the source colour whatever the alpha, so the console draws the hull opaque. The export kept only the pictures' alpha (MASK, or the \"below full alpha → part-transparent\" rule in `scene/level.cpp`), so the window blended the hull at about 20%.\n\n**Fix.**\n- extractor: `formats.gs_alpha_opaque` reads a material's ALPHA_1. `tie_mesh` keys faces ",
+      "mergedAt": "2026-11-24T22:27:03Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 816,
+      "title": "fix(baker): keep authored probe regions independent of floor fitting",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Bake authored probe boxes at their configured bounds and spacing. Automatic floor fitting uses the level's dense spacing.\n- Retire `fit_to_floor` and ignore the old field when reading existing profiles. Update the native bake plan and cache revision.\n\n## Verification\n\n- Windows native pipeline and baker CLI suites passed (55 tests), including a regression that compares automatic grid placement before and after adding a fine authored box.\n- A native Windows bake of RAC1 NTSC level 11 with its original failing profile completed with 384 grids. The previous baker exceeded the 1,024-grid limit on the same export.\n- Strict port conventions, layering, shared files, and Android packaging checks passed. Two standalone packaging tests require Windows symlink privileges unavailable locally. An Android device bake and PAL disc bake were not run.",
+      "mergedAt": "2026-11-24T06:05:47Z"
+     },
+     {
+      "number": 817,
+      "title": "fix(rac3): restore multiplayer bindings in no-disc builds",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\nDeclare the multiplayer scissor and moby grid relink signatures in the PAL hostgen configuration and regenerate the NTSC-U declarations. Hostgen emits no-disc stubs for verified map copies referenced through generated C macros. Disc-backed generation still uses the entries it discovers.\n\nRename the hub's password error constant to avoid colliding with the Windows SDK macro while preserving its protocol value.\n\nThe initial scissor failure also occurred on develop before the baker change in #816.\n\n## Verification\n\n- Generated no-disc headers and compile-checked all 36 host C sources for each of PAL and NTSC-U with Clang.\n- Hostgen suite passed (384 tests, 153 skipped), including the no-disc map copy regression.\n- The NTSC-U generated configuration check and `git diff --check` passed.",
+      "mergedAt": "2026-11-24T04:32:21Z"
+     },
+     {
+      "number": 818,
+      "title": "feat(lighting): add cloud shadows and Early Lit cache quality",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Project animated cloud shadows onto direct sunlight in Early Lit and full-resolution shading. Rilgar enables the effect when Enhanced Shadows are active. Cloud tuning is available under Enhanced Developer Settings.\n- Add Early Lit cache quality to the game menu and launcher. Normal uses 4×4 cells and is selected by all Enhanced presets. High uses 2×2 cells.\n- Handle empty Early Lit guides, align cloud attenuation and cascade filtering across lighting paths, and apply cloud attenuation to backlit foliage.\n\n## Verification\n\n- Targeted Windows settings, menu catalog, foliage, Early Lit, sun-shadow, and renderer shader checks passed (9 CTest entries including setup).\n- Strict touched-line C++ conventions, module layering, PAL/NTSC host-hook parity, launcher type checking, and Prettier for the changed launcher file passed.\n- Launcher Enhanced tests passed. The full local launcher core run had one unrelated failure because this worktree lacks `games/rac5/decomp/README.md`.\n- Ea",
+      "mergedAt": "2026-11-24T06:22:22Z"
+     },
+     {
+      "number": 819,
+      "title": "feat(hostgen): continue P10b native VU0 inline lowering",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nContinue **#785**, preserving its original commits and authorship, then integrate develop `5d2c1a6b1` and finish the conservative native VU0 inline-assembly selection and validation. The upstream draft branch is unchanged: this is a fork-based continuation because I cannot push to its upstream-owned branch. No issue or ticket is closed by this PR.\n\nP10a is already merged as #776; this does not redo it. **#809 remains an explicit Windows RAC3 validation prerequisite**, tested only on a separate integration branch. Neither #809 nor P11 #815 is included in this delivery.\n\n## Native lowering and safety\n\n- Keep VU0 inline instructions in matched C as native C on function-local values, reusing the existing arithmetic emitter.\n- Reject untracked control state and immediate I instead of silently taking local zeros.\n- Track initialized vector/ACC components, broadcasts and rotated reads. Infer named-register state only within conservative straight-line regions, not across branches, ",
+      "mergedAt": "2026-11-26T01:48:05Z"
+     },
+     {
+      "number": 820,
+      "title": "perf(renderer): reduce startup and per-frame heap allocations",
+      "author": "pezzadev",
+      "untrustedBody": "Reduce CPU heap allocation during renderer setup and recurring Vulkan work. Reuse validated graph plans across equivalent imports, retain storage for changing raster inputs, pool statistics and temporary glslang operands, and parse Vulkan shader stages once during program linking. Cache matching continues to validate ownership, initial contents, and buffer bounds.\n\nIn the local 1920×1080 RAC1 NTSC Gaspar benchmark, both Classic and Enhanced recorded zero render-thread C++ heap allocations over 180 measured frames after 60 warm-up frames. Cold Enhanced allocations during the first 60 rendered frames fell from 151,484 to 97,224. The glslang operand pool increases cumulative allocated bytes by about 0.51 MiB while reducing allocation count. These measurements cover the renderer benchmark.\n\nValidation completed on Windows with Vulkan\n\n- Built and passed frame_graph_test, graph_compute_test, colour_graph_test, graph_submission_test, renderer_shader_test, stats_test, and perf_capture_test.\n-",
+      "mergedAt": "2026-11-24T08:25:23Z"
+     },
+     {
+      "number": 821,
+      "title": "fix(rac2): Siberius — enemy copies leave their squad as they die, off-screen picks take copies but not hidden riders",
+      "author": "Veradictus",
+      "untrustedBody": "Going Commando, Siberius (NTSC-U v1.01).\n\n**Squad lists.** An NG++ copy stayed on its squad's list after it died; only a slot CreateMoby gave out again took it off (#703). The squad's controller kept writing its alerts (+0x244, +0x2D0) into whatever sat in that slot, past a reused slot's 0x80 bytes of pvars (a claw's), and its count of live members never reached zero. A copy now comes off as its update or a mod's kill leaves it dead, and a tidy before each moby loop takes off any entry past the placed mobys that is no longer its live copy of the same class. #703's path stays.\n\n**Off-screen picks.** `undrawn_enemy()` (since #797/#808) rejected every pvars word outside the game's RAM, so copies were never off-screen targets. A copy's own pvars, as `enemy_copies.c` laid them out (`rac2_copy_pvars`), are now accepted; any other such word is still refused. The widened picks also no longer mark what the renderer would never draw: an enemy held hidden (+0x34 & 0x81, alpha < 8), as the cart ri",
+      "mergedAt": "2026-11-24T05:02:18Z"
+     },
+     {
+      "number": 822,
+      "title": "fix(rac2): never copy Siberius's cart riders or enemies on a moving platform",
+      "author": "Veradictus",
+      "untrustedBody": "Copies of Siberius's cart riders (3369) and shooters (3370) went invisible when killed with any weapon, claws still showing, and needed a second hit. The cart classes are now never copied, and nothing standing on a moving platform is either. Originals are untouched. Also registers `OPENRAC_RAC2_DEATH_TRACE` in common/env.h's table. Tests: rac2_enemy_copies (new cart_riders case), env_test.",
+      "mergedAt": "2026-11-24T05:21:02Z"
+     },
+     {
+      "number": 823,
+      "title": "fix(rac3): draw the dropship's heat haze from a native snapshot of the frame",
+      "author": "Veradictus",
+      "untrustedBody": "Up Your Arsenal: on Veldin, the Galactic Rangers' dropship's thrusters drew black boxes where their heat haze should be.\n\n**Which effect.** Veldin's class table (`lvl.vtbl`) maps class 6877 to the update 0x003C3D08. That update registers draw callback 0x003C8D60. Class 6877 is placed twice on Veldin, and its code is in exactly the ten levels the Rangers appear in. The callback draws two things:\n- The flames (0x003C88E0, through 0x0040BF20): additive, ALPHA 0x48, so they cannot go black.\n- The haze (0x003C8400): per thruster, a mask strip of effect texture 0x3B (ALPHA 0x6A, writes destination alpha), then a strip of GetEffectTex(-1), the frame copy, blended by that alpha (ALPHA 0x54, (Cs - Cd) Ad + Cd).\n\nThe haze is the only part that can turn black.\n\n**Cause.** The haze strips sampled the chip's frame copy at its GS block, the 2D path's emulation of the copy packet (0x141AD0). On the recorder's frames that copy holds no world, so the strip replaced the picture with black.\n\n**Fix (nativ",
+      "mergedAt": "2026-11-24T05:29:51Z"
+     },
+     {
+      "number": 824,
+      "title": "feat(launcher): the save editor reads NG++ tiers layouts 1 to 4 and writes 4",
+      "author": "Veradictus",
+      "untrustedBody": "NG++ 0.6.18 puts the Zodiac and the RYNO II on one path, Heavy, Mega, Ultra, Alpha to Omega, Ultima (marker `ngpp-tiers 4`). The editor now shows both as None to Ultima (max 12), reads layouts 1 to 4 (the RYNO II's Alpha and up move up two from layouts 1 to 3; the Zodiac's levels from layouts 1 and 2 move as before) and writes layout 4. Tests cover each layout.",
+      "mergedAt": "2026-11-24T05:39:06Z"
+     },
+     {
+      "number": 825,
+      "title": "fix(rac2): death trace builds for NTSC v2.00 and PAL",
+      "author": "Veradictus",
+      "untrustedBody": "#821's death_trace.c included moby_checks.h without `#define RAC2_MOBY_TARGET_RECORD func_002AB1F0` before it, as every other rac2 host file does. The header's default name is not renamed for the other releases, so rac2-ntsc2 and rac2-pal failed with an undeclared func_002AB1F0. The env-table failure from #821 was already fixed by #822.",
+      "mergedAt": "2026-11-24T06:24:40Z"
+     },
+     {
+      "number": 826,
+      "title": "feat(sdk): an accent colour for the paint material, interface 1.38",
+      "author": "Veradictus",
+      "untrustedBody": "The paint material recoloured a whole model, so a model's coloured details (Carbonox's red visor, its teal lamps) were flattened into the body colour.\n\n`OPENRAC_MOBY_MATERIAL_PAINT_ACCENT_AT(level, accent_rgb)` paints the model's strongly saturated texels in a second colour, brighter, lit as the body is. The accent rides in the material's bits 12 to 24, so no table member is added and older mods work unchanged; a port before 1.38 refuses it, so a mod checks `has_paint_accent()`.\n\nTests: moby_energy_shader (production mesh.frag, GL and Vulkan), moby_material_pack, mod_material.",
+      "mergedAt": "2026-11-24T06:44:33Z"
+     },
+     {
+      "number": 827,
+      "title": "feat(rac2): expose story hooks and scoped gameplay queries",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Adds fifteen generic inventory/story hook mappings and a proposed SDK 1.40 `on_play_query` API so native mods can own gameplay decisions without private host patches or activation bytes. The hooks and twenty query-point functions cover all three Going Commando discs: USA v1.01, PAL SCES_516.07 and USA v2.00.\n\nThe callback exposes scoped prerequisite, item-respawn, revisit-reward, extras-menu, shortcut and gate decisions. With no owner, on unload/load failure, on reentry or invalid output, the game keeps its original decision. Settings, seed state, receipts and destinations belong to the mod. Source hashes and edit counts guard the native query insertion; no game-function bodies or retail assets are included. See [the API contract and review validation](https://github.com/SavedbyBlood9/OpenRAC/blob/feat/rac2-archipelago-hooks/sdk/docs/gameplay-queries.md).\n\nAddresses [the latest review](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7156155989):\n\n- Spaceship queries wrap only ",
+      "mergedAt": "2026-11-25T15:53:59Z"
+     },
+     {
+      "number": 828,
+      "title": "feat(sdk): paint that draws a moby's effects in its colour, interface 1.39",
+      "author": "Veradictus",
+      "untrustedBody": "Paint repainted a moby's model but left the effects it makes in their own colours, and `weapon_look` refused paint, so a weapon's shots could only be recoloured by energy (which keeps most of the body's own colours).\n\n- `OPENRAC_MOBY_MATERIAL_PAINT_EFFECTS` (0x2000000): a bit on a paint material (with or without an accent). The moby's callback quads and the particles tied to it take the paint's colour at their own brightness, brighter with the paint's level, as energy's do. The model is painted as before.\n- `weapon_look` takes every material `moby_material` takes, paint included.\n- Interface 1.39, SDK 1.39.0, launcher API_MINOR, `has_paint_effects()`, MODS.md, locks and reference regenerated.\n- Tests: energy_effects and mod_material extended (both pass locally).",
+      "mergedAt": "2026-11-24T07:06:14Z"
+     },
+     {
+      "number": 829,
+      "title": "fix(rac3): keep the loading screen ship's glass on the hull between ticks",
+      "author": "Veradictus",
+      "untrustedBody": "Player report: on the loading screen between planets the ship's glass is left behind, out of step with the ship.\n\nThe cockpit glass is not in the hull's model. The boot program's copy of Going Commando's `render_environment_mapped_object` (`0x003A7EF8`, NTSC-U `0x003A7DB0`: GetEffectTex 0x15, colour `0x3CA5A281`, 38 world quads at joint 0 of the ship) writes it each tick as world quads, called by the flight (`0x003C1848` from the planet's draw callback `0x003C1660`) and as the ship's draw callback (`0x003A6C90`). The boot program's callback lists are not run through `wide_view.c`, so those quads had no owner and no id. A frame between ticks drew the hull part way from the last tick, but the glass where this tick had it. At the loading screen's 20 ticks a second, the glass slid off the ship.\n\n`0x003A7EF8` is now a wrap (`host/render.c`). While it runs, the ship is the draw owner, so its quads get the ship as their parent and stable ids. A frame between ticks then moves them from the las",
+      "mergedAt": "2026-11-24T07:13:40Z"
+     },
+     {
+      "number": 830,
+      "title": "fix(rac3): wrench sweep and camera line tests reach their vector math and coll_line",
+      "author": "Veradictus",
+      "untrustedBody": "Player report: box and enemy collisions are wonky, and the wrench misses a lot.\n\n**Root cause.** `wrench_sweep_test` (`func_L01_00446BF0`, called by `wrench_update` every swing) steps lines from hand to tip between the swing's start and end, testing each with coll_line. It adds the segment origins back through two file-local helpers written as VU0 inline assembly on GCC's `\"j\"` registers (`vec_add_copy_00446BF0`, `vec_add_l_00446BF0`). Clang does not know that register class, so hostgen made both helpers stubs. Every tested line then ran from `(p-a)t` to `(q-b)t`, near the world origin and not along the swing, so the wrench only hit by accident. The play logs show the two stubs reached 30 to 505 times a session.\n\n**Changes**\n- `clangast.vu0_macro_c`: VU0 macro-mode statements on `\"j\"` operands (`lqc2`, `sqc2`, `vadd`/`vsub` `.xyz`/`.xyzw`, `vmr32.xyzw`) are written as C on four floats a register, with operands loaded before and stored after, as the console's register allocation does. 1",
+      "mergedAt": "2026-11-24T07:53:10Z"
+     },
+     {
+      "number": 831,
+      "title": "fix(renderer): take the 2D layer's flat covers out to the screen's right and bottom edges",
+      "author": "Veradictus",
+      "untrustedBody": "Up Your Arsenal's pause menu darkening is recorded through the native 2D layer. The game draws it from -0.5 to 511.5 by -0.5 to 447.5, which on the GS covers every pixel (a pixel is filled from ceil(x0) to ceil(x1) - 1), but drawn at those coordinates natively the right and bottom half pixel stayed undarkened, a bright line along the window's right and bottom edges.\n\n`GifInterpreter::native_item` now moves a flat item's edge that lands in the screen's last column or line on to the edge, the same rule the packet path's plain fills already follow (`sprite()`, `fill_to_the_edges`). Edges inside the screen and those wholly past it are unchanged; textured items are unchanged.\n\nTest: `flat_item_to_the_edges` in renderer_gif_test (fails before, passes after).",
+      "mergedAt": "2026-11-24T08:27:00Z"
+     },
+     {
+      "number": 832,
+      "title": "fix(rac3): draw the loading screen's world on the flight that leaves a planet",
+      "author": "Veradictus",
+      "untrustedBody": "Leaving a planet, the loading flight is the level's own copy of the loading screen (Veldin's 0x004D7AE0 loop and 0x004D7658 level_load), not the boot program's. The window took the loaded level for the world and drew the planet being left round the ship with the flight's camera: Veldin's sky and terrain over the loading screen.\n\nlevel_load sets level_current to the next level as the loop starts; while it differs from the loaded story level, `openrac_game_flight` now names the loading world (level 97), as the boot program's flight from the front end already is.\n\nHost C only (no hostgen change); `tools.c` checked with the build's own flags (`-fsyntax-only -Werror`).",
+      "mergedAt": "2026-11-24T08:34:12Z"
+     },
+     {
+      "number": 833,
+      "title": "fix(rac3): draw Inferno Mode's Ratchet as the Infernox class the game swaps in",
+      "author": "Veradictus",
+      "untrustedBody": "Breaking an Inferno crate (crate_break, Veldin's 0x0033C520) sets the armour worn to 4 and calls hero_mesh_swap (0x00425A08), which copies the class data of the level's class 0x1F3A (Infernox) over Ratchet's slot: packet table, counts, texture usage and the slot's words at 0x00200670/0x00200DF0. It loads no pack and leaves the kept armour (0x001D4B60) and the skin byte (0x001427AB) alone.\n\nThe profile picked Ratchet's model only from those two, so in Inferno Mode the port kept drawing his armour or skin pack instead of Infernox.\n\n- `hero_class` now draws class 0x1F3A while his slot holds 0x1F3A's packet table (slots by class at the class data + 0xA50, the same in every level's copy, PAL and NTSC-U). The export has that class with his skeleton (111 joints).\n- Ending Inferno Mode re-attaches the pack, so he goes back to the armour or skin look. Normal armours and skins are picked as before.\n- `rac3_profile` test covers the swap, a skin worn during it, and the restore.",
+      "mergedAt": "2026-11-24T08:39:02Z"
+     },
+     {
+      "number": 834,
+      "title": "fix(rac3): draw the dropship's heat haze as round native haze patches",
+      "author": "Veradictus",
+      "untrustedBody": "The dropship's thrusters drew their heat haze as big pale-blue squares. Each patch of the game's haze (0x003C8400) is two strips: a mask of effect texture 0x3B that keeps the colour and writes only the destination alpha (ALPHA 0x6A), then the frame copy blended in by that alpha (ALPHA 0x54). #823 gave the copy a native snapshot, but the target never held a round mask, so every copy still covered its whole square, tinted by its vertex colour.\n\nNow the frontend turns each mask and copy pair over the same corners into a round patch of the native heat haze (the renderer the mods' haze uses): centred on the square, with half its side as the radius and the mask's alpha as the strength. It fades to the edge and is sized by the window's projection, so it is right at any resolution and aspect. The pairs leave the strip list. A copy strip with no mask still takes #823's path. Only frames that draw the world do this.\n\nTests: renderer_gif_test (frame_copy_haze_patches).",
+      "mergedAt": "2026-11-24T08:40:13Z"
+     },
+     {
+      "number": 835,
+      "title": "fix(port): tell the frame recorder's dropped anchors again in each level and game context",
+      "author": "Veradictus",
+      "untrustedBody": "The frame recorder's warning \"N of M commands anchored where the display list has no tag (dropped)\" was capped at 20 a session (`log::Capped told(20)` in `frontend/frame.cpp`). In the reported Up Your Arsenal log the front end and its movies used all 20 by line 10310, so the weapon upgrade screen later on (\"touch controls: dialog\", line 13991) could not show whether it dropped any commands.\n\n**Change (diagnostics only, no drawing changes):**\n- `capture_2d_path` notes the level program and the game's touch context (`openrac_game_touch`: play, menu, the upgrade's dialog, a scene) before it walks the list.\n- The warning is told up to five times in each such situation, and again when it changes. It now names the frame, the level and the context.\n\n**Tests:** `frame.cpp` compiles with the release preset's flags on the Mac. The game was not run; the next log from the user's play tells whether the upgrade screen drops recorded commands.",
+      "mergedAt": "2026-11-24T08:40:27Z"
+     },
+     {
+      "number": 836,
+      "title": "fix(rac3): skip the loading flight on Start and show the destination's planet",
+      "author": "Veradictus",
+      "untrustedBody": "- Start (Skip cutscenes on) now ends the loading flight once the level's files are read: the lap playing and the approach end, on the boot flight and on flights leaving a planet (the levels' own copy, reached from the frame hook). Before, it only dropped the 8 s hold on the boot flight, and did nothing leaving a planet.\n- The planet quad showed another picture: the paging cursor returns to the same GS blocks several times a frame and the record lookup took the first match. Records are now read last-first (shared effect_texture.h, the chip's latest upload), and the planet quad is drawn from the destination's picture in the flight state (+0 picture, +8 TEX0).\n- NTSC-U: the levels' copies are not paired (0 in rac3_addresses.h), so it gets the boot-flight part only.\n\nHost C only; the changed files checked with the build's flags (-fsyntax-only -Werror -Wall -Wextra). Not run.",
+      "mergedAt": "2026-11-24T08:49:25Z"
+     },
+     {
+      "number": 837,
+      "title": "fix(rac3): keep the Vid-comic password panel shut on the Phoenix",
+      "author": "Veradictus",
+      "untrustedBody": "Arriving on the Starship Phoenix opened the game's own \"Enter Password\" panel (text 0x18C2, ten underscores) over the corridor, every visit. Retail never shows it there.\n\n**Cause.** The panel is func_L03_003A3838 (Phoenix and Insomniac Museum only). It opens when its entry-flag getter returns nonzero. The level catalogue folds 8-byte `$gp` leaves by fingerprint, and on levels 03 and 24 it filed them under the wrong rows:\n\n| place (PAL) | what it is | catalogue row |\n|---|---|---|\n| 03:00482B80 / 24:0047A250 | the panel's flag getter (gp-0x379C) | func_L01_004CB548 |\n| 03:00482B88 / 24:0047A258 | the panel's flag clear | func_L01_004DB2E8 |\n| 03:004B8F30 / 24:004B03B8 | func_L01_004CB548's real twin (the flag func_L01_004CB540 sets: help box, HUD) | func_L01_004D8928 |\n| 03:004C6310, 03:004C8CD0 (24: 004BD798, 004C0158) | the real twins of func_L01_004D8928 / func_L01_004DB2E8 | their own L03 rows |\n\nPaired through those rows, Veldin's flag 0x001DB084 had two places on the Phoenix, so t",
+      "mergedAt": "2026-11-24T09:00:49Z"
+     },
+     {
+      "number": 838,
+      "title": "chore(rac3-ntsc): regenerate the release carry from rac3-pal's tables",
+      "author": "Veradictus",
+      "untrustedBody": "The release-carry check failed on develop after #830 and #836: NTSC-U's hostgen tables were not what release_carry_rac3.py writes. This is the tool's output, unchanged.",
+      "mergedAt": "2026-11-24T09:01:48Z"
+     },
+     {
+      "number": 839,
+      "title": "fix(rac3): draw the open water natively (Florana's rivers and eleven more levels)",
+      "author": "Veradictus",
+      "untrustedBody": "Florana's water was invisible while swimming in it worked.\n\n**Cause.** Up Your Arsenal's open water (rivers and pools at one height, class 2871 on Florana) is not one of the game's liquid strips. Its draw callback, `func_L02_00310838` (DrawFrame's third callback list), loads a VU1 program of its own (microprogram 10). It sends that program a prebuilt GS packet and 0x2B quadwords of parameters, and the program tessellates the plane. The port runs no VU1 programs, so nothing was drawn. The collision and the swimming are the game's C, which is why they still worked.\n\n**Fix.** `port/game/rac3-pal/host/water_plane.c` replaces that callback (a `host` row in libraries.tsv, bound at all of its places) and draws it natively from the same inputs. It uses the routines the game's other liquids already go through (class 6576's LiquidSurfaceDraw): VU1_addGSregister for the GS state, then the world-space strip routine (Veldin's `0x00408AAC` after its setup `0x00407588`). The window already draws thos",
+      "mergedAt": "2026-11-24T09:03:04Z"
+     },
+     {
+      "number": 840,
+      "title": "chore(sources): rac3-decomp d3f574b8",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 pin to rac3-decomp master d3f574b8 (merged PRs 142, 143, 145) and regenerates the NTSC-U release tables (release_rac3.py, rac3_level_pairs.py, release_carry_rac3.py).",
+      "mergedAt": "2026-11-24T09:06:09Z"
+     },
+     {
+      "number": 841,
+      "title": "chore(import): rac3-decomp 9f380a0a, the L07 assembly fix upstream",
+      "author": "Veradictus",
+      "untrustedBody": "Moves OpenRAC's only rac3-decomp patch (func_L07_003C8BA0's assembly lines with \\n escapes) into rac3-decomp master as 9f380a0a, drops the patch and moves the pin, so games/rac3/decomp sits on master with no local changes. The source text is the same, so the port's tables don't change.",
+      "mergedAt": "2026-11-24T09:15:24Z"
+     },
+     {
+      "number": 842,
+      "title": "chore(import): rac3 decomp carries PRs 142, 143 and 145 to NTSC-U",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 decomp pin to 626eebd0 (NTSC-U carry; fixes the Checks failure on rac3-decomp master).",
+      "mergedAt": "2026-11-24T09:39:31Z"
+     },
+     {
+      "number": 843,
+      "title": "fix(rac1): draw particles in levels mounted in expanded memory",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: a rac1 level mounted in expanded memory (256 MiB, e.g. a big custom map) drew no particles at all: no fire, sparks or smoke.\nAfter: particles draw there as in any other level.\nHow: the particle pass no longer skips a pool past 0x01FE0000, and texture addresses are no longer masked to 32 MiB.\nTested: OpenRAC Museum (expanded memory) shows its fire, sparks and mist; normal levels unchanged.",
+      "mergedAt": "2026-11-24T10:11:30Z"
+     },
+     {
+      "number": 844,
+      "title": "fix(rac3): loading screen's stars and galaxy wide, smooth approach",
+      "author": "Veradictus",
+      "untrustedBody": "Two loading-flight reports: the star field stopped at 4:3 while the ship's trail filled the window, and the ship dropped frames in the last part (the approach).\n\n**Stars and galaxy.** They are the scene pack's own sky: pack word 0 bit 0 means word 9 is a sky at the data base. LoadSky's boot copy (`0x00398A48`) makes it the boot program's sky, and the loading draw (`0x003BCEB0` → `0x003BD108` → SkyDraw `0x003CE568`) turns each of its three shells into `0x001DA610`, then draws it with SkyDrawShell's copy `0x003CE798` (the levels' `0x004A8158`). The three shells are the star field, a 256x256 picture and the 512x512 galaxy. Its triangles went out as GS packets, which the window drew in the 4:3 middle.\n- extractor: level 97 now carries that sky (`Level.sky_at`). Levels format for rac3 is now 17, with the launcher stamps moved to match.\n- `host/render.c`: `0x003CE798` is drawn natively, like the levels' copy: the shells sit around the camera and use the window's own view, so a wide window sh",
+      "mergedAt": "2026-11-24T10:13:18Z"
+     },
+     {
+      "number": 845,
+      "title": "feat(rac2): expose PlatinumBolts_CountTotal hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 846,
+      "title": "feat(rac2): expose Hero_UpdateCollectionProgress hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 847,
+      "title": "feat(rac2): expose Save_Serialize hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 848,
+      "title": "feat(rac2): expose Save_NewGame hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 849,
+      "title": "feat(rac2): expose Moby_EndakoRescue_Update hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 850,
+      "title": "feat(rac2): expose Moby_TaboraWrench_Update hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 851,
+      "title": "feat(rac2): expose Moby_PrisonWrench_Init hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 852,
+      "title": "feat(rac2): expose Moby_TodanoTrader_Update hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 853,
+      "title": "feat(rac2): expose Moby_PrisonPlumber_Update hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 854,
+      "title": "feat(rac2): expose Moby_PrisonController_Update hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 855,
+      "title": "feat(rac2): expose Moby_SiberiusThief_Update hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 856,
+      "title": "feat(rac2): expose Moby_BoldanCutscene_Update hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 857,
+      "title": "feat(rac2): expose Moby_HypnomaticPart_Update hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 858,
+      "title": "feat(rac2): expose Moby_CountKill hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 859,
+      "title": "feat(rac2): expose Menu_Extras hook",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Superseded by **#827**, following [maintainer feedback](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7137720643) to consolidate the hooks into one PR. The combined proposal now includes all fifteen USA v2.00 mappings and removes the mod-specific SDK aliases. Please review #827; this split proposal is closed to avoid conflicting generated SDK files.\n\n---\n\nPrevious split proposal:\n\nCI follow-up: this hook PR also carries two shared prerequisite fixes for failures already present on its `develop` base: regenerate `docs/SOURCES.md` from the pinned RAC3 metadata, and update the launcher save-transfer test's legacy RYNO II/NG++ layout-4 expectations. Save/game behavior is unchanged; the raw-record and save round-trip assertions remain intact. The complete Windows launcher core suite passes (603 passed, 1 existing ignored). Generated tables, SDK bindings/reference checks and RAC2 parity pass on each of the fifteen updated hook branches. Fresh GitHub CI is pending.\n\n---\n\nExposes **"
+     },
+     {
+      "number": 860,
+      "title": "fix(rac3): draw the dropship's heat haze from the decomp's whole TEX0",
+      "author": "Veradictus",
+      "untrustedBody": "The Galactic Rangers' dropship on Veldin still drew its thrusters' heat haze as overlapping pale-blue squares after #823 and #834. Neither change ever ran in a game: the strips they look for never reached them.\n\n**Cause.** The port draws 0x003C8400 from the decomp's functional C, `nonmatching/functional/func_L01_003C8400.c`. That file declared GetEffectTex (`func_00389598`) as returning `s32`, so hostgen kept a 32-bit cast. The copy strips' TEX0 reached the display list as `0x20213240` instead of `0x6_2021_3240`, with no TH and no TCC. `frame_copy_texture` never matched it, so no strip was marked as a frame copy. #823's snapshot was never used, #834 found no mask/copy pairs, and the copies were drawn as squares from the 2D path's target.\n\n**Fix.** rac3-decomp 3e4df279 declares `extern long func_00389598(s32)` in that file. This PR moves the pin there, which also brings in master's 242c17bd (20 matched functions).\n\n**Verification.** A hidden, muted run on box2 (llvmpipe) of the user's V",
+      "mergedAt": "2026-11-24T13:16:00Z"
+     },
+     {
+      "number": 861,
+      "title": "fix(rac3): keep the whole TEX0 in every effect and HUD texture call",
+      "author": "Veradictus",
+      "untrustedBody": "Follow-up to #860: the rest of the 32-bit GetEffectTex declarations.\n\n- Moves the rac3 pin to rac3-decomp `5eb0ce11`. That commit declares GetEffectTex (`func_00389598`, level 39's `func_L39_00589890`) and the HUD texture lookups (`func_00396A38`, `func_00396E18`, and their aliases) as returning 64 bits. It also widens the locals and parameters that carry the TEX0: the sprite draws `func_00397638` / `func_00397A18` take `unsigned long tex`, and `func_L09_00317890` / `func_L09_00317B20` take it as `long`. The retail bytes don't change; every function in the changed files was checked at every place.\n- `returns_64` now also lists GetEffectTex's level copies: PAL `func_L01_00404040`, NTSC-U `func_L01_00401CD0`, and NTSC-U's multiplayer `func_L39_00588720`. `func_L01_00365E28` (the vortex arc strip) only matches with a 32-bit declaration, and NTSC-U's level 39 callers are translated assembly that took an int. Before this, both cut the TEX0 at the level copy.\n\nGenerated C, PAL, before and af",
+      "mergedAt": "2026-11-24T14:12:54Z"
+     },
+     {
+      "number": 862,
+      "title": "fix(port): rac1's freeze screens keep the Field of View they were frozen with",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nRatchet & Clank's freeze screens (level mode 4) now keep the player's Field of View.\n\n- `GameProfile::freeze_mode()` (`port/game/common/profile.h`) names a game's freeze mode, the way `pause_mode()` names its pause menu's. rac1's is 4 (`port/game/rac1/profile.cpp`).\n- In `frame.cpp` (where the kept tick takes the camera it was paused with), a frame in the freeze mode is treated like a frame in the pause mode: the world under it keeps the camera it had in play (`paused_from_play`).\n\n## Why\n\nThe freeze mode covers the help text, the prompts (the ship's, the hoverbike exit), the memory card dialog and a mod's own freeze. Each draws the level again as it stopped (`draw_dialog_background_and_text` → `DrawDebugProfiler` with mask 0x100FF). The frame took mode 4 for \"no gameplay view\", so the player's Field of View was dropped for those frames: with a wider Field of View than the default, the frozen world jumped to the native lens, visibly zoomed in, for as long as the screen was up.",
+      "mergedAt": "2026-11-25T15:14:11Z"
+     },
+     {
+      "number": 863,
+      "title": "feat(sdk): the level's play tick and the freeze mode's tick and picture as rac1 hook points",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nThree new rac1 hook points for mods. Together they let a mod stop the world under a menu of its own, the way the game does for its help and prompt screens (its freeze mode, level mode 4):\n\n- **`rac1.level.update_play`** (`Level_UpdatePlay`, `void()`): `handle_pause_input`, the level's tick in play (mode 0). It runs the pause, freeze and help triggers, then the mobys, the hero, the particles, the camera, the sound, the HUD's elements and the frame counters. A replacement that returns without calling the original holds the world for that tick, as the game does when it changes mode.\n- **`rac1.freeze.update`** (`Freeze_Update`, `void()`): `update_mode_freeze`, the freeze mode's tick, by `mode_freeze_info`'s kind (0 to 8 are the game's). A mod enters its own kind with `mode_freeze_init` (found by name) and runs it here, before or after the original. The original runs the sound and, once the mode has been left, puts the sounds and the music back on.\n- **`rac1.freeze.draw`** (`Freeze",
+      "mergedAt": "2026-11-25T15:46:41Z"
+     },
+     {
+      "number": 864,
+      "title": "feat(rac2): mod API for ride mods (hero pose, collision, held item, HUD text)",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: Going Commando had no hero update hook and none of the mod calls a ride mod needs.\n\nAfter:\n- rac2.player.update hook point and hero_set_pose on all discs (USA v1.01, v2.00, PAL)\n- collision_triangles for the level and for mobys\n- hero_held and moby_hide; moby flags (creature, placed, drawn, hidden)\n- HUD text lines drawn\n- mod functions also found by hook name (rac2 functions are named by address)\n\nTested: RAC-Board rides on Endako and Oozla (PAL): crates, enemies, ship, damage, swamp, fall.",
+      "mergedAt": "2026-11-24T17:50:58Z"
+     },
+     {
+      "number": 865,
+      "title": "feat(sdk): pictures of a mod's own in its overlay, and a layer under the HUD, interface 1.41",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nMods can now draw their own pictures in the overlay, and draw under the game's HUD. Interface 1.41:\n\n- **`overlay_image_create(mod, &image)` / `overlay_image_destroy(mod, id)`**: the port keeps a copy of an RGBA picture (`openrac_overlay_image`: 1 to 4096 pixels a side; `OPENRAC_OVERLAY_IMAGE_SMOOTH` for bilinear with mipmaps, else the nearest pixel) and returns its id. A mod may keep 256 pictures and 128 MB at most (`OPENRAC_HOOK_FULL` past that). They are kept through level loads and dropped with `overlay_image_destroy` or the mod's unload. Any thread.\n- **`openrac_overlay.image(context, id, x, y, w, h, angle, rgba)`**: draws one of the mod's pictures centred on a point of the 512 x 448 picture. `w` and `h` are in the picture's units down, so the picture keeps its shape on a wide frame as text does. It turns `angle` radians counter-clockwise as shown, each texel is multiplied by `rgba`, and `set_blend` applies. **`image_quad(context, id, xy, uv, rgba)`** stretches a picture ",
+      "mergedAt": "2026-11-26T20:26:14Z"
+     },
+     {
+      "number": 866,
+      "title": "fix: mouse selects a menu item only when over it (rac1, rac2)",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** in rac1 menus (e.g. the main menu), moving the mouse off the items stepped the d-pad, so the selection jumped between options. Hovering Exit or a mod's row in the rac1 main menu did nothing. In rac2, moving onto an item two or more rows away moved the selection one step only, so it stopped short.\n\n**After:** the selection moves only when the pointer is over an item, and goes all the way to it. Off the items nothing changes. In rac1, Exit and the mods' rows react to the mouse like the game's rows.\n\n**How:** rac1: off a page's items the mouse no longer feeds the d-pad stepper (dialogs without items keep it); the pointer check also accepts the port's statics, where Exit and the mods' rows live. rac2: hovering queues all the steps to the item (the click walk, without Cross); a click on the way confirms it.\n\n**Tested:** in the container, NTSC main menus of rac1 and rac2: mouse moved around the screen (selection stays), hover on rac1 Exit and on rac2 Options from New Game (select",
+      "mergedAt": "2026-11-25T08:03:37Z"
+     },
+     {
+      "number": 867,
+      "title": "fix: resolve shadows visually appearing in-front of text for HUD text",
+      "author": "WeeDoogie",
+      "untrustedBody": "Without texture pack before:\r\n\r\n<img width=\"721\" height=\"241\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3d119bbf-32ae-46c3-be10-6bdd12341f49\" />\r\n\r\n\r\nWithout texture pack after:\r\n\r\n<img width=\"783\" height=\"196\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3f71cc00-f488-4409-b851-09116e9f8bd8\" />\r\n\r\n\r\nWith texture pack before:\r\n\r\n<img width=\"757\" height=\"232\" alt=\"image\" src=\"https://github.com/user-attachments/assets/29dabd4e-9c5c-4ffb-b65b-207710c9818a\" />\r\n\r\nWith texture pack after:\r\n\r\n<img width=\"721\" height=\"195\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2ce0bed7-5180-456b-a011-13b192005787\" />"
+     },
+     {
+      "number": 868,
+      "title": "fix(rac3): draw the open water as microprogram 10 does",
+      "author": "Veradictus",
+      "untrustedBody": "Florana's water was a grey sheet that followed the camera. #839 drew it without reading the VU1 program that actually builds it, and the guesses were wrong.\n\n**What the original does.** The draw callback (`func_L02_00310838`, 12 levels) frames a grid from the view and hands it to VU1 microprogram 10 (boot program `0x00116070`, 470 instructions). I disassembled the program and ran it offline on synthetic parameter blocks, then checked a C model of it against every vertex: position, both layers' ST/Q, colour and per-row fog all match.\n- **Grid.** The first row is the middle of the line where the view's bottom edge meets the plane: a bottom corner ray picked by the camera's roll in eighths, run along the horizontal right axis to the opposite side plane. After it come 50 rows 1 unit apart (`0x001DC568`), 50 rows 2 apart and 5 rows 200 apart along the horizontal forward axis, 1150 units in all. Each row has 33 points either side, the step the bottom line's length over 64, and it widens with",
+      "mergedAt": "2026-11-24T22:56:06Z"
+     },
+     {
+      "number": 869,
+      "title": "fix(rac3): draw the dropship's hull opaque, as the ties' own ALPHA_1 says (levels format 18)",
+      "author": "Veradictus",
+      "untrustedBody": "The Galactic Rangers' dropship on Veldin drew see-through: the cliffs, the towers and its own far side showed through the hull.\n\n**Cause.** The hull is not a moby. Class 6877 has no model in the level (its class data word stays 0); each tick it moves three ties of the level (6759, 6760 and 6762, placements 119 to 124 for the two ships) to its place, and the window draws moved ties with the mobys (`LevelScene::add_moved_scenery`). The hull pictures (tie_0020, 0021, 0022, 0028) are at alpha 0x0B to 0x1E, with some texels at 0. Each tie material's fifth A+D quadword is its own ALPHA_1. Most use 0x44, but those materials use 0x20, `(Cs - Cs) * FIX + Cs`: the source colour whatever the alpha, so the console draws the hull opaque. The export kept only the pictures' alpha (MASK, or the \"below full alpha → part-transparent\" rule in `scene/level.cpp`), so the window blended the hull at about 20%.\n\n**Fix.**\n- extractor: `formats.gs_alpha_opaque` reads a material's ALPHA_1. `tie_mesh` keys faces ",
+      "mergedAt": "2026-11-24T22:27:03Z"
+     },
+     {
+      "number": 870,
+      "title": "fix(launcher): pick a mod version whose hook points this launcher has",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nThe launcher now picks a mod version by its hook points as well as its mod interface.\n\n- `hook_ids::missing(game, hooks)` (`launcher/core/src/hook_ids.rs`) lists the hook ids of a version that this launcher's port does not have. It reads the table that is already built in (`hook_ids.json`, generated by `sdk/tools/gen_binding.py` from the port's bindings), so there is no second list. Only ids of the game being installed for are checked (`rac1.*` on rac1). Names and aliases (`Hero_TurnToHeading`, a disc's symbol) are not, since the table holds names but not every alias. Another game's ids (`rac2.*` on a mod for both) are not checked either. A version with no hooks needs none.\n- **Resolver** (`resolver.rs`, `pick`): the newest version that fits the interface *and* the hook points wins. When the newest is skipped for its hook points, `PlanNote::OlderForHooks { id, name, picked, newest, hooks }` says so, as `OlderForApi` does for the interface. When no version fits, the reason is `",
+      "mergedAt": "2026-11-25T02:08:17Z"
+     },
+     {
+      "number": 871,
+      "title": "fix(rac3): move the loading flight's exhaust between ticks, motion probe",
+      "author": "Veradictus",
+      "untrustedBody": "The last part of the first loading flight (the approach to the planet) staggered. This time it was measured in a run before anything was changed.\n\n**How it was measured.** Hidden, muted runs on box2: new game to Veldin, and loading a save (the same boot flight, to the Phoenix). Vulkan with its render thread (the path the report came from), 480x270, `OPENRAC_FOCUSED_PACING`, and the new `OPENRAC_MOTION_LOG`. Each run drew about 450 frames over the approach's 123 ticks.\n\n**What it showed.**\n- The approach runs at 20 ticks a second (`loading.c` stretches it 2.5 times). The game's work is about 1 ms a tick, so the frames are not slow.\n- The ship was drawn part way between ticks every frame: each frame's move was 1.01 to 1.02 times what its pace predicts (median). The glass was too, and the eye does not move in the approach.\n- The sky's shells turn only about 0.04° a tick. The planet stands still.\n- The exhaust did not move between ticks. Each frame had about 130 effect quads, and only 25% ",
+      "mergedAt": "2026-11-25T00:16:36Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "llesieur99",
+    "nickyyOO",
+    "pezzadev",
+    "Promises",
+    "SavedbyBlood9",
+    "Veradictus",
+    "WeeDoogie"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 249,
+      "title": "[SteamOS/Linux] Completed RAC1 – Excellent experience, with a few bugs and suggestions",
+      "author": "kwfrrb562c-boop"
+     }
+    ],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 472,
+      "title": "refactor(names): the level hook the weapon quick select's paused mode calls",
+      "author": "Promises",
+      "untrustedBody": "## What\n\n`func_0026F7B0` (was `stub_empty_20`) becomes `level_hook_hero_button_hold_timers`. Only the name changes, plus comments at its definition (`src/game/0026EA00.c`) and at mode 7 in the three UpdateModalState sources (`src/game/00286738-g8.c`, `src/pal/game/00287018-g8.c`, `src/us2/game/00287140-g8.c`).\n\n## Why\n\nIn the boot the function is an empty 8-byte stub, but it is a level hook: each level's program puts its own function at that symbol. In every one of USA v2.00's 27 level programs, its resolved value is that level's place of `hero_update_button_hold_timers` (`func_L00_002CB218`, the hero's double-tap timers):\n\n- 0x2CB4C0 in level 0;\n- 0x2C3978 in level 1;\n- 0x2EDD80 in level 4;\n- …\n- 0x2D21C0 in level 30.\n\nThese values come from the build's resolved symbols per program (`build/us2/<program>/config/undefined_symbols.ld`), compared with the `places` column of `config/us2/levels/functions.tsv`.\n\nUpdateModalState's mode 7 is the weapon quick select's paused mode. It calls thi"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": [
+     {
+      "number": 470,
+      "title": "Jamming Array Cutscene Crash",
+      "author": "CrossOut4"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "Promises"
+   ]
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "9b22ff3c92b04431e64efd4c1d620d99f3f8c23b",
+       "title": "feat(levels): match 20 functions",
+       "author": "Lynder063",
+       "date": "2026-11-24T23:52:34Z"
+      },
+      {
+       "sha": "5eb0ce11eec7f7a87b7b8bdbbef88a1d03640c27",
+       "title": "chore(progress): carry the TEX0 declarations to NTSC-U; 15809 of 16589 functions",
+       "author": "Veradictus",
+       "date": "2026-11-24T14:10:12Z"
+      },
+      {
+       "sha": "ba2519bd42296aa2e916417a1296e1dfe309c3bb",
+       "title": "fix: keep the whole 64-bit TEX0 from the effect and HUD texture lookups",
+       "author": "Veradictus",
+       "date": "2026-11-24T13:50:55Z"
+      },
+      {
+       "sha": "3e4df27960657afd9f7a1be4c6bf934405ad95c2",
+       "title": "fix(levels): keep GetEffectTex's whole TEX0 in the dropship's heat haze (func_L01_003C8400)",
+       "author": "Veradictus",
+       "date": "2026-11-24T12:16:45Z"
+      },
+      {
+       "sha": "242c17bd5cc83f75bfb8bf00a4b8d1541afbf945",
+       "title": "feat(levels): match 20 functions in level 2 (florana) and level 7 (annihilation nation) and level 10 (zeldrin starport) and level 19 (thran asteroid belt) and shared level code",
+       "author": "bigbeno37",
+       "date": "2026-11-24T11:18:53Z"
+      },
+      {
+       "sha": "626eebd0dd996b0cbfbc5b7adb322790c953c9cc",
+       "title": "chore(us): carry #142, #143 and #145 to NTSC-U",
+       "author": "Veradictus",
+       "date": "2026-11-24T09:39:06Z"
+      },
+      {
+       "sha": "9f380a0a207393bb9eb91feeb30038776f088e94",
+       "title": "Write func_L07_003C8BA0's assembly lines with \\n escapes",
+       "author": "Veradictus",
+       "date": "2026-11-24T09:14:25Z"
+      },
+      {
+       "sha": "d3f574b8af5b26cb998474c9a1b2f6d29a15341a",
+       "title": "chore(progress): 15789 of 16589 functions",
+       "author": "Veradictus",
+       "date": "2026-11-24T09:04:30Z"
+      },
+      {
+       "sha": "218481303e504f6ad4b70960b476d16bccbbc153",
+       "title": "feat(levels): port 36 PAL level functions (#145)",
+       "author": "TheBoso",
+       "date": "2026-11-24T09:04:10Z"
+      },
+      {
+       "sha": "c84186ea8f563210e2548162e447d7ebcf081081",
+       "title": "Match 5 level 7 functions (#142)",
+       "author": "xx255q",
+       "date": "2026-11-24T09:03:44Z"
+      },
+      {
+       "sha": "82c54f7ea25f9733f86c12ec557558f7c1072566",
+       "title": "Match func_L03_004495E8, func_L03_003B6F98 and func_L05_0035DA38; near-miss updates (#143)",
+       "author": "Promises",
+       "date": "2026-11-24T09:01:22Z"
+      },
+      {
+       "sha": "41ff3eec9cf81feb1cce115b05a9508ee6a65fd2",
+       "title": "fix(levels): correct 1 declarations of functions that are not matched yet",
+       "author": "bigbeno37",
+       "date": "2026-11-24T08:49:35Z"
+      },
+      {
+       "sha": "c62db12f189eb6ffcb51900a64338bcc7f1d1f20",
+       "title": "feat(levels): match 8 functions in level 7 (annihilation nation) and shared level code",
+       "author": "bigbeno37",
+       "date": "2026-11-24T06:37:02Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 13,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 145,
+      "title": "feat(levels): port 36 PAL level functions",
+      "author": "TheBoso",
+      "untrustedBody": "Port the 36 B36 PAL functions that still used INCLUDE_ASM on 651d83ea0. Existing localdecomp bodies in the affected sources are preserved. The patch reconciles the associated file flags, division rows and near-miss records. All 36 functions occur in at least one level that rebuilt byte-for-byte.\n\n### PAL validation on Ubuntu\n\n- Core setup and full core build both exited 0. Retail SHA-1s matched for frontbin (5a7ff1fe9c73a63c6ce6fe7b5f80cd7cab3aa553), boot_elf (e0a4e82e9a363a64db5a555db8c8f927ef58c3d8) and i5bootn (c1166658edad1b6b04b7671af77fff53f2560e71).\n- The full 49-level run exited 1 with 38 matches. Levels 01?10 had started with conflicting declarations or the wrong VU flags on a file split. After correcting the integration, their targeted recheck at bc16dbd56 exited 0 with 10/10 matches. Combined coverage is 48/49 retail ELFs and disc overlays.\n- **Level 24 (Insomniac Museum)** exited 1 in level_symbols.py. Its two unchanged callers require func_L01_00412708 at different address"
+     },
+     {
+      "number": 146,
+      "title": "feat(levels): match 19 functions in levels 1, 2, 4 and 10",
+      "author": "TheBoso",
+      "untrustedBody": "## Functions\n\n19 functions, all plain C, in one commit. Every one is byte-exact at every place it has in the 49 PAL levels. Free functions and near-miss drafts finished by Codex and Claude workers (round 23).\n\n- `func_L01_00392130`, `func_L01_00392F08`, `func_L01_00393150`, `func_L01_00393390`, `func_L01_003937E8`, `func_L01_00394828` (ports of same-size twins, in `L01_00391F98.c`)\n- `func_L01_0032F8E8`, `func_L01_0033F530`, `func_L01_00352E60`\n- `func_L01_00300890` (cut of `L01_003006C0.c`, without `-mno-split-addresses`)\n- `func_L01_0035DC18` (`switch` that compiles to compares; `-mvu0-use-vf0-vf2` on its file)\n- `func_L01_003D7C60` (two jump tables)\n- `func_L01_003E1F68` (`switch` that compiles to compares)\n- `func_L01_004845E8` (5-entry jump table; cut of `L01_00483FC0.c`, `@ps2as`)\n- `func_L01_00490050` (`switch`)\n- `func_L01_004A2FC0`\n- `func_L02_00350478` (two `switch`es, one a 10-entry jump table; cut with `-mvu0-use-vf0-vf2`)\n- `func_L04_003BFB80` (`switch` that compiles to co"
+     },
+     {
+      "number": 147,
+      "title": "feat(levels): match 38 more shared level functions open-rac-engine names",
+      "author": "manstie",
+      "untrustedBody": "Follows #110, and is the last pull request from the open-rac-engine branch. It adds 38 more shared level 1 functions that open-rac-engine names or that its layouts made reachable. Every function matches at L01 and at one other level where it exists, and every block of each changed file was checked again after each insert. The notes below list the functions that also need a `divs_nops.txt` or `sq_ra_funcs.txt` row, a new flag on their file, or a per-level call alias.\n\n## Functions\n\n**bc6ca7c0**: 11 functions, 4 file cuts\n- `func_L01_0030BF20` (coil_arc_sparks)\n- `func_L01_0031CCE8` (bouncer_update): divs_nops row\n- `func_L01_003298C8` (debris_spawn): new `L01_003298C8.c` on the sq route (sq_ra row); the rest of the old file is now `L01_00329AD0.c`\n- `func_L01_00397278` (agent_comet_glow_draw)\n- `func_L01_0038A708` (nitro_v5_update): divs_nops row\n- `func_L01_00425B18` (wrench_load)\n- `func_L01_00425FE0` (clank_texture_load): `L01_00425FE0.c` is now `@ps2as`\n- `func_L01_0042CE68` (gadget"
+     },
+     {
+      "number": 148,
+      "title": "Match func_003EF7F8 and func_003EFBB0 with split addresses (cut 3EE160.c and 3EF658.c)",
+      "author": "Promises",
+      "untrustedBody": "Two front-end functions from the files claimed in #3, the frontbin and boot_elf copies of one function, which match only with split addresses. To give them that, this pull request cuts 3EE160.c and 3EF658.c.\n\n## Functions\n\n2 functions as C:\n\n- frontbin `func_003EF7F8` (3c36db51), 948 bytes, in the new `src/frontbin/3EF1B8.c`.\n- boot_elf `func_003EFBB0` (8e5c9b46), the same code, in `src/boot_elf/text/3EF658.c`.\n\nEach also checks MATCH with `--version us`, with `--no-context`, and with both together.\n\n**The cut (33a54907).** Both functions match only with split addresses (gcc's default), and give 216 differences under `-mno-split-addresses`, their files' current line. So the files are cut where `config/*/inventory.tsv` starts a function, and the middle parts drop `-mno-split-addresses`:\n\n- frontbin: 3EE160.c keeps 0x3EE160–0x3EF1B8 (unchanged line); the new **3EF1B8.c** has 0x3EF1B8–0x3EFEB8 (split addresses); the new **3EFEB8.c** has 0x3EFEB8–0x3F08E0 (unchanged line).\n- boot_elf: 3EF6"
+     },
+     {
+      "number": 149,
+      "title": "feat(decomp): match 19 PAL and NTSC-U functions",
+      "author": "GianniGr",
+      "untrustedBody": "## Summary\n\nMatch 19 placements from compiled C: one PAL level function and 18 native NTSC-U functions. Keep the remaining attempts unlinked; the separate `docs(nonmatching)` commit records 16 drafts and their remaining differences.\n\n### `feat(decomp): match 19 PAL and NTSC-U functions`\n\n| Target | Matched functions |\n| --- | --- |\n| PAL level 07 | `func_L07_003A8908` |\n| NTSC-U boot | `func_U_003B6430` |\n| NTSC-U frontbin | `func_U_0037D200`, `func_U_003B0C70` |\n| NTSC-U level 03 | `func_U_L03_003A0F70`, `func_L03_003A1370`, `func_L03_003A2C68`, `func_L03_0040F080` |\n| NTSC-U level 07 | `func_U_L07_003A5E00`, `func_L07_003A4F28`, `func_U_L07_003A8570`, `func_U_L07_003AC710`, `func_L07_003B7490`, `func_U_L07_003E0D90`, `func_U_L07_00422138` |\n| NTSC-U level 23 | `func_U_L23_003A6870`, `func_U_L23_00403E30`, `func_U_L23_00446600` |\n| NTSC-U level 28 | `func_U_L28_003915C8` |\n\nThe PAL level 07 owner enables `-mvu0-use-vf0-vf2` for the whole file so the shared vector helpers can reproduce"
+     },
+     {
+      "number": 150,
+      "title": "feat(levels): match 20 shared level 1 and level 7 functions",
+      "author": "cadelass",
+      "untrustedBody": "## Matched functions (plain C, one commit)\n\nLevel 1 shared: `func_L01_0037E670`, `003E3938`, `003E4580`, `003E4F20`, `003FF570`, `00409658`, `00425B18`, `0042D3A8`, `0044C3C0`, `004C8DD0`, `004CA710`, `004E20E8`, `004EF840`, `004F0B78`, `004F5540`, `004F5AE8`, `0050FF00`, `00510478`.\n\nLevel 7: `func_L07_003CC2B0`, `func_L07_003DC0C8`.\n\nTheir `nonmatching/levels/` drafts are removed.\n\n## Flag changes (per file, `config/levels/text_parts.txt`)\n\n- `-mvu0-use-vf0-vf2` added to `L01_00409598.c` (with `@ps2as`), `L01_0044C280.c`, `L01_004DF428.c`, `L01_0050F9E8.c` and `L07_003CC2B0.c`.\n- `L07_003DBE28.c` also gets `-fno-sched-interblock`.\n- `config/levels/divs_nops.txt`: rows for `func_L01_0050FF00` and `func_L01_004F0B78`.\n\n## Not included\n\n`func_L01_003E1F68` is left out on purpose: #146 already matches it.\n\n## Verification\n\n- `python3 tools/build_levels.py --setup 01 07 ...` prints `MATCH` for `01_veldin` and `07_annihilation_nation`.\n- **Not run:** the other levels' builds, `tools/carry_"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 6175152,
+      "total": 7524640
+     },
+     "functions": {
+      "done": 15738,
+      "total": 16589
+     }
+    },
+    "after": {
+     "code": {
+      "done": 6307740,
+      "total": 7524640
+     },
+     "functions": {
+      "done": 15829,
+      "total": 16589
+     }
+    }
+   },
+   "contributors": [
+    "bigbeno37",
+    "cadelass",
+    "GianniGr",
+    "Lynder063",
+    "manstie",
+    "Promises",
+    "TheBoso",
+    "Veradictus",
+    "xx255q"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 198,
+      "title": "Add PAL C for 30 PAL-only functions",
+      "author": "chistianh",
+      "untrustedBody": "DESCRIPTION (paste from the next line on):\nPAL (SCES_532.85) C for 30 PAL-only functions, reserved in #112.\n\nCommits:\n- Add PAL C for 21 PAL-only resident functions: the menu and save-screen pages (func_004A6490, func_004A94E8, func_004AD740, func_004BCA50, func_004BF1A0, func_004C0600, func_004C0A58, func_004C1320, func_004C5030, func_004C5650, func_004C7798, func_004C8650, func_004CB038, func_004CB8E8, func_004CD2F0, func_004D5240), the three group selectors func_004628C0, func_004629A0 and func_00462A80, func_0045A210 and func_004FADB8.\n- Add PAL C for 9 PAL-only multiplayer menu functions: func_L00_0070E450, func_L00_00710CD8, func_L00_007135B8, func_L00_0071C118, func_L00_0076ADB8, func_L00_007715F0, func_L00_00773688, func_L00_007750B8 and the shared func_L00_00699C48.\n- Regenerate the maps and progress reports.\n\nNotes for review:\n- Globals read through $gp outside a delay slot are defined in the file that reads them, with the initial value from the PAL image: D_0021F9D0 (in both"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "chistianh"
+   ]
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "3b227bae6f7e972b3879388ac80c6cfcb4f65885",
+       "title": "chore(index): approve stadia-icons 1.0.0",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-24T12:47:45Z"
+      },
+      {
+       "sha": "92732e53f13ebf0892551f25a846b6bfa43da361",
+       "title": "chore(index): approve rumble 1.0.0",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-24T12:47:34Z"
+      },
+      {
+       "sha": "eb058195ba000f388bb2643f03de667af231d708",
+       "title": "chore(index): approve rac2-hd-achievements 0.1.3",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-24T12:47:26Z"
+      },
+      {
+       "sha": "14fac0950f6aa97e2af645ac859085763ca7a411",
+       "title": "chore(index): approve thruster-charge 1.1.0",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-24T10:45:17Z"
+      },
+      {
+       "sha": "a90d040f1ed4cf6fb20fc7dd65d60bb1edbe99c3",
+       "title": "List stadia-icons (#329)",
+       "author": "Promises",
+       "date": "2026-11-24T10:44:19Z"
+      },
+      {
+       "sha": "478704a483d0ebc91db8e2369d690372ea8dfae6",
+       "title": "List rumble (#330)",
+       "author": "Promises",
+       "date": "2026-11-24T10:44:03Z"
+      },
+      {
+       "sha": "cc3daba488235bfad96a2819d6c210cd2d26c6b2",
+       "title": "feat(index): List rac2-hd-achievements (#334)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-24T10:43:42Z"
+      },
+      {
+       "sha": "80f83e62738b8deecc4e3d1d19e14b355706e980",
+       "title": "fix(index): delist the six glawks mods, whose account is suspended (#337)",
+       "author": "Lynder063",
+       "date": "2026-11-24T09:01:18Z"
+      },
+      {
+       "sha": "ec99fcc3ba22922d437e3486ecb982ccc4240ab3",
+       "title": "chore(index): approve weapon-wheel-pause 1.0.3",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-24T08:24:33Z"
+      },
+      {
+       "sha": "847b55fb762b29a48a6f1d4b15dd01983bdfbbbd",
+       "title": "chore(index): approve rac2-contextual-wrench 0.1.1",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-24T08:08:58Z"
+      },
+      {
+       "sha": "b8038a37a5db40807350efb3a5fa316b4ebe8019",
+       "title": "chore(index): approve rac2-auto-gadgets 0.1.4",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-24T08:07:16Z"
+      },
+      {
+       "sha": "862caf28f1a55607b67810bc9ea3a7f92106f704",
+       "title": "chore(index): approve rac1-hd-achievements 0.5.2",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-24T07:55:07Z"
+      },
+      {
+       "sha": "d37dc8b1a9c7ab67c5d3eec1137b9201840ec4cf",
+       "title": "feat(ng-plus-plus): a real Ice Gun, and faster Bouncer bomblets each tier",
+       "author": "Veradictus",
+       "date": "2026-11-24T07:12:51Z"
+      },
+      {
+       "sha": "5d3a032bb0e8d3f35d2c97d825129b6190728723",
+       "title": "style(ng-plus-plus): format the paint test",
+       "author": "Veradictus",
+       "date": "2026-11-24T06:44:48Z"
+      },
+      {
+       "sha": "a872b112de39dd582126a1ae7c68e13995786bfc",
+       "title": "fix(ng-plus-plus): the armour tiers keep Carbonox's visor and lamps as an accent",
+       "author": "Veradictus",
+       "date": "2026-11-24T06:40:37Z"
+      },
+      {
+       "sha": "c658fa31c4e23bdc262a0c985e61b233b56bd0e3",
+       "title": "fix(ng-plus-plus): the Zodiac's and the RYNO II's Heavy, Mega and Ultra look stock",
+       "author": "Veradictus",
+       "date": "2026-11-24T06:24:31Z"
+      },
+      {
+       "sha": "a2bb195c8c69f0dad752d2aec4523dfc2849d9ca",
+       "title": "feat(ng-plus-plus): the Zodiac and the RYNO II alternate XP and purchase up to Ultima",
+       "author": "Veradictus",
+       "date": "2026-11-24T05:37:30Z"
+      },
+      {
+       "sha": "eff32613bed2c363d8b07fb847a8164b6d990a85",
+       "title": "fix(ng-plus-plus): the Zodiac's reach takes only what the gun itself could",
+       "author": "Veradictus",
+       "date": "2026-11-24T04:53:20Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 18,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 329,
+      "title": "List stadia-icons",
+      "author": "Promises",
+      "untrustedBody": "**OpenRAC [#803](https://github.com/OpenRAC/OpenRAC/pull/803) is merged** (the `sharp_cells` mod-SDK call, interface 1.36, in SDK 1.36.0). [v1.0.0](https://github.com/Promises/rac-stadia-icons/releases/tag/v1.0.0) is released and declares interface 1.36, so the launcher offers it only from a build that draws its icons sharp: the next dev launcher (the current dev.1201 predates #803, and the builds since are held up by #808's rac2-ntsc2 build error).\n\nAdds `index/stadia-icons.json` for [Stadia button icons](https://github.com/Promises/rac-stadia-icons): the game's PlayStation 2 button icons as a Stadia controller's, drawn from the real Stadia button art (A, B, X, Y, L1/R1, L2/R2 and the sticks), in Ratchet & Clank and Going Commando.\n\n- A fork of `xbox-icons` by Lynder063 (credited as co-author): its finding of the fonts, the discs' tables and the palette rule; the pictures and their painting are new. It declares a conflict with `xbox-icons`, since both paint the same cells.\n- The butto",
+      "mergedAt": "2026-11-24T10:44:20Z"
+     },
+     {
+      "number": 330,
+      "title": "List rumble",
+      "author": "Promises",
+      "untrustedBody": "**OpenRAC [#804](https://github.com/OpenRAC/OpenRAC/pull/804) is merged** (the `set_motors` mod-SDK call, interface 1.37). [v1.0.0](https://github.com/Promises/rac1-rumble/releases/tag/v1.0.0) is released and declares interface 1.37, so the launcher offers it only from a build that has the call: the next dev launcher (the current dev.1201 predates #804, and the builds since are held up by #808's rac2-ntsc2 build error). It builds against the SDK's source at #804's merge commit until an sdk-v1.37 release.\n\nAdds `index/rumble.json` for [Rumble](https://github.com/Promises/rac1-rumble): controller rumble for Ratchet & Clank, which never sends the controller a motor command, in the style of Going Commando:\n\n- Going Commando's vibration mixer (`LevelActuatorCalcPower`, copied from rac2-decomp, GPL-3.0) and events on the hook points Ratchet & Clank already has: hits, the Thruster-Pack long jump and wall jump kicks, the wrench slam and the swim dash (what Going Commando rumbles on), plus weap",
+      "mergedAt": "2026-11-24T10:44:04Z"
+     },
+     {
+      "number": 334,
+      "title": "List rac2-hd-achievements",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #333, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #333",
+      "mergedAt": "2026-11-24T10:43:43Z"
+     },
+     {
+      "number": 337,
+      "title": "fix(index): delist the six glawks mods, whose account is suspended",
+      "author": "Lynder063",
+      "untrustedBody": "The index build has failed since 2026-11-23 (#332). Every run stops on the same six entries:\n\n- auto-swingshot\n- bolt-multiplier\n- expanded-quick-select\n- pause-weapon-wheel\n- ryno-ammo-drops\n- vendor-buy-all\n\nAll six point to the glawks account, which is suspended: the account and all of its repos return 404. The builder reports \"no openrac-mod.json\", but the repos themselves are gone.\n\nThis removes the six index entries and their screenshots. No other mod depends on them. Their entries in approved.json and discussions.json are kept, so they can be relisted unchanged if the account comes back.\n\n`python3 tools/build_index.py --check` passes locally: 35 mods, 0 errors.\n\nCloses #332",
+      "mergedAt": "2026-11-24T09:01:19Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 335,
+      "title": "fix(rac1): early Novalis ship invisible, intangible and with the wrong launch camera",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Fixes the early Novalis ship added in #297, in both the Item randomizer and Archipelago.\n\n## The problem\nWith the early ship on, the \"enter ship\" prompt showed on Novalis, but the ship was invisible and you could walk through it. The take-off scene also played from the wrong camera angle.\n\n## Why\n- Until Agnogg's ship quest is done, `agnogg_ship_front_update` (classes 730/731/790, state 1) calls `deactivate_recorded_moby()` **every frame**. That hides the recorded ship (`flags |= 3`) and clears its collision (`+0x94 = 0`).\n- The mod re-showed the ship in its per-frame tick, which runs before the mobys update. The Agnogg ship then hid it again before the frame was drawn. The ship's own update (`update_moby_proximity_interaction`) ran while the ship was shown, so the prompt worked. But the ship is drawn only when its \"drawn last frame\" flag is set, and with no collision it isn't solid.\n- The re-show called `initialize_moby_state_record` (`func_L00_0028FB78` / `FUN_L00_0028e8a0`). Because"
+     },
+     {
+      "number": 336,
+      "title": "feat(rac1): per-bolt gold bolt logic and optional progression on gold bolts",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Changes the RAC1 gold-bolt logic in both the Item randomizer and Archipelago.\r\n\r\n## Gold bolt requirements\r\nEvery gold bolt used to ask for the whole gadget set (`GOLD_NEED`): Heli-Pack, Thruster-Pack, Hydro-Pack, Sonic Summoner, O2 Mask, Swingshot, Hydrodisplacer, Trespasser, Magneboots, Grindboots and Hoverboard. Quartu's bolts also needed the CodeBot, and Fleet's the Hologuise. `GOLDBOLT` rows now take their own `flags`, `hard`, `soft` and `any`, as other rows do. The requirements come from play: a bolt's number is its slot in the level data, so \"gold bolt 1\" is slot 0, and the mod logs the name when one is collected.\r\n\r\n| Gold bolt | Needs |\r\n| --- | --- |\r\n| Novalis 1, Aridia 2, Kerwan 1, Batalia 2, Hoven 1 | nothing beyond the planet |\r\n| Novalis 2 | Hydro-Pack |\r\n| Novalis 3, Aridia 1 | one of Bomb Glove, Devastator, Visibomb Gun |\r\n| Aridia 3 | Magneboots |\r\n| Aridia 4 | Swingshot |\r\n| Kerwan 2, Kerwan 3, Eudora, Blarg 2, Rilgar 1, Batalia 1, Gaspar 1 | Heli-Pack |\r\n| Blarg 1 |"
+     },
+     {
+      "number": 337,
+      "title": "fix(index): delist the six glawks mods, whose account is suspended",
+      "author": "Lynder063",
+      "untrustedBody": "The index build has failed since 2026-11-23 (#332). Every run stops on the same six entries:\n\n- auto-swingshot\n- bolt-multiplier\n- expanded-quick-select\n- pause-weapon-wheel\n- ryno-ammo-drops\n- vendor-buy-all\n\nAll six point to the glawks account, which is suspended: the account and all of its repos return 404. The builder reports \"no openrac-mod.json\", but the repos themselves are gone.\n\nThis removes the six index entries and their screenshots. No other mod depends on them. Their entries in approved.json and discussions.json are kept, so they can be relisted unchanged if the account comes back.\n\n`python3 tools/build_index.py --check` passes locally: 35 mods, 0 errors.\n\nCloses #332",
+      "mergedAt": "2026-11-24T09:01:19Z"
+     },
+     {
+      "number": 343,
+      "title": "List spiral-weapon-wheel",
+      "author": "Promises",
+      "untrustedBody": "Lists **Spiral Weapon Wheel** (`spiral-weapon-wheel`, https://github.com/Promises/openrac-spiral-weapon-wheel): Prey (2017)'s spiral favourites wheel for Ratchet & Clank, drawn as the game's own menu panels, on Going Commando's quick select pause.\n\n- **One spiral:** every weapon and gadget, with the player's quick select 1 to 8 first, in number order.\n- **Controls:** selection with the stick or the d-pad.\n- **Settings:** the spiral's motion (Continuous or Loop steps), counter-clockwise or clockwise, growing outward or inward, hold or toggle, and an optional slow-down.\n- **Icons from other mods:** other mods can give their items their own glyphs with a `spiral-wheel-icons/` folder holding an `icons.json` (README \"Add your own icons\", ICONS.md). They need no dependency on this mod.\n- **No game-derived art:** the panels are drawn by the mod's own code, and the glyphs are original drawings (GPL-2.0-or-later). An item without a glyph gets one made from the player's own disc data while the g"
+     },
+     {
+      "number": 344,
+      "title": "Listings: an optional readmeFile for the mod page",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nAn optional listing field, `readmeFile`, that points the hub's mod page at a Markdown file other than `README.md`:\n\n```json\n{\n  \"id\": \"my-mod\",\n  \"repo\": \"https://github.com/you/my-mod\",\n  \"path\": \"\",\n  \"readmeFile\": \"HUB.md\"\n}\n```\n\nIt works in `index/<id>.json` and in an in-repo mod's `<folder>/listing.json`.\n\n## Why\n\nA mod's `README.md` is often written for people who build or change the mod: build steps, layout, hook points. The hub page is read by players. With `readmeFile`, an author can keep the code-oriented README in the repo and give the hub a page written for players.\n\n## How\n\n- `tools/build_index.py`: `readmeFile` is in `LISTING_KEYS`. `check_listing` takes the media's path rules (`check_src`: relative, no `..`, no `\\`, no `://`, at most 200 characters) and also requires a `.md` file. `build_mod` reads `join(path, readmeFile)` at the same ref as before (the newest release's tag, else `HEAD`). If that file is missing there, the build logs a warning (`<id>: no <file> "
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 338,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 339,
+      "title": "Review thruster-charge 1.1.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 340,
+      "title": "Review rac2-hd-achievements 0.1.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 341,
+      "title": "Review rumble 1.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 342,
+      "title": "Review stadia-icons 1.0.0",
+      "author": "openrac-bot[bot]"
+     }
+    ],
+    "closed": [
+     {
+      "number": 315,
+      "title": "Review rac1-hd-achievements 0.5.2",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 326,
+      "title": "Review rac2-auto-gadgets 0.1.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 327,
+      "title": "Review rac2-contextual-wrench 0.1.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 331,
+      "title": "Review weapon-wheel-pause 1.0.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 332,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 333,
+      "title": "Submit: RAC2 HD Achievements",
+      "author": "Joebannerlord"
+     },
+     {
+      "number": 338,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 339,
+      "title": "Review thruster-charge 1.1.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 340,
+      "title": "Review rac2-hd-achievements 0.1.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 341,
+      "title": "Review rumble 1.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 342,
+      "title": "Review stadia-icons 1.0.0",
+      "author": "openrac-bot[bot]"
+     }
+    ]
+   },
+   "releases": [
+    {
+     "tag": "ng-plus-plus-v0.6.17",
+     "name": "ng-plus-plus-v0.6.17",
+     "publishedAt": "2026-11-24T05:46:17Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.18",
+     "name": "ng-plus-plus-v0.6.18",
+     "publishedAt": "2026-11-24T06:20:42Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.19",
+     "name": "ng-plus-plus-v0.6.19",
+     "publishedAt": "2026-11-24T07:06:43Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.20",
+     "name": "ng-plus-plus-v0.6.20",
+     "publishedAt": "2026-11-24T07:30:12Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.21",
+     "name": "ng-plus-plus-v0.6.21",
+     "publishedAt": "2026-11-24T08:35:58Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "Lynder063",
+    "Promises",
+    "SavedbyBlood9",
+    "Veradictus"
+   ]
+  }
+ ]
+}

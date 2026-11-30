@@ -1,0 +1,4936 @@
+{
+ "format": 1,
+ "week": "2026-W48",
+ "start": "2026-11-23",
+ "end": "2026-11-29",
+ "days": [
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29"
+ ],
+ "totals": {
+  "commits": 540,
+  "pullRequestsMerged": 305,
+  "pullRequestsOpened": 389,
+  "contributors": 27
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "commitCount": 267,
+   "activeDays": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29"
+   ],
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 639,
+      "title": "feat: OpenRAC Editor support: new planets, imported moby classes and SDK 1.35",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T11:19:22Z"
+     },
+     {
+      "number": 661,
+      "title": "Keep RAC1 vendor reward framing independent of other-game Gold Bolts",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T02:23:28Z"
+     },
+     {
+      "number": 673,
+      "title": "feat(sdk): hooks for props, drawing, effects and RAC1 weapons, interface 1.33",
+      "author": "Clank700",
+      "mergedAt": "2026-11-23T04:35:00Z"
+     },
+     {
+      "number": 700,
+      "title": "feat(audio): generate shareable recipes from the player's disc",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T23:02:43Z"
+     },
+     {
+      "number": 714,
+      "title": "fix(rac2-pal): let the levels' Spider Bot hand control to the hero (T-101)",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-23T02:08:08Z"
+     },
+     {
+      "number": 743,
+      "title": "feat(rac3): the multiplayer maps run natively (LOCAL PLAY into levels 40 to 53)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T00:25:32Z"
+     },
+     {
+      "number": 744,
+      "title": "feat(rac3): log in at the multiplayer hub; the launcher defaults to hub.openrac.dev:7177",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:10:19Z"
+     },
+     {
+      "number": 745,
+      "title": "feat(rac3): keep the game's ladders and career stats at the hub",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:10:57Z"
+     },
+     {
+      "number": 746,
+      "title": "feat(rac3): server notices, modal screens and lists past eight rows in the native lobby",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T02:08:04Z"
+     },
+     {
+      "number": 747,
+      "title": "fix(port): match GS colour rounding on fogged effects",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-23T02:08:00Z"
+     },
+     {
+      "number": 748,
+      "title": "fix(rac3): NTSC-U multiplayer build, the maps' catalogue callbacks, NTSC-U maps 54 and 55",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T01:40:43Z"
+     },
+     {
+      "number": 749,
+      "title": "fix(rac3): an online match starts after START in the staging room",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T02:07:56Z"
+     },
+     {
+      "number": 750,
+      "title": "fix(port): skip generated RAC1 textures in pack dumps",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-23T03:00:33Z"
+     },
+     {
+      "number": 751,
+      "title": "fix(rac2): backport planet bolt counts and mining reverse",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-23T03:00:38Z"
+     },
+     {
+      "number": 752,
+      "title": "feat(hostgen): translate mfc0 of Count for rac3's multiplayer maps",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T03:08:22Z"
+     },
+     {
+      "number": 753,
+      "title": "fix(rac3): root the timer alarm and DME clock wraps, so NTSC-U translates them",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T03:02:45Z"
+     },
+     {
+      "number": 754,
+      "title": "feat(rac3): native scoreboard and one draw layer for the multiplayer screens",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T04:14:46Z"
+     },
+     {
+      "number": 755,
+      "title": "feat(port): the games read the disc's files through a sector map, never the image",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T03:23:05Z"
+     },
+     {
+      "number": 756,
+      "title": "fix(port): mark rac2's Greatest Hits fixes bypassed on ntsc2 so it configures again",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T03:38:00Z"
+     },
+     {
+      "number": 758,
+      "title": "fix(rac3): fix the multiplayer maps' stock bugs natively",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T04:42:48Z"
+     },
+     {
+      "number": 759,
+      "title": "feat(port): the native frame recorder, and rac3's world and HUD hand-off on it",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T04:48:47Z"
+     },
+     {
+      "number": 760,
+      "title": "feat(rac3): text, flat 2D and the scissor through a shared native 2D layer",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T05:02:46Z"
+     },
+     {
+      "number": 761,
+      "title": "feat(rac3): menu pictures and the multiplayer screens' panels through the native 2D layer",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T05:33:20Z"
+     },
+     {
+      "number": 762,
+      "title": "chore(import): rac3-decomp bbf261a1",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:23:50Z"
+     },
+     {
+      "number": 763,
+      "title": "fix(rac3): the multiplayer program reads the clock natively, so each match seeds its spawns anew",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T05:50:31Z"
+     },
+     {
+      "number": 764,
+      "title": "feat(port): images the game sends once kept as sent, rac3's HUD bank by its own tables",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:10:52Z"
+     },
+     {
+      "number": 765,
+      "title": "feat(rac3): the multiplayer menus' text, boxes and scissor through the native 2D layer",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:03:00Z"
+     },
+     {
+      "number": 766,
+      "title": "feat(sdk): Going Commando's armour vendor and a paint material, interface 1.34",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:41:37Z"
+     },
+     {
+      "number": 767,
+      "title": "feat(rac2): auto-targeting weapons pick enemies off screen for mods",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:44:08Z"
+     },
+     {
+      "number": 768,
+      "title": "fix(rac3): translate the maps' copies of the (moby, float) callback that hostgen left out",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:33:06Z"
+     },
+     {
+      "number": 769,
+      "title": "feat(rac3): online rooms past 8 players, the net layer and the room",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:43:54Z"
+     },
+     {
+      "number": 770,
+      "title": "fix(rac3): give the stock-bug fixes' functions verified signatures, so builds without the disc declare them",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:41:17Z"
+     },
+     {
+      "number": 771,
+      "title": "feat(port): scratchpad copies in place of the scratchpad DMA model (P9)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:42:35Z"
+     },
+     {
+      "number": 772,
+      "title": "fix(rac3): signatures for the stock-bug fixes' functions, for the no-disc build",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:41:47Z"
+     },
+     {
+      "number": 773,
+      "title": "feat(rac3): the HUD's sprites, the menus' ornaments and the letterbox through the native 2D layer",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:42:08Z"
+     },
+     {
+      "number": 774,
+      "title": "feat(rac3): split-screen views and the game's 2D screen on the frame recorder; movies on it",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T16:53:17Z"
+     },
+     {
+      "number": 775,
+      "title": "feat(rac3): the multiplayer maps' prints from their font pages",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:42:53Z"
+     },
+     {
+      "number": 776,
+      "title": "feat(rac3): VU0 microprograms are named native functions",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:57:19Z"
+     },
+     {
+      "number": 777,
+      "title": "fix(launcher): keep the Going Commando galactic map list without holes",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T07:11:39Z"
+     },
+     {
+      "number": 778,
+      "title": "fix(rac3): the maps' camera starts from the head point, not the feet (Aquatos Sewers' blue picture)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 779,
+      "title": "feat(port): rac1 and rac2 hand-off on the frame recorder (R1, draft)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T20:26:38Z"
+     },
+     {
+      "number": 780,
+      "title": "fix(rac3): mp stock-bug fixes: link fix with #771's CollLine wrap, plus game time in non-play states",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:15:11Z"
+     },
+     {
+      "number": 781,
+      "title": "feat(rac3): online rooms past 8 players, step 2 (work in progress)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T23:21:27Z"
+     },
+     {
+      "number": 784,
+      "title": "docs: handoff for the team",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:15:55Z"
+     },
+     {
+      "number": 786,
+      "title": "fix(rac3): one OpenRAC server row on Network Startup, and Square explains the server setting",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:18:02Z"
+     },
+     {
+      "number": 787,
+      "title": "fix(rac3): NTSC-U's multiplayer config no longer names a missing wide.json",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:19:00Z"
+     },
+     {
+      "number": 789,
+      "title": "wip: p12-p14-native-kernel (unfinished, unbuilt)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T21:39:09Z"
+     },
+     {
+      "number": 790,
+      "title": "wip: p4b-p5-p6-native-effects (unfinished, unbuilt)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T01:21:44Z"
+     },
+     {
+      "number": 791,
+      "title": "docs(handoff): final state and FINALIZED",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:37:50Z"
+     },
+     {
+      "number": 792,
+      "title": "docs(handoff): rac3 ground collision blocker",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T08:00:44Z"
+     },
+     {
+      "number": 793,
+      "title": "ci: bump the actions group across 2 directories with 2 updates",
+      "author": "dependabot[bot]",
+      "mergedAt": "2026-11-24T15:54:36Z"
+     },
+     {
+      "number": 794,
+      "title": "fix(kbm): turn Going Commando's first-person view with the mouse directly",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T09:33:46Z"
+     },
+     {
+      "number": 795,
+      "title": "fix(port): scratchpad copies for DMA registers reached through unfollowed bases (#771 follow-up)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T10:00:57Z"
+     },
+     {
+      "number": 796,
+      "title": "fix(kbm): interpolated mouse camera by default, low latency as an option",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T11:20:36Z"
+     },
+     {
+      "number": 797,
+      "title": "fix(rac2): off-screen picks follow only checked moby pointers, never in scenes",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T11:16:37Z"
+     },
+     {
+      "number": 798,
+      "title": "fix: stop reading $gp as the global pointer after a function writes it",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T12:49:49Z"
+     },
+     {
+      "number": 799,
+      "title": "fix(hostgen): use the level build's address for executable data below the moving range",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T12:49:45Z"
+     },
+     {
+      "number": 800,
+      "title": "fix(launcher): follow the game picked in Mods",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T13:22:28Z"
+     },
+     {
+      "number": 801,
+      "title": "fix(menu): keep the drawer's rows as wide as its tab bar beside a notch",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T13:51:27Z"
+     },
+     {
+      "number": 802,
+      "title": "feat: aim rac1 turrets with the mouse",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T14:51:59Z"
+     },
+     {
+      "number": 803,
+      "title": "feat(sdk): sharper pictures of a mod's painted 2D cells, interface 1.36",
+      "author": "Promises",
+      "mergedAt": "2026-11-23T17:47:04Z"
+     },
+     {
+      "number": 804,
+      "title": "feat(sdk): a mod drives the pads' motors and the menu's options, interface 1.37",
+      "author": "Promises",
+      "mergedAt": "2026-11-23T18:09:51Z"
+     },
+     {
+      "number": 805,
+      "title": "feat(menu): grey out vibration settings in Ratchet & Clank",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T15:38:48Z"
+     },
+     {
+      "number": 806,
+      "title": "fix(runtime): find rac1's imported class updates without reading code past RAM",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T17:38:10Z"
+     },
+     {
+      "number": 807,
+      "title": "feat(sdk): set_motors and menu_option_set for script mods",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T18:40:58Z"
+     },
+     {
+      "number": 808,
+      "title": "fix(rac2): shots follow only checked moby pointers, never outside play",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T18:31:10Z"
+     },
+     {
+      "number": 809,
+      "title": "fix(rac3): restore Windows headless builds and multiplayer input checks",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T19:39:53Z"
+     },
+     {
+      "number": 810,
+      "title": "fix(rac2): let keyboard and touch leave the free camera",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T18:44:43Z"
+     },
+     {
+      "number": 811,
+      "title": "feat(rac2): show bolt totals past 9,999,999 as millions",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T19:31:34Z"
+     },
+     {
+      "number": 812,
+      "title": "fix(launcher): unpack rac1's disc files on Android so Play shows again",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T21:45:45Z"
+     },
+     {
+      "number": 813,
+      "title": "fix(launcher): save editor bolt/XP caps and NG++ tiers layout 3",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T22:39:35Z"
+     },
+     {
+      "number": 814,
+      "title": "fix(rac2): Siberius cart — enemy copies on their platform, shield and weapon strips follow the hero",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T22:51:37Z"
+     },
+     {
+      "number": 815,
+      "title": "feat(audio): continue P11 native sound API and float mixer",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T14:38:51Z"
+     },
+     {
+      "number": 816,
+      "title": "fix(baker): keep authored probe regions independent of floor fitting",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-24T06:05:47Z"
+     },
+     {
+      "number": 817,
+      "title": "fix(rac3): restore multiplayer bindings in no-disc builds",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-24T04:32:21Z"
+     },
+     {
+      "number": 818,
+      "title": "feat(lighting): add cloud shadows and Early Lit cache quality",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-24T06:22:22Z"
+     },
+     {
+      "number": 819,
+      "title": "feat(hostgen): continue P10b native VU0 inline lowering",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-26T01:48:05Z"
+     },
+     {
+      "number": 820,
+      "title": "perf(renderer): reduce startup and per-frame heap allocations",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-24T08:25:23Z"
+     },
+     {
+      "number": 821,
+      "title": "fix(rac2): Siberius — enemy copies leave their squad as they die, off-screen picks take copies but not hidden riders",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T05:02:18Z"
+     },
+     {
+      "number": 822,
+      "title": "fix(rac2): never copy Siberius's cart riders or enemies on a moving platform",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T05:21:02Z"
+     },
+     {
+      "number": 823,
+      "title": "fix(rac3): draw the dropship's heat haze from a native snapshot of the frame",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T05:29:51Z"
+     },
+     {
+      "number": 824,
+      "title": "feat(launcher): the save editor reads NG++ tiers layouts 1 to 4 and writes 4",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T05:39:06Z"
+     },
+     {
+      "number": 825,
+      "title": "fix(rac2): death trace builds for NTSC v2.00 and PAL",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T06:24:40Z"
+     },
+     {
+      "number": 826,
+      "title": "feat(sdk): an accent colour for the paint material, interface 1.38",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T06:44:33Z"
+     },
+     {
+      "number": 827,
+      "title": "feat(rac2): expose story hooks and scoped gameplay queries",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-25T15:53:59Z"
+     },
+     {
+      "number": 828,
+      "title": "feat(sdk): paint that draws a moby's effects in its colour, interface 1.39",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T07:06:14Z"
+     },
+     {
+      "number": 829,
+      "title": "fix(rac3): keep the loading screen ship's glass on the hull between ticks",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T07:13:40Z"
+     },
+     {
+      "number": 830,
+      "title": "fix(rac3): wrench sweep and camera line tests reach their vector math and coll_line",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T07:53:10Z"
+     },
+     {
+      "number": 831,
+      "title": "fix(renderer): take the 2D layer's flat covers out to the screen's right and bottom edges",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:27:00Z"
+     },
+     {
+      "number": 832,
+      "title": "fix(rac3): draw the loading screen's world on the flight that leaves a planet",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:34:12Z"
+     },
+     {
+      "number": 833,
+      "title": "fix(rac3): draw Inferno Mode's Ratchet as the Infernox class the game swaps in",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:39:02Z"
+     },
+     {
+      "number": 834,
+      "title": "fix(rac3): draw the dropship's heat haze as round native haze patches",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:40:13Z"
+     },
+     {
+      "number": 835,
+      "title": "fix(port): tell the frame recorder's dropped anchors again in each level and game context",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:40:27Z"
+     },
+     {
+      "number": 836,
+      "title": "fix(rac3): skip the loading flight on Start and show the destination's planet",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:49:25Z"
+     },
+     {
+      "number": 837,
+      "title": "fix(rac3): keep the Vid-comic password panel shut on the Phoenix",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:00:49Z"
+     },
+     {
+      "number": 838,
+      "title": "chore(rac3-ntsc): regenerate the release carry from rac3-pal's tables",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:01:48Z"
+     },
+     {
+      "number": 839,
+      "title": "fix(rac3): draw the open water natively (Florana's rivers and eleven more levels)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:03:04Z"
+     },
+     {
+      "number": 840,
+      "title": "chore(sources): rac3-decomp d3f574b8",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:06:09Z"
+     },
+     {
+      "number": 841,
+      "title": "chore(import): rac3-decomp 9f380a0a, the L07 assembly fix upstream",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:15:24Z"
+     },
+     {
+      "number": 842,
+      "title": "chore(import): rac3 decomp carries PRs 142, 143 and 145 to NTSC-U",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:39:31Z"
+     },
+     {
+      "number": 843,
+      "title": "fix(rac1): draw particles in levels mounted in expanded memory",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-24T10:11:30Z"
+     },
+     {
+      "number": 844,
+      "title": "fix(rac3): loading screen's stars and galaxy wide, smooth approach",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T10:13:18Z"
+     },
+     {
+      "number": 860,
+      "title": "fix(rac3): draw the dropship's heat haze from the decomp's whole TEX0",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T13:16:00Z"
+     },
+     {
+      "number": 861,
+      "title": "fix(rac3): keep the whole TEX0 in every effect and HUD texture call",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T14:12:54Z"
+     },
+     {
+      "number": 862,
+      "title": "fix(port): rac1's freeze screens keep the Field of View they were frozen with",
+      "author": "Promises",
+      "mergedAt": "2026-11-25T15:14:11Z"
+     },
+     {
+      "number": 863,
+      "title": "feat(sdk): the level's play tick and the freeze mode's tick and picture as rac1 hook points",
+      "author": "Promises",
+      "mergedAt": "2026-11-25T15:46:41Z"
+     },
+     {
+      "number": 864,
+      "title": "feat(rac2): mod API for ride mods (hero pose, collision, held item, HUD text)",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-24T17:50:58Z"
+     },
+     {
+      "number": 865,
+      "title": "feat(sdk): pictures of a mod's own in its overlay, and a layer under the HUD, interface 1.41",
+      "author": "Promises",
+      "mergedAt": "2026-11-26T20:26:14Z"
+     },
+     {
+      "number": 866,
+      "title": "fix: mouse selects a menu item only when over it (rac1, rac2)",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T08:03:37Z"
+     },
+     {
+      "number": 868,
+      "title": "fix(rac3): draw the open water as microprogram 10 does",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T22:56:06Z"
+     },
+     {
+      "number": 869,
+      "title": "fix(rac3): draw the dropship's hull opaque, as the ties' own ALPHA_1 says (levels format 18)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T22:27:03Z"
+     },
+     {
+      "number": 870,
+      "title": "fix(launcher): pick a mod version whose hook points this launcher has",
+      "author": "Promises",
+      "mergedAt": "2026-11-25T02:08:17Z"
+     },
+     {
+      "number": 871,
+      "title": "fix(rac3): move the loading flight's exhaust between ticks, motion probe",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T00:16:36Z"
+     },
+     {
+      "number": 872,
+      "title": "fix(rac2): keep the gun in Ratchet's right hand in first person",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-25T07:54:49Z"
+     },
+     {
+      "number": 873,
+      "title": "feat(port): name keys as the player's keyboard layout prints them",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-25T07:55:13Z"
+     },
+     {
+      "number": 874,
+      "title": "feat(rac2): weapon keys, aim, dodge, strafe while firing and a Modern preset",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-26T13:47:34Z"
+     },
+     {
+      "number": 875,
+      "title": "feat(rac2): a Keyboard and mouse page in the pause menu",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-27T10:30:25Z"
+     },
+     {
+      "number": 876,
+      "title": "fix(rac3): pair the Veldin getters and wrappers with their real copies (loading flight's destination)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T01:04:45Z"
+     },
+     {
+      "number": 877,
+      "title": "fix(hostgen): keep functions whose VU0 assembly names clobbered registers (the Veldin dropship)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T02:06:37Z"
+     },
+     {
+      "number": 878,
+      "title": "docs(rac3): open items after the 2026-11-24 playtest fixes",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T02:08:23Z"
+     },
+     {
+      "number": 879,
+      "title": "feat(port): compile Vulkan shader variants during the build",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-25T03:24:19Z"
+     },
+     {
+      "number": 880,
+      "title": "chore(import): rac3 decomp merge round (#146-#150)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T04:12:16Z"
+     },
+     {
+      "number": 881,
+      "title": "chore(import): rac3-decomp bd5ea38f, the duplicate INCLUDE_ASM fix",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T04:37:42Z"
+     },
+     {
+      "number": 882,
+      "title": "fix(rac3-ntsc): read frontbin's own scene tables on New Game",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T07:43:44Z"
+     },
+     {
+      "number": 883,
+      "title": "fix(rac3): leave multiplayer without freezing on the adaptor's power-off",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T07:43:49Z"
+     },
+     {
+      "number": 884,
+      "title": "fix(rac3): replace frontbin's MobyProc and draw side as the boot program's",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T07:43:38Z"
+     },
+     {
+      "number": 885,
+      "title": "fix(rac3): func_L01_004AABF0 and func_L01_00443E10 return values, SOURCES.md for bd5ea38f",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T07:43:33Z"
+     },
+     {
+      "number": 886,
+      "title": "feat(rac1): an added planet's own name, picture and caption",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T08:16:01Z"
+     },
+     {
+      "number": 887,
+      "title": "fix(android): configure the host shader compiler on a runner without X11 or Wayland headers",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T01:31:15Z"
+     },
+     {
+      "number": 889,
+      "title": "chore(import): rac3 decomp 0ed13519",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T07:51:03Z"
+     },
+     {
+      "number": 890,
+      "title": "docs: coding conventions in docs/, with reuse and design rules and a repeated-code check",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T08:16:26Z"
+     },
+     {
+      "number": 891,
+      "title": "fix(rac2): bind flight ship parts to the selected paint",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T00:59:33Z"
+     },
+     {
+      "number": 892,
+      "title": "fix(rac3): drop func_L01_004C1028's allow entry, rac3-decomp 0ed13519 matched it",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T08:53:33Z"
+     },
+     {
+      "number": 893,
+      "title": "ci: fast pull request checks, full checks in the merge queue",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T09:28:12Z"
+     },
+     {
+      "number": 894,
+      "title": "perf(shadows): clear and composite the hero shadow only where its volumes reach",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T16:18:01Z"
+     },
+     {
+      "number": 895,
+      "title": "perf(effects): draw quads that take turns with two textures in one draw",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T12:41:58Z"
+     },
+     {
+      "number": 896,
+      "title": "fix(rac3): calls through an address hand on the stack arguments",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 897,
+      "title": "fix(rac3): pair more Veldin functions with their real level copies",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 898,
+      "title": "fix(frontend): synchronous rendering keeps the alpha continuous across ticks",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T14:38:51Z"
+     },
+     {
+      "number": 899,
+      "title": "fix(rac3): keep the executable's memset out of the misnamed call copies (Phoenix \"Enter ship\" box)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T16:53:17Z"
+     },
+     {
+      "number": 900,
+      "title": "ci: one version per game on pull requests, leaner develop runs",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T12:40:36Z"
+     },
+     {
+      "number": 901,
+      "title": "feat(launcher): a mod pack gives its mods' settings values",
+      "author": "Promises",
+      "mergedAt": "2026-11-26T20:30:09Z"
+     },
+     {
+      "number": 903,
+      "title": "feat(renderer): mipmap the effect strips' world-tiled textures (rac3 water surface)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T16:18:16Z"
+     },
+     {
+      "number": 905,
+      "title": "ci: build the games only by hand",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T13:43:51Z"
+     },
+     {
+      "number": 906,
+      "title": "fix(rac3): add signatures for the map 40-53 head point wraps",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T15:11:06Z"
+     },
+     {
+      "number": 907,
+      "title": "feat(sdk): services between mods and a call once every mod has loaded, interface 1.42",
+      "author": "Promises",
+      "mergedAt": "2026-11-27T10:18:31Z"
+     },
+     {
+      "number": 909,
+      "title": "fix(port): read each game's own moby fields in the debug inspector",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-25T19:38:45Z"
+     },
+     {
+      "number": 910,
+      "title": "docs: hand-off state after the 2026-11-25 wrap-up",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T22:41:15Z"
+     },
+     {
+      "number": 911,
+      "title": "ci(enhanced): faster Enhanced Vulkan job",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T18:30:02Z"
+     },
+     {
+      "number": 912,
+      "title": "feat(sdk): Going Commando's follow camera stick read as a hook point",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-26T13:38:29Z"
+     },
+     {
+      "number": 913,
+      "title": "docs: call the level editor OpenRAC Editor",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T18:31:05Z"
+     },
+     {
+      "number": 915,
+      "title": "fix(ci): a disabled ios workflow does not fail the dev release",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T19:10:41Z"
+     },
+     {
+      "number": 916,
+      "title": "ci: the dev release builds everything on its pull request, merging it publishes that build",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T20:26:37Z"
+     },
+     {
+      "number": 917,
+      "title": "fix(rac3): file the level copies of tiny functions by their call sites (rac3-decomp catalogue fix)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T21:34:40Z"
+     },
+     {
+      "number": 919,
+      "title": "chore(release): dev build 2026-11-25",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-26T05:14:32Z"
+     },
+     {
+      "number": 920,
+      "title": "ci: check line formatting on develop only, not on the dev release to master",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T22:37:48Z"
+     },
+     {
+      "number": 921,
+      "title": "chore(import): rac3-decomp 7a8149b8",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T23:46:04Z"
+     },
+     {
+      "number": 922,
+      "title": "feat(rac3): wide rooms' match end, results past 8 players, joiner name fix",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T03:32:50Z"
+     },
+     {
+      "number": 923,
+      "title": "fix(rac3): the weapon upgrade's black is its frame's clear, not a fill over the weapon",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T00:53:20Z"
+     },
+     {
+      "number": 924,
+      "title": "fix(rac3): Enter Password popup on the Phoenix: name the level C's leaf callees by the call-site catalogue",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T01:57:41Z"
+     },
+     {
+      "number": 925,
+      "title": "feat(rac3): READY and START in rooms past 8 players, a match started from a room of 10",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T04:42:20Z"
+     },
+     {
+      "number": 926,
+      "title": "docs(port): R3 audit row for rac1 and rac2 strips and DMA hand-off",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T03:32:50Z"
+     },
+     {
+      "number": 928,
+      "title": "feat(port): rac1 screen tint and AA pass, rac2 title pictures on the frame recorder (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T06:17:07Z"
+     },
+     {
+      "number": 929,
+      "title": "feat(rac3): the play trace's travel probe takes the frame it leaves at and leaves once",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T05:14:50Z"
+     },
+     {
+      "number": 930,
+      "title": "fix(tests): give the mod boundary test a script budget a loaded runner cannot trip",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T05:01:40Z"
+     },
+     {
+      "number": 932,
+      "title": "feat(rac1): Hoven's and Oltanis' reflective effect lists on the native strip record",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:15:54Z"
+     },
+     {
+      "number": 933,
+      "title": "feat(port): rac1 FadeToBlack, screen stripes and frame copy on the frame recorder (R2, part 2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:10:58Z"
+     },
+     {
+      "number": 934,
+      "title": "feat(port): rac2's level water and sea strips as native strip records",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T08:27:50Z"
+     },
+     {
+      "number": 936,
+      "title": "fix(port): silence CMake 4 policy warnings in the host shader compiler build",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T08:06:54Z"
+     },
+     {
+      "number": 938,
+      "title": "feat(port): recorded panels take every stream; rac1 vendor and pause panels, rac2 panels and cockpit target (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T11:10:34Z"
+     },
+     {
+      "number": 939,
+      "title": "fix(ci): save the compiler cache again",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T08:06:54Z"
+     },
+     {
+      "number": 940,
+      "title": "chore(import): rac3-decomp a3d7254c",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T08:53:49Z"
+     },
+     {
+      "number": 941,
+      "title": "fix(rac3): draw the Vid-comic loading screen instead of black",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T08:43:28Z"
+     },
+     {
+      "number": 942,
+      "title": "ci: lint on pull requests, builds and tests in the merge queue, snake_case names",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T07:19:27Z"
+     },
+     {
+      "number": 943,
+      "title": "feat(port): rac3's hand-built strips on the native strip record",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T10:12:35Z"
+     },
+     {
+      "number": 944,
+      "title": "fix(launcher): an imported save's NG++ tiers keep their layout",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T08:27:50Z"
+     },
+     {
+      "number": 945,
+      "title": "chore(import): rac3-decomp ea0af1e4 (multiplayer menu and maps build MATCH)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:49:39Z"
+     },
+     {
+      "number": 946,
+      "title": "chore(release): dev build 2026-11-26",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-26T08:29:11Z"
+     },
+     {
+      "number": 947,
+      "title": "ci: a dev release builds and publishes in master's merge queue",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T08:57:17Z"
+     },
+     {
+      "number": 948,
+      "title": "fix(port): rac2 recorded panels: measured callers and a panel log (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T13:08:27Z"
+     },
+     {
+      "number": 949,
+      "title": "feat(port): rac1 panel clears and the monitors' depth clear on the frame recorder (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T13:22:07Z"
+     },
+     {
+      "number": 950,
+      "title": "feat(rac3): the map's start barrier and per-frame loops past 8 players, no-render clients, timer 1 in matches",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T11:10:34Z"
+     },
+     {
+      "number": 951,
+      "title": "fix(port): print text held in the scratchpad or the port's regions for %s",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:05:46Z"
+     },
+     {
+      "number": 953,
+      "title": "docs(port): rac1's title screen drops no recorder commands, traced",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:39:31Z"
+     },
+     {
+      "number": 954,
+      "title": "perf: ship the Vulkan shader package once, in libopenrac-shaders",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T10:06:57Z"
+     },
+     {
+      "number": 955,
+      "title": "fix(android): keep game buttons on one line and drawer flush without a notch",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T11:27:21Z"
+     },
+     {
+      "number": 956,
+      "title": "perf(scene): upload relit tie and shrub colours once a tick",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T11:27:21Z"
+     },
+     {
+      "number": 957,
+      "title": "chore(release): dev build 2026-11-26",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-26T16:07:34Z"
+     },
+     {
+      "number": 958,
+      "title": "ci: no checks run on a develop push, the queue hands its caches on",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T10:50:44Z"
+     },
+     {
+      "number": 961,
+      "title": "fix(port): rac3 loading flight plays at normal speed after a retail-like load time",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T14:21:54Z"
+     },
+     {
+      "number": 963,
+      "title": "feat(rac3): effect quads and font pages named by the game's tables, not by GS blocks",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T13:21:30Z"
+     },
+     {
+      "number": 964,
+      "title": "ci: launcher runs on pull requests to master so publish_dev_channel reports",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T11:42:53Z"
+     },
+     {
+      "number": 965,
+      "title": "fix(rac3-pal): give hostgen the signatures the multiplayer menu callees need",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T12:33:13Z"
+     },
+     {
+      "number": 966,
+      "title": "fix(rac2): include rac2.h before the wide view lists, which read RAC2_ADDR",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T13:47:34Z"
+     },
+     {
+      "number": 967,
+      "title": "fix(rac3): the wide rooms' clan sprintf wrote over the settings' client and state words (follow-up to #959)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T14:04:58Z"
+     },
+     {
+      "number": 968,
+      "title": "fix(rac2): include rac2.h before the wide view lists header",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T13:38:29Z"
+     },
+     {
+      "number": 969,
+      "title": "docs: hand-off state after the 2026-11-26 wrap-up",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T14:50:39Z"
+     },
+     {
+      "number": 970,
+      "title": "feat(port): rac1 small-buffer copy packet left to the window (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:09:31Z"
+     },
+     {
+      "number": 971,
+      "title": "feat(port): rac2 end-of-frame fades and tints on the frame recorder, letterbox bars at RenderFrame (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:09:31Z"
+     },
+     {
+      "number": 972,
+      "title": "docs(port): rac3 flight order, haze and weapon-slot findings from rendered runs",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:21:20Z"
+     },
+     {
+      "number": 973,
+      "title": "feat(port): rac1 letterbox bars native in every level while enabled",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T18:16:22Z"
+     },
+     {
+      "number": 974,
+      "title": "feat(port): rac2 clear-packet tints (pause dimming, splash) native with their depth",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:42:10Z"
+     },
+     {
+      "number": 975,
+      "title": "chore(import): rac3-decomp 4600f54b",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:55:57Z"
+     },
+     {
+      "number": 976,
+      "title": "fix(frontend): keep 120 fps on the render thread, batch relit tie uploads",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T16:55:57Z"
+     },
+     {
+      "number": 977,
+      "title": "fix(rac3): draw the Nitro Launcher ring's frame-copy quads from a native snapshot",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T17:11:43Z"
+     },
+     {
+      "number": 978,
+      "title": "fix: load texture pack SVGs saved from Inkscape",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T17:13:00Z"
+     },
+     {
+      "number": 979,
+      "title": "chore(import): rac3-decomp f2e6fc51 (multiplayer callers, NTSC-U C)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T17:51:11Z"
+     },
+     {
+      "number": 980,
+      "title": "feat(rac3): START, scroll bar and count for rooms past 8 players, and the wide sites a static sweep found",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T23:12:32Z"
+     },
+     {
+      "number": 981,
+      "title": "fix: show texture pack pictures read before the GPU block format is known",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T18:28:38Z"
+     },
+     {
+      "number": 982,
+      "title": "fix(rac3): remote players' structs and per-slot tables widen past 8 players",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-27T00:08:25Z"
+     },
+     {
+      "number": 983,
+      "title": "chore(import): rac3-decomp ca6d5e77",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T19:12:36Z"
+     },
+     {
+      "number": 984,
+      "title": "chore(release): dev build 2026-11-26",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-26T20:34:04Z"
+     },
+     {
+      "number": 985,
+      "title": "feat(tools): OPENRAC_PRIORITY=normal keeps long work at its priority",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-27T10:16:10Z"
+     },
+     {
+      "number": 986,
+      "title": "fix(rac2): ride mods keep enemies, camera and sounds working",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T15:02:46Z"
+     },
+     {
+      "number": 987,
+      "title": "fix(port): add Windows version info to shipped programs and openrac-shaders.dll",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T23:14:37Z"
+     },
+     {
+      "number": 988,
+      "title": "feat(rac3): a native room owns the online lobby for up to 24 players",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-27T03:52:57Z"
+     },
+     {
+      "number": 989,
+      "title": "perf(port): optimize Vulkan shaders and reuse cached lighting",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-27T18:06:09Z"
+     },
+     {
+      "number": 991,
+      "title": "fix(rac2): native water strips write depth unless ZBUF masks it",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T09:44:38Z"
+     },
+     {
+      "number": 992,
+      "title": "chore(import): move rac3-decomp to feb37067, refresh HANDOFF",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-28T07:52:51Z"
+     },
+     {
+      "number": 993,
+      "title": "fix(launcher): keep the \"Not playable yet\" line under the game title",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T12:48:09Z"
+     },
+     {
+      "number": 994,
+      "title": "feat(launcher): import PCSX2 saves from the Saves Import menu",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T13:10:53Z"
+     },
+     {
+      "number": 995,
+      "title": "chore(release): dev build 2026-11-27",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-27T20:09:10Z"
+     },
+     {
+      "number": 996,
+      "title": "fix(launcher): show each game's own number of save slots",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T16:14:07Z"
+     },
+     {
+      "number": 997,
+      "title": "fix(hostgen): write out a file's cast macros in its overrides",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T16:40:15Z"
+     },
+     {
+      "number": 998,
+      "title": "fix: find painted fonts in texture packs, add a pack toggle, apply SVG group opacity",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T17:51:10Z"
+     },
+     {
+      "number": 999,
+      "title": "fix: rac3 NTSC-U build misses the sensitivity table address",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T18:19:58Z"
+     },
+     {
+      "number": 1000,
+      "title": "fix(rac2-pal): compute the animation step with the EE's floats again",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T19:02:51Z"
+     },
+     {
+      "number": 1001,
+      "title": "chore(import): rac2-decomp c1fb0816, release level data names",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T19:52:06Z"
+     },
+     {
+      "number": 1003,
+      "title": "feat(sdk): work the SDK version out from releases; patch = dev, minor = stable",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T07:54:48Z"
+     },
+     {
+      "number": 1004,
+      "title": "fix(renderer): keep the near plane for effect quads drawn with depth clamp",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T22:31:57Z"
+     },
+     {
+      "number": 1005,
+      "title": "fix(hostgen): rename play query bodies with their file's own release names",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T22:27:18Z"
+     },
+     {
+      "number": 1006,
+      "title": "fix(renderer): draw a panel's mobys into the panel itself",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T22:50:32Z"
+     },
+     {
+      "number": 1009,
+      "title": "feat(menu): make the texture pack switch a Developer tab toggle",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T08:10:15Z"
+     },
+     {
+      "number": 1010,
+      "title": "feat(menu): let the texture pack key be changed in the Developer tab",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T08:58:53Z"
+     },
+     {
+      "number": 1011,
+      "title": "fix: keep hoverbike tutorial text whole with HUD Edges",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T08:35:03Z"
+     },
+     {
+      "number": 1012,
+      "title": "feat: show how much OpenRAC checked each mod in the launcher",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T11:38:11Z"
+     },
+     {
+      "number": 1013,
+      "title": "feat(textures): load PCSX2 pack pictures in the background, with optional precache",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T10:20:32Z"
+     },
+     {
+      "number": 1014,
+      "title": "chore(release): dev build 2026-11-28",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-28T23:36:14Z"
+     },
+     {
+      "number": 1015,
+      "title": "fix(menu): handle the texture pack key row in the menu item switches",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T11:38:57Z"
+     },
+     {
+      "number": 1016,
+      "title": "fix: smooth the rac1 text frame corners and the boot/legal pictures",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T15:13:01Z"
+     },
+     {
+      "number": 1017,
+      "title": "fix: keep HUD text whole and stretch ship HUD with HUD Edges",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T15:25:13Z"
+     },
+     {
+      "number": 1018,
+      "title": "feat: play shared maps straight from OpenRAC",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T17:40:55Z"
+     },
+     {
+      "number": 1020,
+      "title": "feat: Files place, shortcuts in Controls and Settings tabs",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T16:21:20Z"
+     },
+     {
+      "number": 1021,
+      "title": "fix(sdk): a second built-in mod keeps the first one's hooks",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T11:33:59Z"
+     },
+     {
+      "number": 1022,
+      "title": "fix(rac2): the follow camera follows a ride mod's hero down after a jump",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T19:17:36Z"
+     },
+     {
+      "number": 1023,
+      "title": "chore(import): move rac3-decomp to 6ea1aaa9",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-28T22:02:05Z"
+     },
+     {
+      "number": 1024,
+      "title": "test(enhanced): update Pokitaru's ocean inside the sky pass",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T17:44:25Z"
+     },
+     {
+      "number": 1025,
+      "title": "fix(port): the Mirrored Levels cheat mirrors the world again",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T17:52:09Z"
+     },
+     {
+      "number": 1028,
+      "title": "fix(hostgen): rac3 online play no longer stops on a black screen after Network Startup",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-29T06:32:39Z"
+     },
+     {
+      "number": 1029,
+      "title": "perf(hostgen): build Up Your Arsenal about four times faster, same output",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-29T07:08:14Z"
+     },
+     {
+      "number": 1030,
+      "title": "fix(port): draw vendor and pause panels at the frame's resolution",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T17:56:06Z"
+     },
+     {
+      "number": 1031,
+      "title": "fix(rac3): multiplayer camera dives and loading screen seams",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-29T08:26:36Z"
+     },
+     {
+      "number": 1032,
+      "title": "ci(windows): build Up Your Arsenal on Windows, in develop's queue when it changes",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-29T09:19:28Z"
+     },
+     {
+      "number": 1033,
+      "title": "feat: freecam glides back to the game camera",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T09:11:06Z"
+     },
+     {
+      "number": 1034,
+      "title": "feat: draw keyboard and mouse key icons from one glyph atlas",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T11:37:36Z"
+     },
+     {
+      "number": 1035,
+      "title": "fix(launcher): say why a mod does not fit instead of \"something went wrong\"",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T17:56:05Z"
+     },
+     {
+      "number": 1036,
+      "title": "fix(rac2): move Gorn's mist with the camera between ticks",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1037,
+      "title": "fix(rac2): keep the pause Options header with its title bar",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T18:18:52Z"
+     },
+     {
+      "number": 1038,
+      "title": "fix(launcher): one calm failure toast, game band and Mods switch redone",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T14:43:03Z"
+     },
+     {
+      "number": 1039,
+      "title": "feat(rac2): Cutscenes in 16:9, the console's own 16:9 cutscene framing",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T18:10:06Z"
+     },
+     {
+      "number": 1040,
+      "title": "feat: Movies in 4:3, the pre-rendered movies in the console's 4:3 frame",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1041,
+      "title": "feat(launcher): texture packs as rows like mods, PCSX2 packs on Android, Textures switch",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T16:20:07Z"
+     },
+     {
+      "number": 1042,
+      "title": "fix(rac2): lay out the port's option pages like the game's Camera page",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T16:40:30Z"
+     },
+     {
+      "number": 1043,
+      "title": "fix(rac2): PAL Mega Turret game fix, on by default",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T18:10:06Z"
+     },
+     {
+      "number": 1044,
+      "title": "fix(rac2): small drops pay bolts by the level's own limit",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T19:26:53Z"
+     },
+     {
+      "number": 1045,
+      "title": "fix(rac2-pal): enemies knocked into the air fall to the ground again",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1046,
+      "title": "fix(rac2): name the line-vs-triangles test's addresses so USA v2.00 gets its own",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T22:25:14Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 743,
+      "title": "feat(rac3): the multiplayer maps run natively (LOCAL PLAY into levels 40 to 53)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T00:25:32Z"
+     },
+     {
+      "number": 744,
+      "title": "feat(rac3): log in at the multiplayer hub; the launcher defaults to hub.openrac.dev:7177",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:10:19Z"
+     },
+     {
+      "number": 745,
+      "title": "feat(rac3): keep the game's ladders and career stats at the hub",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:10:57Z"
+     },
+     {
+      "number": 746,
+      "title": "feat(rac3): server notices, modal screens and lists past eight rows in the native lobby",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T02:08:04Z"
+     },
+     {
+      "number": 747,
+      "title": "fix(port): match GS colour rounding on fogged effects",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-23T02:08:00Z"
+     },
+     {
+      "number": 748,
+      "title": "fix(rac3): NTSC-U multiplayer build, the maps' catalogue callbacks, NTSC-U maps 54 and 55",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T01:40:43Z"
+     },
+     {
+      "number": 749,
+      "title": "fix(rac3): an online match starts after START in the staging room",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T02:07:56Z"
+     },
+     {
+      "number": 750,
+      "title": "fix(port): skip generated RAC1 textures in pack dumps",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-23T03:00:33Z"
+     },
+     {
+      "number": 751,
+      "title": "fix(rac2): backport planet bolt counts and mining reverse",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-23T03:00:38Z"
+     },
+     {
+      "number": 752,
+      "title": "feat(hostgen): translate mfc0 of Count for rac3's multiplayer maps",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T03:08:22Z"
+     },
+     {
+      "number": 753,
+      "title": "fix(rac3): root the timer alarm and DME clock wraps, so NTSC-U translates them",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T03:02:45Z"
+     },
+     {
+      "number": 754,
+      "title": "feat(rac3): native scoreboard and one draw layer for the multiplayer screens",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T04:14:46Z"
+     },
+     {
+      "number": 755,
+      "title": "feat(port): the games read the disc's files through a sector map, never the image",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T03:23:05Z"
+     },
+     {
+      "number": 756,
+      "title": "fix(port): mark rac2's Greatest Hits fixes bypassed on ntsc2 so it configures again",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T03:38:00Z"
+     },
+     {
+      "number": 757,
+      "title": "feat(rac3): VU0 microprograms are named native functions",
+      "author": "Veradictus"
+     },
+     {
+      "number": 758,
+      "title": "fix(rac3): fix the multiplayer maps' stock bugs natively",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T04:42:48Z"
+     },
+     {
+      "number": 759,
+      "title": "feat(port): the native frame recorder, and rac3's world and HUD hand-off on it",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T04:48:47Z"
+     },
+     {
+      "number": 760,
+      "title": "feat(rac3): text, flat 2D and the scissor through a shared native 2D layer",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T05:02:46Z"
+     },
+     {
+      "number": 761,
+      "title": "feat(rac3): menu pictures and the multiplayer screens' panels through the native 2D layer",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T05:33:20Z"
+     },
+     {
+      "number": 762,
+      "title": "chore(import): rac3-decomp bbf261a1",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:23:50Z"
+     },
+     {
+      "number": 763,
+      "title": "fix(rac3): the multiplayer program reads the clock natively, so each match seeds its spawns anew",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T05:50:31Z"
+     },
+     {
+      "number": 764,
+      "title": "feat(port): images the game sends once kept as sent, rac3's HUD bank by its own tables",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:10:52Z"
+     },
+     {
+      "number": 765,
+      "title": "feat(rac3): the multiplayer menus' text, boxes and scissor through the native 2D layer",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:03:00Z"
+     },
+     {
+      "number": 766,
+      "title": "feat(sdk): Going Commando's armour vendor and a paint material, interface 1.34",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:41:37Z"
+     },
+     {
+      "number": 767,
+      "title": "feat(rac2): auto-targeting weapons pick enemies off screen for mods",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:44:08Z"
+     },
+     {
+      "number": 768,
+      "title": "fix(rac3): translate the maps' copies of the (moby, float) callback that hostgen left out",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:33:06Z"
+     },
+     {
+      "number": 769,
+      "title": "feat(rac3): online rooms past 8 players, the net layer and the room",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:43:54Z"
+     },
+     {
+      "number": 770,
+      "title": "fix(rac3): give the stock-bug fixes' functions verified signatures, so builds without the disc declare them",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:41:17Z"
+     },
+     {
+      "number": 771,
+      "title": "feat(port): scratchpad copies in place of the scratchpad DMA model (P9)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:42:35Z"
+     },
+     {
+      "number": 772,
+      "title": "fix(rac3): signatures for the stock-bug fixes' functions, for the no-disc build",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:41:47Z"
+     },
+     {
+      "number": 773,
+      "title": "feat(rac3): the HUD's sprites, the menus' ornaments and the letterbox through the native 2D layer",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:42:08Z"
+     },
+     {
+      "number": 774,
+      "title": "feat(rac3): split-screen views and the game's 2D screen on the frame recorder; movies on it",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T16:53:17Z"
+     },
+     {
+      "number": 775,
+      "title": "feat(rac3): the multiplayer maps' prints from their font pages",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:42:53Z"
+     },
+     {
+      "number": 776,
+      "title": "feat(rac3): VU0 microprograms are named native functions",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T06:57:19Z"
+     },
+     {
+      "number": 777,
+      "title": "fix(launcher): keep the Going Commando galactic map list without holes",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T07:11:39Z"
+     },
+     {
+      "number": 778,
+      "title": "fix(rac3): the maps' camera starts from the head point, not the feet (Aquatos Sewers' blue picture)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 779,
+      "title": "feat(port): rac1 and rac2 hand-off on the frame recorder (R1, draft)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T20:26:38Z"
+     },
+     {
+      "number": 780,
+      "title": "fix(rac3): mp stock-bug fixes: link fix with #771's CollLine wrap, plus game time in non-play states",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:15:11Z"
+     },
+     {
+      "number": 781,
+      "title": "feat(rac3): online rooms past 8 players, step 2 (work in progress)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T23:21:27Z"
+     },
+     {
+      "number": 782,
+      "title": "feat(port): sound at the 989snd API and a native float mixer (P11)",
+      "author": "Veradictus"
+     },
+     {
+      "number": 783,
+      "title": "feat(rac3): textures by the getters' tables, Widget3D from the posed mesh, fade fill, HUD placement as item data",
+      "author": "Veradictus"
+     },
+     {
+      "number": 784,
+      "title": "docs: handoff for the team",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:15:55Z"
+     },
+     {
+      "number": 785,
+      "title": "feat(hostgen): VU0 inline assembly in matched C as C on locals (draft)",
+      "author": "Veradictus"
+     },
+     {
+      "number": 786,
+      "title": "fix(rac3): one OpenRAC server row on Network Startup, and Square explains the server setting",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:18:02Z"
+     },
+     {
+      "number": 787,
+      "title": "fix(rac3): NTSC-U's multiplayer config no longer names a missing wide.json",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:19:00Z"
+     },
+     {
+      "number": 788,
+      "title": "fix(rac2): bind flight ship parts to the selected paint",
+      "author": "llesieur99"
+     },
+     {
+      "number": 789,
+      "title": "wip: p12-p14-native-kernel (unfinished, unbuilt)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T21:39:09Z"
+     },
+     {
+      "number": 790,
+      "title": "wip: p4b-p5-p6-native-effects (unfinished, unbuilt)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T01:21:44Z"
+     },
+     {
+      "number": 791,
+      "title": "docs(handoff): final state and FINALIZED",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T07:37:50Z"
+     },
+     {
+      "number": 792,
+      "title": "docs(handoff): rac3 ground collision blocker",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T08:00:44Z"
+     },
+     {
+      "number": 793,
+      "title": "ci: bump the actions group across 2 directories with 2 updates",
+      "author": "dependabot[bot]",
+      "mergedAt": "2026-11-24T15:54:36Z"
+     },
+     {
+      "number": 794,
+      "title": "fix(kbm): turn Going Commando's first-person view with the mouse directly",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T09:33:46Z"
+     },
+     {
+      "number": 795,
+      "title": "fix(port): scratchpad copies for DMA registers reached through unfollowed bases (#771 follow-up)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T10:00:57Z"
+     },
+     {
+      "number": 796,
+      "title": "fix(kbm): interpolated mouse camera by default, low latency as an option",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T11:20:36Z"
+     },
+     {
+      "number": 797,
+      "title": "fix(rac2): off-screen picks follow only checked moby pointers, never in scenes",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T11:16:37Z"
+     },
+     {
+      "number": 798,
+      "title": "fix: stop reading $gp as the global pointer after a function writes it",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T12:49:49Z"
+     },
+     {
+      "number": 799,
+      "title": "fix(hostgen): use the level build's address for executable data below the moving range",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T12:49:45Z"
+     },
+     {
+      "number": 800,
+      "title": "fix(launcher): follow the game picked in Mods",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T13:22:28Z"
+     },
+     {
+      "number": 801,
+      "title": "fix(menu): keep the drawer's rows as wide as its tab bar beside a notch",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T13:51:27Z"
+     },
+     {
+      "number": 802,
+      "title": "feat: aim rac1 turrets with the mouse",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T14:51:59Z"
+     },
+     {
+      "number": 803,
+      "title": "feat(sdk): sharper pictures of a mod's painted 2D cells, interface 1.36",
+      "author": "Promises",
+      "mergedAt": "2026-11-23T17:47:04Z"
+     },
+     {
+      "number": 804,
+      "title": "feat(sdk): a mod drives the pads' motors and the menu's options, interface 1.37",
+      "author": "Promises",
+      "mergedAt": "2026-11-23T18:09:51Z"
+     },
+     {
+      "number": 805,
+      "title": "feat(menu): grey out vibration settings in Ratchet & Clank",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T15:38:48Z"
+     },
+     {
+      "number": 806,
+      "title": "fix(runtime): find rac1's imported class updates without reading code past RAM",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T17:38:10Z"
+     },
+     {
+      "number": 807,
+      "title": "feat(sdk): set_motors and menu_option_set for script mods",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T18:40:58Z"
+     },
+     {
+      "number": 808,
+      "title": "fix(rac2): shots follow only checked moby pointers, never outside play",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T18:31:10Z"
+     },
+     {
+      "number": 809,
+      "title": "fix(rac3): restore Windows headless builds and multiplayer input checks",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T19:39:53Z"
+     },
+     {
+      "number": 810,
+      "title": "fix(rac2): let keyboard and touch leave the free camera",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T18:44:43Z"
+     },
+     {
+      "number": 811,
+      "title": "feat(rac2): show bolt totals past 9,999,999 as millions",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T19:31:34Z"
+     },
+     {
+      "number": 812,
+      "title": "fix(launcher): unpack rac1's disc files on Android so Play shows again",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-23T21:45:45Z"
+     },
+     {
+      "number": 813,
+      "title": "fix(launcher): save editor bolt/XP caps and NG++ tiers layout 3",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T22:39:35Z"
+     },
+     {
+      "number": 814,
+      "title": "fix(rac2): Siberius cart — enemy copies on their platform, shield and weapon strips follow the hero",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-23T22:51:37Z"
+     },
+     {
+      "number": 815,
+      "title": "feat(audio): continue P11 native sound API and float mixer",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T14:38:51Z"
+     },
+     {
+      "number": 816,
+      "title": "fix(baker): keep authored probe regions independent of floor fitting",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-24T06:05:47Z"
+     },
+     {
+      "number": 817,
+      "title": "fix(rac3): restore multiplayer bindings in no-disc builds",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-24T04:32:21Z"
+     },
+     {
+      "number": 818,
+      "title": "feat(lighting): add cloud shadows and Early Lit cache quality",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-24T06:22:22Z"
+     },
+     {
+      "number": 819,
+      "title": "feat(hostgen): continue P10b native VU0 inline lowering",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-26T01:48:05Z"
+     },
+     {
+      "number": 820,
+      "title": "perf(renderer): reduce startup and per-frame heap allocations",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-24T08:25:23Z"
+     },
+     {
+      "number": 821,
+      "title": "fix(rac2): Siberius — enemy copies leave their squad as they die, off-screen picks take copies but not hidden riders",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T05:02:18Z"
+     },
+     {
+      "number": 822,
+      "title": "fix(rac2): never copy Siberius's cart riders or enemies on a moving platform",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T05:21:02Z"
+     },
+     {
+      "number": 823,
+      "title": "fix(rac3): draw the dropship's heat haze from a native snapshot of the frame",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T05:29:51Z"
+     },
+     {
+      "number": 824,
+      "title": "feat(launcher): the save editor reads NG++ tiers layouts 1 to 4 and writes 4",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T05:39:06Z"
+     },
+     {
+      "number": 825,
+      "title": "fix(rac2): death trace builds for NTSC v2.00 and PAL",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T06:24:40Z"
+     },
+     {
+      "number": 826,
+      "title": "feat(sdk): an accent colour for the paint material, interface 1.38",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T06:44:33Z"
+     },
+     {
+      "number": 827,
+      "title": "feat(rac2): expose story hooks and scoped gameplay queries",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-25T15:53:59Z"
+     },
+     {
+      "number": 828,
+      "title": "feat(sdk): paint that draws a moby's effects in its colour, interface 1.39",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T07:06:14Z"
+     },
+     {
+      "number": 829,
+      "title": "fix(rac3): keep the loading screen ship's glass on the hull between ticks",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T07:13:40Z"
+     },
+     {
+      "number": 830,
+      "title": "fix(rac3): wrench sweep and camera line tests reach their vector math and coll_line",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T07:53:10Z"
+     },
+     {
+      "number": 831,
+      "title": "fix(renderer): take the 2D layer's flat covers out to the screen's right and bottom edges",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:27:00Z"
+     },
+     {
+      "number": 832,
+      "title": "fix(rac3): draw the loading screen's world on the flight that leaves a planet",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:34:12Z"
+     },
+     {
+      "number": 833,
+      "title": "fix(rac3): draw Inferno Mode's Ratchet as the Infernox class the game swaps in",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:39:02Z"
+     },
+     {
+      "number": 834,
+      "title": "fix(rac3): draw the dropship's heat haze as round native haze patches",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:40:13Z"
+     },
+     {
+      "number": 835,
+      "title": "fix(port): tell the frame recorder's dropped anchors again in each level and game context",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:40:27Z"
+     },
+     {
+      "number": 836,
+      "title": "fix(rac3): skip the loading flight on Start and show the destination's planet",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T08:49:25Z"
+     },
+     {
+      "number": 837,
+      "title": "fix(rac3): keep the Vid-comic password panel shut on the Phoenix",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:00:49Z"
+     },
+     {
+      "number": 838,
+      "title": "chore(rac3-ntsc): regenerate the release carry from rac3-pal's tables",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:01:48Z"
+     },
+     {
+      "number": 839,
+      "title": "fix(rac3): draw the open water natively (Florana's rivers and eleven more levels)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:03:04Z"
+     },
+     {
+      "number": 840,
+      "title": "chore(sources): rac3-decomp d3f574b8",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:06:09Z"
+     },
+     {
+      "number": 841,
+      "title": "chore(import): rac3-decomp 9f380a0a, the L07 assembly fix upstream",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:15:24Z"
+     },
+     {
+      "number": 842,
+      "title": "chore(import): rac3 decomp carries PRs 142, 143 and 145 to NTSC-U",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T09:39:31Z"
+     },
+     {
+      "number": 843,
+      "title": "fix(rac1): draw particles in levels mounted in expanded memory",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-24T10:11:30Z"
+     },
+     {
+      "number": 844,
+      "title": "fix(rac3): loading screen's stars and galaxy wide, smooth approach",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T10:13:18Z"
+     },
+     {
+      "number": 845,
+      "title": "feat(rac2): expose PlatinumBolts_CountTotal hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 846,
+      "title": "feat(rac2): expose Hero_UpdateCollectionProgress hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 847,
+      "title": "feat(rac2): expose Save_Serialize hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 848,
+      "title": "feat(rac2): expose Save_NewGame hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 849,
+      "title": "feat(rac2): expose Moby_EndakoRescue_Update hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 850,
+      "title": "feat(rac2): expose Moby_TaboraWrench_Update hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 851,
+      "title": "feat(rac2): expose Moby_PrisonWrench_Init hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 852,
+      "title": "feat(rac2): expose Moby_TodanoTrader_Update hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 853,
+      "title": "feat(rac2): expose Moby_PrisonPlumber_Update hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 854,
+      "title": "feat(rac2): expose Moby_PrisonController_Update hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 855,
+      "title": "feat(rac2): expose Moby_SiberiusThief_Update hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 856,
+      "title": "feat(rac2): expose Moby_BoldanCutscene_Update hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 857,
+      "title": "feat(rac2): expose Moby_HypnomaticPart_Update hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 858,
+      "title": "feat(rac2): expose Moby_CountKill hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 859,
+      "title": "feat(rac2): expose Menu_Extras hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 860,
+      "title": "fix(rac3): draw the dropship's heat haze from the decomp's whole TEX0",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T13:16:00Z"
+     },
+     {
+      "number": 861,
+      "title": "fix(rac3): keep the whole TEX0 in every effect and HUD texture call",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T14:12:54Z"
+     },
+     {
+      "number": 862,
+      "title": "fix(port): rac1's freeze screens keep the Field of View they were frozen with",
+      "author": "Promises",
+      "mergedAt": "2026-11-25T15:14:11Z"
+     },
+     {
+      "number": 863,
+      "title": "feat(sdk): the level's play tick and the freeze mode's tick and picture as rac1 hook points",
+      "author": "Promises",
+      "mergedAt": "2026-11-25T15:46:41Z"
+     },
+     {
+      "number": 864,
+      "title": "feat(rac2): mod API for ride mods (hero pose, collision, held item, HUD text)",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-24T17:50:58Z"
+     },
+     {
+      "number": 865,
+      "title": "feat(sdk): pictures of a mod's own in its overlay, and a layer under the HUD, interface 1.41",
+      "author": "Promises",
+      "mergedAt": "2026-11-26T20:26:14Z"
+     },
+     {
+      "number": 866,
+      "title": "fix: mouse selects a menu item only when over it (rac1, rac2)",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T08:03:37Z"
+     },
+     {
+      "number": 867,
+      "title": "fix: resolve shadows visually appearing in-front of text for HUD text",
+      "author": "WeeDoogie"
+     },
+     {
+      "number": 868,
+      "title": "fix(rac3): draw the open water as microprogram 10 does",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T22:56:06Z"
+     },
+     {
+      "number": 869,
+      "title": "fix(rac3): draw the dropship's hull opaque, as the ties' own ALPHA_1 says (levels format 18)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-24T22:27:03Z"
+     },
+     {
+      "number": 870,
+      "title": "fix(launcher): pick a mod version whose hook points this launcher has",
+      "author": "Promises",
+      "mergedAt": "2026-11-25T02:08:17Z"
+     },
+     {
+      "number": 871,
+      "title": "fix(rac3): move the loading flight's exhaust between ticks, motion probe",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T00:16:36Z"
+     },
+     {
+      "number": 872,
+      "title": "fix(rac2): keep the gun in Ratchet's right hand in first person",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-25T07:54:49Z"
+     },
+     {
+      "number": 873,
+      "title": "feat(port): name keys as the player's keyboard layout prints them",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-25T07:55:13Z"
+     },
+     {
+      "number": 874,
+      "title": "feat(rac2): weapon keys, aim, dodge, strafe while firing and a Modern preset",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-26T13:47:34Z"
+     },
+     {
+      "number": 875,
+      "title": "feat(rac2): a Keyboard and mouse page in the pause menu",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-27T10:30:25Z"
+     },
+     {
+      "number": 876,
+      "title": "fix(rac3): pair the Veldin getters and wrappers with their real copies (loading flight's destination)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T01:04:45Z"
+     },
+     {
+      "number": 877,
+      "title": "fix(hostgen): keep functions whose VU0 assembly names clobbered registers (the Veldin dropship)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T02:06:37Z"
+     },
+     {
+      "number": 878,
+      "title": "docs(rac3): open items after the 2026-11-24 playtest fixes",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T02:08:23Z"
+     },
+     {
+      "number": 879,
+      "title": "feat(port): compile Vulkan shader variants during the build",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-25T03:24:19Z"
+     },
+     {
+      "number": 880,
+      "title": "chore(import): rac3 decomp merge round (#146-#150)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T04:12:16Z"
+     },
+     {
+      "number": 881,
+      "title": "chore(import): rac3-decomp bd5ea38f, the duplicate INCLUDE_ASM fix",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T04:37:42Z"
+     },
+     {
+      "number": 882,
+      "title": "fix(rac3-ntsc): read frontbin's own scene tables on New Game",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T07:43:44Z"
+     },
+     {
+      "number": 883,
+      "title": "fix(rac3): leave multiplayer without freezing on the adaptor's power-off",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T07:43:49Z"
+     },
+     {
+      "number": 884,
+      "title": "fix(rac3): replace frontbin's MobyProc and draw side as the boot program's",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T07:43:38Z"
+     },
+     {
+      "number": 885,
+      "title": "fix(rac3): func_L01_004AABF0 and func_L01_00443E10 return values, SOURCES.md for bd5ea38f",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T07:43:33Z"
+     },
+     {
+      "number": 886,
+      "title": "feat(rac1): an added planet's own name, picture and caption",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T08:16:01Z"
+     },
+     {
+      "number": 887,
+      "title": "fix(android): configure the host shader compiler on a runner without X11 or Wayland headers",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T01:31:15Z"
+     },
+     {
+      "number": 888,
+      "title": "chore(port): the native-port drafts together, played on RAC3 PAL and NTSC-U (reference)",
+      "author": "llesieur99"
+     },
+     {
+      "number": 889,
+      "title": "chore(import): rac3 decomp 0ed13519",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T07:51:03Z"
+     },
+     {
+      "number": 890,
+      "title": "docs: coding conventions in docs/, with reuse and design rules and a repeated-code check",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T08:16:26Z"
+     },
+     {
+      "number": 891,
+      "title": "fix(rac2): bind flight ship parts to the selected paint",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T00:59:33Z"
+     },
+     {
+      "number": 892,
+      "title": "fix(rac3): drop func_L01_004C1028's allow entry, rac3-decomp 0ed13519 matched it",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-25T08:53:33Z"
+     },
+     {
+      "number": 893,
+      "title": "ci: fast pull request checks, full checks in the merge queue",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T09:28:12Z"
+     },
+     {
+      "number": 894,
+      "title": "perf(shadows): clear and composite the hero shadow only where its volumes reach",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T16:18:01Z"
+     },
+     {
+      "number": 895,
+      "title": "perf(effects): draw quads that take turns with two textures in one draw",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T12:41:58Z"
+     },
+     {
+      "number": 896,
+      "title": "fix(rac3): calls through an address hand on the stack arguments",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 897,
+      "title": "fix(rac3): pair more Veldin functions with their real level copies",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 898,
+      "title": "fix(frontend): synchronous rendering keeps the alpha continuous across ticks",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T14:38:51Z"
+     },
+     {
+      "number": 899,
+      "title": "fix(rac3): keep the executable's memset out of the misnamed call copies (Phoenix \"Enter ship\" box)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T16:53:17Z"
+     },
+     {
+      "number": 900,
+      "title": "ci: one version per game on pull requests, leaner develop runs",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T12:40:36Z"
+     },
+     {
+      "number": 901,
+      "title": "feat(launcher): a mod pack gives its mods' settings values",
+      "author": "Promises",
+      "mergedAt": "2026-11-26T20:30:09Z"
+     },
+     {
+      "number": 902,
+      "title": "feat(rac3): carry the ties' additive blends (ALPHA_1 0x58 and 0x68) to the window",
+      "author": "Veradictus"
+     },
+     {
+      "number": 903,
+      "title": "feat(renderer): mipmap the effect strips' world-tiled textures (rac3 water surface)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T16:18:16Z"
+     },
+     {
+      "number": 904,
+      "title": "ci: manual dev releases through a pull request to master, no game builds on develop",
+      "author": "nickyyOO"
+     },
+     {
+      "number": 905,
+      "title": "ci: build the games only by hand",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T13:43:51Z"
+     },
+     {
+      "number": 906,
+      "title": "fix(rac3): add signatures for the map 40-53 head point wraps",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T15:11:06Z"
+     },
+     {
+      "number": 907,
+      "title": "feat(sdk): services between mods and a call once every mod has loaded, interface 1.42",
+      "author": "Promises",
+      "mergedAt": "2026-11-27T10:18:31Z"
+     },
+     {
+      "number": 908,
+      "title": "fix(port): share overlay picture textures between both overlay layers",
+      "author": "nickyyOO"
+     },
+     {
+      "number": 909,
+      "title": "fix(port): read each game's own moby fields in the debug inspector",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-25T19:38:45Z"
+     },
+     {
+      "number": 910,
+      "title": "docs: hand-off state after the 2026-11-25 wrap-up",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T22:41:15Z"
+     },
+     {
+      "number": 911,
+      "title": "ci(enhanced): faster Enhanced Vulkan job",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T18:30:02Z"
+     },
+     {
+      "number": 912,
+      "title": "feat(sdk): Going Commando's follow camera stick read as a hook point",
+      "author": "Wasabules",
+      "mergedAt": "2026-11-26T13:38:29Z"
+     },
+     {
+      "number": 913,
+      "title": "docs: call the level editor OpenRAC Editor",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T18:31:05Z"
+     },
+     {
+      "number": 914,
+      "title": "chore(release): dev build 2026-11-25",
+      "author": "github-actions[bot]"
+     },
+     {
+      "number": 915,
+      "title": "fix(ci): a disabled ios workflow does not fail the dev release",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T19:10:41Z"
+     },
+     {
+      "number": 916,
+      "title": "ci: the dev release builds everything on its pull request, merging it publishes that build",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T20:26:37Z"
+     },
+     {
+      "number": 917,
+      "title": "fix(rac3): file the level copies of tiny functions by their call sites (rac3-decomp catalogue fix)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T21:34:40Z"
+     },
+     {
+      "number": 918,
+      "title": "feat(rac2): expose Moby_BoldanClock_Update and Moby_ItemRewardTrigger_Update hooks",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 919,
+      "title": "chore(release): dev build 2026-11-25",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-26T05:14:32Z"
+     },
+     {
+      "number": 920,
+      "title": "ci: check line formatting on develop only, not on the dev release to master",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-25T22:37:48Z"
+     },
+     {
+      "number": 921,
+      "title": "chore(import): rac3-decomp 7a8149b8",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-25T23:46:04Z"
+     },
+     {
+      "number": 922,
+      "title": "feat(rac3): wide rooms' match end, results past 8 players, joiner name fix",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T03:32:50Z"
+     },
+     {
+      "number": 923,
+      "title": "fix(rac3): the weapon upgrade's black is its frame's clear, not a fill over the weapon",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T00:53:20Z"
+     },
+     {
+      "number": 924,
+      "title": "fix(rac3): Enter Password popup on the Phoenix: name the level C's leaf callees by the call-site catalogue",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T01:57:41Z"
+     },
+     {
+      "number": 925,
+      "title": "feat(rac3): READY and START in rooms past 8 players, a match started from a room of 10",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T04:42:20Z"
+     },
+     {
+      "number": 926,
+      "title": "docs(port): R3 audit row for rac1 and rac2 strips and DMA hand-off",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T03:32:50Z"
+     },
+     {
+      "number": 927,
+      "title": "fix(rac3): let hits damage map mobys in multiplayer",
+      "author": "TheBoso"
+     },
+     {
+      "number": 928,
+      "title": "feat(port): rac1 screen tint and AA pass, rac2 title pictures on the frame recorder (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T06:17:07Z"
+     },
+     {
+      "number": 929,
+      "title": "feat(rac3): the play trace's travel probe takes the frame it leaves at and leaves once",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T05:14:50Z"
+     },
+     {
+      "number": 930,
+      "title": "fix(tests): give the mod boundary test a script budget a loaded runner cannot trip",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T05:01:40Z"
+     },
+     {
+      "number": 931,
+      "title": "feat(port): the native strip record (openrac_frame_strip) and rac3's open water plane on it",
+      "author": "Veradictus"
+     },
+     {
+      "number": 932,
+      "title": "feat(rac1): Hoven's and Oltanis' reflective effect lists on the native strip record",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:15:54Z"
+     },
+     {
+      "number": 933,
+      "title": "feat(port): rac1 FadeToBlack, screen stripes and frame copy on the frame recorder (R2, part 2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:10:58Z"
+     },
+     {
+      "number": 934,
+      "title": "feat(port): rac2's level water and sea strips as native strip records",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T08:27:50Z"
+     },
+     {
+      "number": 935,
+      "title": "ci: snake_case job names and unique run titles",
+      "author": "nickyyOO"
+     },
+     {
+      "number": 936,
+      "title": "fix(port): silence CMake 4 policy warnings in the host shader compiler build",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T08:06:54Z"
+     },
+     {
+      "number": 937,
+      "title": "ci: publish the dev release on the Development channel from its pull request",
+      "author": "nickyyOO"
+     },
+     {
+      "number": 938,
+      "title": "feat(port): recorded panels take every stream; rac1 vendor and pause panels, rac2 panels and cockpit target (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T11:10:34Z"
+     },
+     {
+      "number": 939,
+      "title": "fix(ci): save the compiler cache again",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T08:06:54Z"
+     },
+     {
+      "number": 940,
+      "title": "chore(import): rac3-decomp a3d7254c",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T08:53:49Z"
+     },
+     {
+      "number": 941,
+      "title": "fix(rac3): draw the Vid-comic loading screen instead of black",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T08:43:28Z"
+     },
+     {
+      "number": 942,
+      "title": "ci: lint on pull requests, builds and tests in the merge queue, snake_case names",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T07:19:27Z"
+     },
+     {
+      "number": 943,
+      "title": "feat(port): rac3's hand-built strips on the native strip record",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T10:12:35Z"
+     },
+     {
+      "number": 944,
+      "title": "fix(launcher): an imported save's NG++ tiers keep their layout",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T08:27:50Z"
+     },
+     {
+      "number": 945,
+      "title": "chore(import): rac3-decomp ea0af1e4 (multiplayer menu and maps build MATCH)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:49:39Z"
+     },
+     {
+      "number": 946,
+      "title": "chore(release): dev build 2026-11-26",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-26T08:29:11Z"
+     },
+     {
+      "number": 947,
+      "title": "ci: a dev release builds and publishes in master's merge queue",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T08:57:17Z"
+     },
+     {
+      "number": 948,
+      "title": "fix(port): rac2 recorded panels: measured callers and a panel log (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T13:08:27Z"
+     },
+     {
+      "number": 949,
+      "title": "feat(port): rac1 panel clears and the monitors' depth clear on the frame recorder (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T13:22:07Z"
+     },
+     {
+      "number": 950,
+      "title": "feat(rac3): the map's start barrier and per-frame loops past 8 players, no-render clients, timer 1 in matches",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T11:10:34Z"
+     },
+     {
+      "number": 951,
+      "title": "fix(port): print text held in the scratchpad or the port's regions for %s",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:05:46Z"
+     },
+     {
+      "number": 952,
+      "title": "feat(rac3): the fade to black and the frame's copy onto itself off the GS packets",
+      "author": "Veradictus"
+     },
+     {
+      "number": 953,
+      "title": "docs(port): rac1's title screen drops no recorder commands, traced",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T09:39:31Z"
+     },
+     {
+      "number": 954,
+      "title": "perf: ship the Vulkan shader package once, in libopenrac-shaders",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T10:06:57Z"
+     },
+     {
+      "number": 955,
+      "title": "fix(android): keep game buttons on one line and drawer flush without a notch",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T11:27:21Z"
+     },
+     {
+      "number": 956,
+      "title": "perf(scene): upload relit tie and shrub colours once a tick",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T11:27:21Z"
+     },
+     {
+      "number": 957,
+      "title": "chore(release): dev build 2026-11-26",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-26T16:07:34Z"
+     },
+     {
+      "number": 958,
+      "title": "ci: no checks run on a develop push, the queue hands its caches on",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T10:50:44Z"
+     },
+     {
+      "number": 959,
+      "title": "fix(rac3): the multiplayer menu's moby copies and clan texts for START of a wide room",
+      "author": "Veradictus"
+     },
+     {
+      "number": 960,
+      "title": "feat(rac3): expose hero, marker and combat hooks",
+      "author": "TheBoso"
+     },
+     {
+      "number": 961,
+      "title": "fix(port): rac3 loading flight plays at normal speed after a retail-like load time",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T14:21:54Z"
+     },
+     {
+      "number": 962,
+      "title": "feat(rac2): copy the enemies Maktar's arena draws its waves from, interface 1.41",
+      "author": "mikedesigns101-cell"
+     },
+     {
+      "number": 963,
+      "title": "feat(rac3): effect quads and font pages named by the game's tables, not by GS blocks",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T13:21:30Z"
+     },
+     {
+      "number": 964,
+      "title": "ci: launcher runs on pull requests to master so publish_dev_channel reports",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T11:42:53Z"
+     },
+     {
+      "number": 965,
+      "title": "fix(rac3-pal): give hostgen the signatures the multiplayer menu callees need",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T12:33:13Z"
+     },
+     {
+      "number": 966,
+      "title": "fix(rac2): include rac2.h before the wide view lists, which read RAC2_ADDR",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T13:47:34Z"
+     },
+     {
+      "number": 967,
+      "title": "fix(rac3): the wide rooms' clan sprintf wrote over the settings' client and state words (follow-up to #959)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T14:04:58Z"
+     },
+     {
+      "number": 968,
+      "title": "fix(rac2): include rac2.h before the wide view lists header",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T13:38:29Z"
+     },
+     {
+      "number": 969,
+      "title": "docs: hand-off state after the 2026-11-26 wrap-up",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T14:50:39Z"
+     },
+     {
+      "number": 970,
+      "title": "feat(port): rac1 small-buffer copy packet left to the window (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:09:31Z"
+     },
+     {
+      "number": 971,
+      "title": "feat(port): rac2 end-of-frame fades and tints on the frame recorder, letterbox bars at RenderFrame (R2)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:09:31Z"
+     },
+     {
+      "number": 972,
+      "title": "docs(port): rac3 flight order, haze and weapon-slot findings from rendered runs",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:21:20Z"
+     },
+     {
+      "number": 973,
+      "title": "feat(port): rac1 letterbox bars native in every level while enabled",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T18:16:22Z"
+     },
+     {
+      "number": 974,
+      "title": "feat(port): rac2 clear-packet tints (pause dimming, splash) native with their depth",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:42:10Z"
+     },
+     {
+      "number": 975,
+      "title": "chore(import): rac3-decomp 4600f54b",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T16:55:57Z"
+     },
+     {
+      "number": 976,
+      "title": "fix(frontend): keep 120 fps on the render thread, batch relit tie uploads",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T16:55:57Z"
+     },
+     {
+      "number": 977,
+      "title": "fix(rac3): draw the Nitro Launcher ring's frame-copy quads from a native snapshot",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T17:11:43Z"
+     },
+     {
+      "number": 978,
+      "title": "fix: load texture pack SVGs saved from Inkscape",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T17:13:00Z"
+     },
+     {
+      "number": 979,
+      "title": "chore(import): rac3-decomp f2e6fc51 (multiplayer callers, NTSC-U C)",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T17:51:11Z"
+     },
+     {
+      "number": 980,
+      "title": "feat(rac3): START, scroll bar and count for rooms past 8 players, and the wide sites a static sweep found",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T23:12:32Z"
+     },
+     {
+      "number": 981,
+      "title": "fix: show texture pack pictures read before the GPU block format is known",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T18:28:38Z"
+     },
+     {
+      "number": 982,
+      "title": "fix(rac3): remote players' structs and per-slot tables widen past 8 players",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-27T00:08:25Z"
+     },
+     {
+      "number": 983,
+      "title": "chore(import): rac3-decomp ca6d5e77",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T19:12:36Z"
+     },
+     {
+      "number": 984,
+      "title": "chore(release): dev build 2026-11-26",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-26T20:34:04Z"
+     },
+     {
+      "number": 985,
+      "title": "feat(tools): OPENRAC_PRIORITY=normal keeps long work at its priority",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-27T10:16:10Z"
+     },
+     {
+      "number": 986,
+      "title": "fix(rac2): ride mods keep enemies, camera and sounds working",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T15:02:46Z"
+     },
+     {
+      "number": 987,
+      "title": "fix(port): add Windows version info to shipped programs and openrac-shaders.dll",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T23:14:37Z"
+     },
+     {
+      "number": 988,
+      "title": "feat(rac3): a native room owns the online lobby for up to 24 players",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-27T03:52:57Z"
+     },
+     {
+      "number": 989,
+      "title": "perf(port): optimize Vulkan shaders and reuse cached lighting",
+      "author": "pezzadev",
+      "mergedAt": "2026-11-27T18:06:09Z"
+     },
+     {
+      "number": 990,
+      "title": "feat(tools): add bounded RAC5 level-C permuter profile",
+      "author": "llesieur99"
+     },
+     {
+      "number": 991,
+      "title": "fix(rac2): native water strips write depth unless ZBUF masks it",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T09:44:38Z"
+     },
+     {
+      "number": 992,
+      "title": "chore(import): move rac3-decomp to feb37067, refresh HANDOFF",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-28T07:52:51Z"
+     },
+     {
+      "number": 993,
+      "title": "fix(launcher): keep the \"Not playable yet\" line under the game title",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T12:48:09Z"
+     },
+     {
+      "number": 994,
+      "title": "feat(launcher): import PCSX2 saves from the Saves Import menu",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T13:10:53Z"
+     },
+     {
+      "number": 995,
+      "title": "chore(release): dev build 2026-11-27",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-27T20:09:10Z"
+     },
+     {
+      "number": 996,
+      "title": "fix(launcher): show each game's own number of save slots",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T16:14:07Z"
+     },
+     {
+      "number": 997,
+      "title": "fix(hostgen): write out a file's cast macros in its overrides",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T16:40:15Z"
+     },
+     {
+      "number": 998,
+      "title": "fix: find painted fonts in texture packs, add a pack toggle, apply SVG group opacity",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T17:51:10Z"
+     },
+     {
+      "number": 999,
+      "title": "fix: rac3 NTSC-U build misses the sensitivity table address",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T18:19:58Z"
+     },
+     {
+      "number": 1000,
+      "title": "fix(rac2-pal): compute the animation step with the EE's floats again",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T19:02:51Z"
+     },
+     {
+      "number": 1001,
+      "title": "chore(import): rac2-decomp c1fb0816, release level data names",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T19:52:06Z"
+     },
+     {
+      "number": 1002,
+      "title": "fix(permuter): stop inapplicable searches and add finite C rewrites",
+      "author": "llesieur99"
+     },
+     {
+      "number": 1003,
+      "title": "feat(sdk): work the SDK version out from releases; patch = dev, minor = stable",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T07:54:48Z"
+     },
+     {
+      "number": 1004,
+      "title": "fix(renderer): keep the near plane for effect quads drawn with depth clamp",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T22:31:57Z"
+     },
+     {
+      "number": 1005,
+      "title": "fix(hostgen): rename play query bodies with their file's own release names",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T22:27:18Z"
+     },
+     {
+      "number": 1006,
+      "title": "fix(renderer): draw a panel's mobys into the panel itself",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T22:50:32Z"
+     },
+     {
+      "number": 1007,
+      "title": "fix(rac2): follow the save in play, so the mods' save data comes back",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 1008,
+      "title": "feat(rac2): expose Moby_ItemRewardTrigger_Update hook",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 1009,
+      "title": "feat(menu): make the texture pack switch a Developer tab toggle",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T08:10:15Z"
+     },
+     {
+      "number": 1010,
+      "title": "feat(menu): let the texture pack key be changed in the Developer tab",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T08:58:53Z"
+     },
+     {
+      "number": 1011,
+      "title": "fix: keep hoverbike tutorial text whole with HUD Edges",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T08:35:03Z"
+     },
+     {
+      "number": 1012,
+      "title": "feat: show how much OpenRAC checked each mod in the launcher",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T11:38:11Z"
+     },
+     {
+      "number": 1013,
+      "title": "feat(textures): load PCSX2 pack pictures in the background, with optional precache",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T10:20:32Z"
+     },
+     {
+      "number": 1014,
+      "title": "chore(release): dev build 2026-11-28",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-28T23:36:14Z"
+     },
+     {
+      "number": 1015,
+      "title": "fix(menu): handle the texture pack key row in the menu item switches",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T11:38:57Z"
+     },
+     {
+      "number": 1016,
+      "title": "fix: smooth the rac1 text frame corners and the boot/legal pictures",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T15:13:01Z"
+     },
+     {
+      "number": 1017,
+      "title": "fix: keep HUD text whole and stretch ship HUD with HUD Edges",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T15:25:13Z"
+     },
+     {
+      "number": 1018,
+      "title": "feat: play shared maps straight from OpenRAC",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T17:40:55Z"
+     },
+     {
+      "number": 1019,
+      "title": "fix(rac2): PAL animation step computes with the EE's floats",
+      "author": "nickyyOO"
+     },
+     {
+      "number": 1020,
+      "title": "feat: Files place, shortcuts in Controls and Settings tabs",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T16:21:20Z"
+     },
+     {
+      "number": 1021,
+      "title": "fix(sdk): a second built-in mod keeps the first one's hooks",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T11:33:59Z"
+     },
+     {
+      "number": 1022,
+      "title": "fix(rac2): the follow camera follows a ride mod's hero down after a jump",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-28T19:17:36Z"
+     },
+     {
+      "number": 1023,
+      "title": "chore(import): move rac3-decomp to 6ea1aaa9",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-28T22:02:05Z"
+     },
+     {
+      "number": 1024,
+      "title": "test(enhanced): update Pokitaru's ocean inside the sky pass",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T17:44:25Z"
+     },
+     {
+      "number": 1025,
+      "title": "fix(port): the Mirrored Levels cheat mirrors the world again",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T17:52:09Z"
+     },
+     {
+      "number": 1026,
+      "title": "fix(launcher): allow safe save-root subfolders",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-30T07:20:17Z"
+     },
+     {
+      "number": 1027,
+      "title": "fix(rac2): preserve PAL language through startup and Quit Game",
+      "author": "llesieur99"
+     },
+     {
+      "number": 1028,
+      "title": "fix(hostgen): rac3 online play no longer stops on a black screen after Network Startup",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-29T06:32:39Z"
+     },
+     {
+      "number": 1029,
+      "title": "perf(hostgen): build Up Your Arsenal about four times faster, same output",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-29T07:08:14Z"
+     },
+     {
+      "number": 1030,
+      "title": "fix(port): draw vendor and pause panels at the frame's resolution",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T17:56:06Z"
+     },
+     {
+      "number": 1031,
+      "title": "fix(rac3): multiplayer camera dives and loading screen seams",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-29T08:26:36Z"
+     },
+     {
+      "number": 1032,
+      "title": "ci(windows): build Up Your Arsenal on Windows, in develop's queue when it changes",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-29T09:19:28Z"
+     },
+     {
+      "number": 1033,
+      "title": "feat: freecam glides back to the game camera",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T09:11:06Z"
+     },
+     {
+      "number": 1034,
+      "title": "feat: draw keyboard and mouse key icons from one glyph atlas",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T11:37:36Z"
+     },
+     {
+      "number": 1035,
+      "title": "fix(launcher): say why a mod does not fit instead of \"something went wrong\"",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T17:56:05Z"
+     },
+     {
+      "number": 1036,
+      "title": "fix(rac2): move Gorn's mist with the camera between ticks",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1037,
+      "title": "fix(rac2): keep the pause Options header with its title bar",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T18:18:52Z"
+     },
+     {
+      "number": 1038,
+      "title": "fix(launcher): one calm failure toast, game band and Mods switch redone",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T14:43:03Z"
+     },
+     {
+      "number": 1039,
+      "title": "feat(rac2): Cutscenes in 16:9, the console's own 16:9 cutscene framing",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T18:10:06Z"
+     },
+     {
+      "number": 1040,
+      "title": "feat: Movies in 4:3, the pre-rendered movies in the console's 4:3 frame",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1041,
+      "title": "feat(launcher): texture packs as rows like mods, PCSX2 packs on Android, Textures switch",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T16:20:07Z"
+     },
+     {
+      "number": 1042,
+      "title": "fix(rac2): lay out the port's option pages like the game's Camera page",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T16:40:30Z"
+     },
+     {
+      "number": 1043,
+      "title": "fix(rac2): PAL Mega Turret game fix, on by default",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T18:10:06Z"
+     },
+     {
+      "number": 1044,
+      "title": "fix(rac2): small drops pay bolts by the level's own limit",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T19:26:53Z"
+     },
+     {
+      "number": 1045,
+      "title": "fix(rac2-pal): enemies knocked into the air fall to the ground again",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1046,
+      "title": "fix(rac2): name the line-vs-triangles test's addresses so USA v2.00 gets its own",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-29T22:25:14Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [
+    {
+     "tag": "sdk-v1.34.0",
+     "name": "Mod SDK 1.34.0",
+     "publishedAt": "2026-11-23T07:13:03Z"
+    },
+    {
+     "tag": "sdk-v1.35.0",
+     "name": "Mod SDK 1.35.0",
+     "publishedAt": "2026-11-23T12:07:46Z"
+    },
+    {
+     "tag": "sdk-v1.36.0",
+     "name": "Mod SDK 1.36.0",
+     "publishedAt": "2026-11-23T18:19:11Z"
+    },
+    {
+     "tag": "sdk-v1.42.0",
+     "name": "Mod SDK 1.42.0",
+     "publishedAt": "2026-11-27T11:15:34Z"
+    },
+    {
+     "tag": "sdk-v1.42.1",
+     "name": "Mod SDK 1.42.1",
+     "publishedAt": "2026-11-28T23:37:58Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "Clank700",
+    "llesieur99",
+    "Lynder063",
+    "mikedesigns101-cell",
+    "nickyyOO",
+    "pezzadev",
+    "Promises",
+    "SavedbyBlood9",
+    "TheBoso",
+    "Veradictus",
+    "Wasabules",
+    "WeeDoogie"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "commitCount": 0,
+   "activeDays": [],
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 248,
+      "title": "refactor: name the vibration code, a camera shake and hero fields and states after Going Commando",
+      "author": "Promises"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 249,
+      "title": "[SteamOS/Linux] Completed RAC1 – Excellent experience, with a few bugs and suggestions",
+      "author": "kwfrrb562c-boop"
+     }
+    ],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "Promises"
+   ]
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "commitCount": 1,
+   "activeDays": [
+    "2026-11-27"
+   ],
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 476,
+      "title": "fix(pal,us2): name release level data by their level",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T19:42:58Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 471,
+      "title": "refactor(names): name the controller vibration code and the hero's set-action copies",
+      "author": "Promises"
+     },
+     {
+      "number": 472,
+      "title": "refactor(names): the level hook the weapon quick select's paused mode calls",
+      "author": "Promises"
+     },
+     {
+      "number": 476,
+      "title": "fix(pal,us2): name release level data by their level",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T19:42:58Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 473,
+      "title": "[Going Commando NTSC 2.00] SteamOS Playthrough Feedback – Bugs, Widescreen Issues and Crash Report - 25/11/2026",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 474,
+      "title": "Bug #14 – Visibomb Gun completely non-functional",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 475,
+      "title": "Bug #13 – Thruster Pack graphical glitches",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 477,
+      "title": "Unable to manually switch ship weapons during space combat",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 478,
+      "title": "Incorrect Fog Rendering in 16:9 During Ship Missions",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 479,
+      "title": "Missing Smoke Effect After Customising Ship at Slim Cognito’s Ship Shack",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 480,
+      "title": "Electrolyzer Puzzle Music Does Not Play on Planet Smolg",
+      "author": "kwfrrb562c-boop"
+     }
+    ],
+    "closed": [
+     {
+      "number": 470,
+      "title": "Jamming Array Cutscene Crash",
+      "author": "CrossOut4"
+     },
+     {
+      "number": 474,
+      "title": "Bug #14 – Visibomb Gun completely non-functional",
+      "author": "kwfrrb562c-boop"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 5524052,
+      "total": 5524052
+     },
+     "functions": {
+      "done": 8527,
+      "total": 8527
+     }
+    },
+    "after": {
+     "code": {
+      "done": 5524052,
+      "total": 5524052
+     },
+     "functions": {
+      "done": 8527,
+      "total": 8527
+     }
+    }
+   },
+   "contributors": [
+    "llesieur99",
+    "nickyyOO",
+    "Promises"
+   ]
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "commitCount": 196,
+   "activeDays": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29"
+   ],
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 134,
+      "title": "Match 49 routines and extend NTSC-U level carry",
+      "author": "stephendolan2017",
+      "mergedAt": "2026-11-23T01:21:14Z"
+     },
+     {
+      "number": 135,
+      "title": "Match 10 level and front-end functions and 1 NTSC-U copy; near-miss updates",
+      "author": "Promises",
+      "mergedAt": "2026-11-23T04:29:32Z"
+     },
+     {
+      "number": 136,
+      "title": "Match func_L04_0035BC10 and func_L05_0035AFB8 (jform); near-miss updates",
+      "author": "Promises",
+      "mergedAt": "2026-11-23T18:23:51Z"
+     },
+     {
+      "number": 137,
+      "title": "Match four sub-400-byte functions across PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-23T09:00:12Z"
+     },
+     {
+      "number": 141,
+      "title": "Level 23: notes on the last three functions and what blocks them",
+      "author": "xx255q",
+      "mergedAt": "2026-11-23T18:24:06Z"
+     },
+     {
+      "number": 144,
+      "title": "Match the NTSC-U Aquatos particle emitter (376 bytes)",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-23T21:39:34Z"
+     },
+     {
+      "number": 152,
+      "title": "feat(levels): match 26 functions in shared level code",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-25T07:27:08Z"
+     },
+     {
+      "number": 154,
+      "title": "docs(names): name 52 campaign functions from the PAL campaign research notes",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-25T17:03:00Z"
+     },
+     {
+      "number": 155,
+      "title": "feat(levels): match 13 functions in shared level code",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-25T17:03:05Z"
+     },
+     {
+      "number": 157,
+      "title": "fix(levels): pass the moby to func_00382348 in func_L01_004CB128",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-26T00:11:22Z"
+     },
+     {
+      "number": 158,
+      "title": "fix(levels): name the callees of the level C by the call-site catalogue",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T00:11:29Z"
+     },
+     {
+      "number": 159,
+      "title": "feat(levels): match 13 functions in levels 1, 4, 19, 22 and 29",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-26T06:18:25Z"
+     },
+     {
+      "number": 162,
+      "title": "fix(tools): close unclosed file handles in tools and tests",
+      "author": "The-Jian-TOR",
+      "mergedAt": "2026-11-27T00:43:26Z"
+     },
+     {
+      "number": 166,
+      "title": "feat(levels,frontbin,boot_elf): match 8 functions (level 07 draws, three level 39 reverts, func_003A8500, func_00387EF8)",
+      "author": "gelatinous-bullion",
+      "mergedAt": "2026-11-27T20:00:30Z"
+     },
+     {
+      "number": 168,
+      "title": "feat(levels): match 8 shared level functions that finish their files",
+      "author": "cadelass",
+      "mergedAt": "2026-11-28T15:39:02Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 134,
+      "title": "Match 49 routines and extend NTSC-U level carry",
+      "author": "stephendolan2017",
+      "mergedAt": "2026-11-23T01:21:14Z"
+     },
+     {
+      "number": 135,
+      "title": "Match 10 level and front-end functions and 1 NTSC-U copy; near-miss updates",
+      "author": "Promises",
+      "mergedAt": "2026-11-23T04:29:32Z"
+     },
+     {
+      "number": 136,
+      "title": "Match func_L04_0035BC10 and func_L05_0035AFB8 (jform); near-miss updates",
+      "author": "Promises",
+      "mergedAt": "2026-11-23T18:23:51Z"
+     },
+     {
+      "number": 137,
+      "title": "Match four sub-400-byte functions across PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-23T09:00:12Z"
+     },
+     {
+      "number": 138,
+      "title": "Match 19 routines and restore NTSC-U carry",
+      "author": "stephendolan2017"
+     },
+     {
+      "number": 139,
+      "title": "Match two shared L06 routines and improve 12 near-miss drafts",
+      "author": "GianniGr"
+     },
+     {
+      "number": 140,
+      "title": "Match func_L23_00406AC0 and fix the level 23 build (batch 13)",
+      "author": "xx255q"
+     },
+     {
+      "number": 141,
+      "title": "Level 23: notes on the last three functions and what blocks them",
+      "author": "xx255q",
+      "mergedAt": "2026-11-23T18:24:06Z"
+     },
+     {
+      "number": 142,
+      "title": "Match 5 level 7 functions",
+      "author": "xx255q"
+     },
+     {
+      "number": 143,
+      "title": "Match func_L03_004495E8, func_L03_003B6F98 and func_L05_0035DA38; near-miss updates",
+      "author": "Promises"
+     },
+     {
+      "number": 144,
+      "title": "Match the NTSC-U Aquatos particle emitter (376 bytes)",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-23T21:39:34Z"
+     },
+     {
+      "number": 145,
+      "title": "feat(levels): port 36 PAL level functions",
+      "author": "TheBoso"
+     },
+     {
+      "number": 146,
+      "title": "feat(levels): match 19 functions in levels 1, 2, 4 and 10",
+      "author": "TheBoso"
+     },
+     {
+      "number": 147,
+      "title": "feat(levels): match 38 more shared level functions open-rac-engine names",
+      "author": "manstie"
+     },
+     {
+      "number": 148,
+      "title": "Match func_003EF7F8 and func_003EFBB0 with split addresses (cut 3EE160.c and 3EF658.c)",
+      "author": "Promises"
+     },
+     {
+      "number": 149,
+      "title": "feat(decomp): match 19 PAL and NTSC-U functions",
+      "author": "GianniGr"
+     },
+     {
+      "number": 150,
+      "title": "feat(levels): match 20 shared level 1 and level 7 functions",
+      "author": "cadelass"
+     },
+     {
+      "number": 151,
+      "title": "Match func_00393930, mark func_0038DBA0 and func_003981AC; final near-miss notes",
+      "author": "Promises"
+     },
+     {
+      "number": 152,
+      "title": "feat(levels): match 26 functions in shared level code",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-25T07:27:08Z"
+     },
+     {
+      "number": 153,
+      "title": "feat(us): match 22 native NTSC-U functions",
+      "author": "GianniGr"
+     },
+     {
+      "number": 154,
+      "title": "docs(names): name 52 campaign functions from the PAL campaign research notes",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-25T17:03:00Z"
+     },
+     {
+      "number": 155,
+      "title": "feat(levels): match 13 functions in shared level code",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-25T17:03:05Z"
+     },
+     {
+      "number": 156,
+      "title": "feat(levels): match 14 functions in the shared level 1 files",
+      "author": "TheBoso"
+     },
+     {
+      "number": 157,
+      "title": "fix(levels): pass the moby to func_00382348 in func_L01_004CB128",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-26T00:11:22Z"
+     },
+     {
+      "number": 158,
+      "title": "fix(levels): name the callees of the level C by the call-site catalogue",
+      "author": "Veradictus",
+      "mergedAt": "2026-11-26T00:11:29Z"
+     },
+     {
+      "number": 159,
+      "title": "feat(levels): match 13 functions in levels 1, 4, 19, 22 and 29",
+      "author": "TheBoso",
+      "mergedAt": "2026-11-26T06:18:25Z"
+     },
+     {
+      "number": 160,
+      "title": "fix(tools): keep a jump table's unreferenced tail; match func_003C1AE0 and func_003C1728",
+      "author": "gelatinous-bullion"
+     },
+     {
+      "number": 161,
+      "title": "feat(levels): match 10 shared level functions; repair the master build errors",
+      "author": "cadelass"
+     },
+     {
+      "number": 162,
+      "title": "fix(tools): close unclosed file handles in tools and tests",
+      "author": "The-Jian-TOR",
+      "mergedAt": "2026-11-27T00:43:26Z"
+     },
+     {
+      "number": 163,
+      "title": "refactor(src): align return-type prototypes, clean non-HW local volatiles, and update US carry",
+      "author": "The-Jian-TOR"
+     },
+     {
+      "number": 164,
+      "title": "feat(levels): match func_L20_003D0910",
+      "author": "llesieur99"
+     },
+     {
+      "number": 165,
+      "title": "feat(levels): match func_L39_004B5938 (level 39, 24 bytes)",
+      "author": "The-Jian-TOR"
+     },
+     {
+      "number": 166,
+      "title": "feat(levels,frontbin,boot_elf): match 8 functions (level 07 draws, three level 39 reverts, func_003A8500, func_00387EF8)",
+      "author": "gelatinous-bullion",
+      "mergedAt": "2026-11-27T20:00:30Z"
+     },
+     {
+      "number": 167,
+      "title": "feat(us/levels): give 56 NTSC-U level functions their own C",
+      "author": "The-Jian-TOR"
+     },
+     {
+      "number": 168,
+      "title": "feat(levels): match 8 shared level functions that finish their files",
+      "author": "cadelass",
+      "mergedAt": "2026-11-28T15:39:02Z"
+     },
+     {
+      "number": 169,
+      "title": "feat: match func_L39_004ED888 and func_0012F0B8; run ee-as with LC_ALL=C",
+      "author": "gelatinous-bullion"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 6116792,
+      "total": 7524640
+     },
+     "functions": {
+      "done": 15667,
+      "total": 16588
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7191000,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16398,
+      "total": 16592
+     }
+    }
+   },
+   "contributors": [
+    "bigbeno37",
+    "Bozo",
+    "cadelass",
+    "gelatinous-bullion",
+    "GianniGr",
+    "llesieur99",
+    "Lynder063",
+    "manstie",
+    "Promises",
+    "stephendolan2017",
+    "The-Jian-TOR",
+    "TheBoso",
+    "Veradictus",
+    "xx255q"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "commitCount": 0,
+   "activeDays": [],
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 195,
+      "title": "Add 20 reviewed PAL functions and retain 131 WIP drafts",
+      "author": "Sumaiter"
+     },
+     {
+      "number": 196,
+      "title": "Match five PAL resident and multiplayer menu functions",
+      "author": "Adrian1845"
+     },
+     {
+      "number": 197,
+      "title": "Match 41 functions (core, net, game, overlays)",
+      "author": "GarfTornion"
+     },
+     {
+      "number": 198,
+      "title": "Add PAL C for 30 PAL-only functions",
+      "author": "chistianh"
+     },
+     {
+      "number": 199,
+      "title": "Match 38 functions (core, game, net, overlays)",
+      "author": "GarfTornion"
+     },
+     {
+      "number": 200,
+      "title": "Match 438 PAL functions across menus and overlays",
+      "author": "Shaar-games"
+     },
+     {
+      "number": 201,
+      "title": "Match 13 NTSC-U menu functions",
+      "author": "cadelass"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "Adrian1845",
+    "cadelass",
+    "chistianh",
+    "GarfTornion",
+    "Shaar-games",
+    "Sumaiter"
+   ]
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "commitCount": 76,
+   "activeDays": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+   ],
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 316,
+      "title": "fix(rac1): require Hydrodisplacer for the Rilgar bouncer in relaxed logic",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T04:51:21Z"
+     },
+     {
+      "number": 317,
+      "title": "fix(item-randomizer): restore the Return to ship buttons setting",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T04:57:57Z"
+     },
+     {
+      "number": 318,
+      "title": "fix(rac1): keep Fred's shuttle door open without the Grindboots in both mods",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T05:01:34Z"
+     },
+     {
+      "number": 319,
+      "title": "fix(rac1): show the randomized reward's model on Drek's Fleet's CodeBot in both mods",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T05:05:09Z"
+     },
+     {
+      "number": 321,
+      "title": "feat(item-randomizer): Starting weapons choice in place of Keep the starting gear",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T05:08:28Z"
+     },
+     {
+      "number": 322,
+      "title": "List rac2-contextual-wrench",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-23T04:51:34Z"
+     },
+     {
+      "number": 324,
+      "title": "List rac2-auto-gadgets",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-23T04:51:38Z"
+     },
+     {
+      "number": 325,
+      "title": "feat(rac1): sell a planet's vendor weapon once its coordinates are unlocked in both mods",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T05:11:40Z"
+     },
+     {
+      "number": 329,
+      "title": "List stadia-icons",
+      "author": "Promises",
+      "mergedAt": "2026-11-24T10:44:20Z"
+     },
+     {
+      "number": 330,
+      "title": "List rumble",
+      "author": "Promises",
+      "mergedAt": "2026-11-24T10:44:04Z"
+     },
+     {
+      "number": 334,
+      "title": "List rac2-hd-achievements",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-24T10:43:43Z"
+     },
+     {
+      "number": 337,
+      "title": "fix(index): delist the six glawks mods, whose account is suspended",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-24T09:01:19Z"
+     },
+     {
+      "number": 346,
+      "title": "feat(tools): a modpack can give its mods' settings values",
+      "author": "Promises",
+      "mergedAt": "2026-11-26T20:34:12Z"
+     },
+     {
+      "number": 353,
+      "title": "List boldan-nanotech",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-26T09:59:18Z"
+     },
+     {
+      "number": 357,
+      "title": "List rac2-megaturret-fix",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-26T09:59:07Z"
+     },
+     {
+      "number": 359,
+      "title": "List rac2-platinum-weapons",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-26T10:35:00Z"
+     },
+     {
+      "number": 366,
+      "title": "Update the listing of modern-controls",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-27T17:27:56Z"
+     },
+     {
+      "number": 367,
+      "title": "fix(difficulty): every enemy attack comes out when sped up, 1.5.2",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T15:32:34Z"
+     },
+     {
+      "number": 376,
+      "title": "Update the listing of cutscene-manager",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-27T17:31:31Z"
+     },
+     {
+      "number": 377,
+      "title": "Update the listing of steam-deck-pack",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-27T17:20:37Z"
+     },
+     {
+      "number": 385,
+      "title": "fix(difficulty): sped-up enemies draw their beams on every frame, 1.5.3",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T11:17:13Z"
+     },
+     {
+      "number": 394,
+      "title": "List the modpack ratchet-clank-1-commando-upgrades",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-27T17:05:54Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 318,
+      "title": "fix(rac1): keep Fred's shuttle door open without the Grindboots in both mods",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T05:01:34Z"
+     },
+     {
+      "number": 319,
+      "title": "fix(rac1): show the randomized reward's model on Drek's Fleet's CodeBot in both mods",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T05:05:09Z"
+     },
+     {
+      "number": 321,
+      "title": "feat(item-randomizer): Starting weapons choice in place of Keep the starting gear",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T05:08:28Z"
+     },
+     {
+      "number": 322,
+      "title": "List rac2-contextual-wrench",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-23T04:51:34Z"
+     },
+     {
+      "number": 324,
+      "title": "List rac2-auto-gadgets",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-23T04:51:38Z"
+     },
+     {
+      "number": 325,
+      "title": "feat(rac1): sell a planet's vendor weapon once its coordinates are unlocked in both mods",
+      "author": "SavedbyBlood9",
+      "mergedAt": "2026-11-23T05:11:40Z"
+     },
+     {
+      "number": 328,
+      "title": "feat(openrac-museum): OpenRAC Museum, a new planet added like a mod",
+      "author": "nickyyOO"
+     },
+     {
+      "number": 329,
+      "title": "List stadia-icons",
+      "author": "Promises",
+      "mergedAt": "2026-11-24T10:44:20Z"
+     },
+     {
+      "number": 330,
+      "title": "List rumble",
+      "author": "Promises",
+      "mergedAt": "2026-11-24T10:44:04Z"
+     },
+     {
+      "number": 334,
+      "title": "List rac2-hd-achievements",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-24T10:43:43Z"
+     },
+     {
+      "number": 335,
+      "title": "fix(rac1): early Novalis ship invisible, intangible and with the wrong launch camera",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 336,
+      "title": "feat(rac1): per-bolt gold bolt logic and optional progression on gold bolts",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 337,
+      "title": "fix(index): delist the six glawks mods, whose account is suspended",
+      "author": "Lynder063",
+      "mergedAt": "2026-11-24T09:01:19Z"
+     },
+     {
+      "number": 343,
+      "title": "List spiral-weapon-wheel",
+      "author": "Promises"
+     },
+     {
+      "number": 344,
+      "title": "Listings: an optional readmeFile for the mod page",
+      "author": "Promises"
+     },
+     {
+      "number": 346,
+      "title": "feat(tools): a modpack can give its mods' settings values",
+      "author": "Promises",
+      "mergedAt": "2026-11-26T20:34:12Z"
+     },
+     {
+      "number": 348,
+      "title": "feat(shoulder-camera): aim over Ratchet's shoulder in Going Commando, 1.0.0",
+      "author": "Wasabules"
+     },
+     {
+      "number": 349,
+      "title": "feat(boldan-nanotech): Boldan's Nanotech Upgrade at any hour",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 352,
+      "title": "chore(index): update modern-controls listing and add screenshot",
+      "author": "momo1212221"
+     },
+     {
+      "number": 353,
+      "title": "List boldan-nanotech",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-26T09:59:18Z"
+     },
+     {
+      "number": 357,
+      "title": "List rac2-megaturret-fix",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-26T09:59:07Z"
+     },
+     {
+      "number": 359,
+      "title": "List rac2-platinum-weapons",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-26T10:35:00Z"
+     },
+     {
+      "number": 366,
+      "title": "Update the listing of modern-controls",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-27T17:27:56Z"
+     },
+     {
+      "number": 367,
+      "title": "fix(difficulty): every enemy attack comes out when sped up, 1.5.2",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-26T15:32:34Z"
+     },
+     {
+      "number": 375,
+      "title": "List rac2-charge-boots",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 376,
+      "title": "Update the listing of cutscene-manager",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-27T17:31:31Z"
+     },
+     {
+      "number": 377,
+      "title": "Update the listing of steam-deck-pack",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-27T17:20:37Z"
+     },
+     {
+      "number": 378,
+      "title": "List rac2-environment-bolts",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 379,
+      "title": "List rac2-challenge-bolt-streak",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 380,
+      "title": "List rac2-ng-plus-minigames",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 385,
+      "title": "fix(difficulty): sped-up enemies draw their beams on every frame, 1.5.3",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-27T11:17:13Z"
+     },
+     {
+      "number": 387,
+      "title": "List archipelago-rac2",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 394,
+      "title": "List the modpack ratchet-clank-1-commando-upgrades",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-27T17:05:54Z"
+     },
+     {
+      "number": 397,
+      "title": "List rac2-dead-aim",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 398,
+      "title": "feat: trust labels, scan holds and weekly picks for the mod index",
+      "author": "nickyyOO"
+     },
+     {
+      "number": 400,
+      "title": "List expanded-quick-select",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 403,
+      "title": "List bolt-multiplier",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 404,
+      "title": "List ryno-ammo-drops",
+      "author": "openrac-bot[bot]"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 320,
+      "title": "Submit: Contextual Wrench and Fire",
+      "author": "Joebannerlord"
+     },
+     {
+      "number": 323,
+      "title": "Submit: Auto Gadgets",
+      "author": "Joebannerlord"
+     },
+     {
+      "number": 326,
+      "title": "Review rac2-auto-gadgets 0.1.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 327,
+      "title": "Review rac2-contextual-wrench 0.1.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 331,
+      "title": "Review weapon-wheel-pause 1.0.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 332,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 333,
+      "title": "Submit: RAC2 HD Achievements",
+      "author": "Joebannerlord"
+     },
+     {
+      "number": 338,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 339,
+      "title": "Review thruster-charge 1.1.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 340,
+      "title": "Review rac2-hd-achievements 0.1.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 341,
+      "title": "Review rumble 1.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 342,
+      "title": "Review stadia-icons 1.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 345,
+      "title": "Review rumble 1.0.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 347,
+      "title": "Review auto-head-gear 1.1.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 350,
+      "title": "Submit: boldan-nanotech",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 351,
+      "title": "Submit: boldan-nanotech",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 354,
+      "title": "Review modern-controls 0.3.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 355,
+      "title": "Submit: rac2-megaturret-fix",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 356,
+      "title": "Submit: Megaturret Fix (PAL)",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 358,
+      "title": "Submit: Platinum Weapons (with NG++ Support)",
+      "author": "slimcognitohimself"
+     },
+     {
+      "number": 360,
+      "title": "Review rac2-seeker-fix 0.2.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 361,
+      "title": "Review rac2-showroom-star-explorer 0.5.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 362,
+      "title": "Review boldan-nanotech 1.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 363,
+      "title": "Review rac2-megaturret-fix 0.2.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 364,
+      "title": "Review rac2-platinum-weapons 0.8.2",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 365,
+      "title": "Update listing: modern-controls",
+      "author": "momo1212221"
+     },
+     {
+      "number": 368,
+      "title": "Update listing: steam-deck-pack",
+      "author": "momo1212221"
+     },
+     {
+      "number": 369,
+      "title": "Update listing: cutscene-manager",
+      "author": "momo1212221"
+     },
+     {
+      "number": 370,
+      "title": "Update listing: modern-controls",
+      "author": "momo1212221"
+     },
+     {
+      "number": 371,
+      "title": "Submit: Charge Boots",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 372,
+      "title": "Submit: Challenge Bolt Streak",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 373,
+      "title": "Submit: Challenge Environment Bolts",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 374,
+      "title": "Submit: Challenge Minigame Skip",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 381,
+      "title": "Review accessibility-pack 0.2.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 382,
+      "title": "Review cutscene-manager 0.2.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 383,
+      "title": "Review modern-controls 0.3.5",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 384,
+      "title": "Review steam-deck-pack 0.3.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 386,
+      "title": "Submit: Archipelago RAC2",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 388,
+      "title": "Review rac1-hd-achievements 0.5.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 389,
+      "title": "Review rac2-auto-gadgets 0.1.5",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 390,
+      "title": "Review rac2-contextual-wrench 0.1.2",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 391,
+      "title": "Review rac2-hd-achievements 0.1.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 392,
+      "title": "Submit: Ratchet & Clank 1: Commando Upgrades",
+      "author": "Promises"
+     },
+     {
+      "number": 393,
+      "title": "Submit: Ratchet & Clank 1: Commando Upgrades",
+      "author": "Promises"
+     },
+     {
+      "number": 395,
+      "title": "Review weapon-wheel-pause 2.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 396,
+      "title": "Submit: Dead Aim",
+      "author": "gytdoo"
+     },
+     {
+      "number": 399,
+      "title": "Submit: Expanded Quick Select",
+      "author": "glawks"
+     },
+     {
+      "number": 401,
+      "title": "Submit: Bolt Multiplier",
+      "author": "glawks"
+     },
+     {
+      "number": 402,
+      "title": "Submit: RYNO Ammo Drops",
+      "author": "glawks"
+     },
+     {
+      "number": 405,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     }
+    ],
+    "closed": [
+     {
+      "number": 315,
+      "title": "Review rac1-hd-achievements 0.5.2",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 320,
+      "title": "Submit: Contextual Wrench and Fire",
+      "author": "Joebannerlord"
+     },
+     {
+      "number": 323,
+      "title": "Submit: Auto Gadgets",
+      "author": "Joebannerlord"
+     },
+     {
+      "number": 326,
+      "title": "Review rac2-auto-gadgets 0.1.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 327,
+      "title": "Review rac2-contextual-wrench 0.1.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 331,
+      "title": "Review weapon-wheel-pause 1.0.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 332,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 333,
+      "title": "Submit: RAC2 HD Achievements",
+      "author": "Joebannerlord"
+     },
+     {
+      "number": 338,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 339,
+      "title": "Review thruster-charge 1.1.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 340,
+      "title": "Review rac2-hd-achievements 0.1.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 341,
+      "title": "Review rumble 1.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 342,
+      "title": "Review stadia-icons 1.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 345,
+      "title": "Review rumble 1.0.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 347,
+      "title": "Review auto-head-gear 1.1.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 350,
+      "title": "Submit: boldan-nanotech",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 351,
+      "title": "Submit: boldan-nanotech",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 354,
+      "title": "Review modern-controls 0.3.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 355,
+      "title": "Submit: rac2-megaturret-fix",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 356,
+      "title": "Submit: Megaturret Fix (PAL)",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 358,
+      "title": "Submit: Platinum Weapons (with NG++ Support)",
+      "author": "slimcognitohimself"
+     },
+     {
+      "number": 365,
+      "title": "Update listing: modern-controls",
+      "author": "momo1212221"
+     },
+     {
+      "number": 368,
+      "title": "Update listing: steam-deck-pack",
+      "author": "momo1212221"
+     },
+     {
+      "number": 369,
+      "title": "Update listing: cutscene-manager",
+      "author": "momo1212221"
+     },
+     {
+      "number": 370,
+      "title": "Update listing: modern-controls",
+      "author": "momo1212221"
+     },
+     {
+      "number": 382,
+      "title": "Review cutscene-manager 0.2.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 383,
+      "title": "Review modern-controls 0.3.5",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 384,
+      "title": "Review steam-deck-pack 0.3.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 392,
+      "title": "Submit: Ratchet & Clank 1: Commando Upgrades",
+      "author": "Promises"
+     },
+     {
+      "number": 393,
+      "title": "Submit: Ratchet & Clank 1: Commando Upgrades",
+      "author": "Promises"
+     },
+     {
+      "number": 405,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     }
+    ]
+   },
+   "releases": [
+    {
+     "tag": "archipelago-v2.5.15",
+     "name": "archipelago-v2.5.15",
+     "publishedAt": "2026-11-23T06:28:37Z"
+    },
+    {
+     "tag": "item-randomizer-v2.6.18",
+     "name": "item-randomizer-v2.6.18",
+     "publishedAt": "2026-11-23T06:28:40Z"
+    },
+    {
+     "tag": "multiplayer-v0.14.0",
+     "name": "multiplayer-v0.14.0",
+     "publishedAt": "2026-11-23T01:07:22Z"
+    },
+    {
+     "tag": "multiplayer-v0.14.1",
+     "name": "multiplayer-v0.14.1",
+     "publishedAt": "2026-11-23T02:27:29Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.5.3",
+     "name": "ng-plus-plus-v0.5.3",
+     "publishedAt": "2026-11-23T05:01:25Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.10",
+     "name": "ng-plus-plus-v0.6.10",
+     "publishedAt": "2026-11-23T20:19:17Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.11",
+     "name": "ng-plus-plus-v0.6.11",
+     "publishedAt": "2026-11-23T20:22:34Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.12",
+     "name": "ng-plus-plus-v0.6.12",
+     "publishedAt": "2026-11-23T21:08:52Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.13",
+     "name": "ng-plus-plus-v0.6.13",
+     "publishedAt": "2026-11-23T22:22:44Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.14",
+     "name": "ng-plus-plus-v0.6.14",
+     "publishedAt": "2026-11-23T22:31:43Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.16",
+     "name": "ng-plus-plus-v0.6.16",
+     "publishedAt": "2026-11-23T22:39:33Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.2",
+     "name": "ng-plus-plus-v0.6.2",
+     "publishedAt": "2026-11-23T08:42:49Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.5",
+     "name": "ng-plus-plus-v0.6.5",
+     "publishedAt": "2026-11-23T17:30:27Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.6",
+     "name": "ng-plus-plus-v0.6.6",
+     "publishedAt": "2026-11-23T19:41:47Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.7",
+     "name": "ng-plus-plus-v0.6.7",
+     "publishedAt": "2026-11-23T19:58:14Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.8",
+     "name": "ng-plus-plus-v0.6.8",
+     "publishedAt": "2026-11-23T19:55:33Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.9",
+     "name": "ng-plus-plus-v0.6.9",
+     "publishedAt": "2026-11-23T19:57:48Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.17",
+     "name": "ng-plus-plus-v0.6.17",
+     "publishedAt": "2026-11-24T05:46:17Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.18",
+     "name": "ng-plus-plus-v0.6.18",
+     "publishedAt": "2026-11-24T06:20:42Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.19",
+     "name": "ng-plus-plus-v0.6.19",
+     "publishedAt": "2026-11-24T07:06:43Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.20",
+     "name": "ng-plus-plus-v0.6.20",
+     "publishedAt": "2026-11-24T07:30:12Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.21",
+     "name": "ng-plus-plus-v0.6.21",
+     "publishedAt": "2026-11-24T08:35:58Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.22",
+     "name": "ng-plus-plus-v0.6.22",
+     "publishedAt": "2026-11-25T03:41:08Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.23",
+     "name": "ng-plus-plus-v0.6.23",
+     "publishedAt": "2026-11-25T04:26:51Z"
+    },
+    {
+     "tag": "difficulty-v1.5.2",
+     "name": "difficulty-v1.5.2",
+     "publishedAt": "2026-11-26T16:23:56Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "Lynder063",
+    "momo1212221",
+    "nickyyOO",
+    "Promises",
+    "SavedbyBlood9",
+    "Veradictus",
+    "Wasabules"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1553 @@
+{
+ "format": 1,
+ "date": "2026-11-25",
+ "totals": {
+  "commits": 85,
+  "pullRequestsMerged": 53,
+  "pullRequestsOpened": 62,
+  "contributors": 13
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "7e9b37a593c3fe63ddd22e480bb4dd844414764d",
+       "title": "chore(import): rac3-decomp 7a8149b8 (#921)",
+       "author": "Veradictus",
+       "date": "2026-11-25T22:39:35Z"
+      },
+      {
+       "sha": "0ca4420987307d657b3bb5ae85449a2a5a9b9fb7",
+       "title": "feat(rac3): online rooms past 8 players, step 2 (work in progress) (#781)",
+       "author": "Veradictus",
+       "date": "2026-11-25T22:09:07Z"
+      },
+      {
+       "sha": "9cddd694ba5e7f0aa596f37577343f094554b764",
+       "title": "feat(audio): generate shareable recipes from the player's disc (#700)",
+       "author": "llesieur99",
+       "date": "2026-11-25T21:56:02Z"
+      },
+      {
+       "sha": "59bec10fed59d8e6e0be6c8436e78dd59395d8aa",
+       "title": "docs: hand-off state after the 2026-11-25 wrap-up (#910)",
+       "author": "Veradictus",
+       "date": "2026-11-25T21:49:28Z"
+      },
+      {
+       "sha": "e98a069a719a6c3f8718831953b5cb601ca808bd",
+       "title": "ci: check line formatting on develop only, not on the dev release to master (#920)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T21:34:25Z"
+      },
+      {
+       "sha": "a5bdb9adda34ab38030af95e9ac93d5f363cf015",
+       "title": "wip: p12-p14-native-kernel (unfinished, unbuilt) (#789)",
+       "author": "Veradictus",
+       "date": "2026-11-25T20:28:13Z"
+      },
+      {
+       "sha": "f610f5137ded33ac0e008f1adc6f3d32a659b214",
+       "title": "fix(rac3): file the level copies of tiny functions by their call sites (rac3-decomp catalogue fix) (#917)",
+       "author": "Veradictus",
+       "date": "2026-11-25T20:01:36Z"
+      },
+      {
+       "sha": "1375768d4e203e338881542b1e33e9237cbe53a5",
+       "title": "feat(port): rac1 and rac2 hand-off on the frame recorder (R1, draft) (#779)",
+       "author": "Veradictus",
+       "date": "2026-11-25T19:14:42Z"
+      },
+      {
+       "sha": "6732275d795b9e0fec2fa18163c05fe777a4bf96",
+       "title": "ci: the dev release builds everything on its pull request, merging it publishes that build (#916)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T19:43:53Z"
+      },
+      {
+       "sha": "773b9573ccde6354ae6b4487d5739b813f9edc78",
+       "title": "fix(rac3): restore Windows headless builds and multiplayer input checks (#809)",
+       "author": "llesieur99",
+       "date": "2026-11-25T18:17:46Z"
+      },
+      {
+       "sha": "0e2528fd66dda8ea916595116104dabc74f43277",
+       "title": "fix(port): read each game's own moby fields in the debug inspector (#909)",
+       "author": "TheBoso",
+       "date": "2026-11-25T18:04:31Z"
+      },
+      {
+       "sha": "146f389ff6969c3857352d5b054325f5abe6ad86",
+       "title": "fix(ci): a disabled ios workflow does not fail the dev release (#915)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T18:06:41Z"
+      },
+      {
+       "sha": "25d4d100548cd25a299f56051bff12048326da35",
+       "title": "docs: call the level editor OpenRAC Editor (#913)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T17:51:39Z"
+      },
+      {
+       "sha": "06be10234b359b4770f619626e84dc4f83b9d667",
+       "title": "ci(enhanced): faster Enhanced Vulkan job (#911)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T17:31:55Z"
+      },
+      {
+       "sha": "a20472b0fd78f446ab1e7117130d28cfd7bb21ad",
+       "title": "fix(rac3): keep the executable's memset out of the misnamed call copies (Phoenix \"Enter ship\" box) (#899)",
+       "author": "Veradictus",
+       "date": "2026-11-25T15:37:47Z"
+      },
+      {
+       "sha": "6d2f408c58bdefc35be27cefd87bc8a4d6e4ea26",
+       "title": "feat(rac3): split-screen views and the game's 2D screen on the frame recorder; movies on it (#774)",
+       "author": "Veradictus",
+       "date": "2026-11-25T15:35:27Z"
+      },
+      {
+       "sha": "a32db1e871e10183ed8f46bdfca8c8c72806d590",
+       "title": "feat(renderer): mipmap the effect strips' world-tiled textures (rac3 water surface) (#903)",
+       "author": "Veradictus",
+       "date": "2026-11-25T15:30:51Z"
+      },
+      {
+       "sha": "775b6b0b04b5d1ee7a3406b4de7787a2a16226e1",
+       "title": "perf(shadows): clear and composite the hero shadow only where its volumes reach (#894)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T14:29:30Z"
+      },
+      {
+       "sha": "e140714e38efd2be78358115c16715f1dcc22afa",
+       "title": "feat(rac2): expose story hooks and scoped gameplay queries (#827)",
+       "author": "SavedbyBlood9",
+       "date": "2026-11-25T14:22:40Z"
+      },
+      {
+       "sha": "be0351ce30e3f845150e843fae6ac6020d4152f7",
+       "title": "feat(sdk): the level's play tick and the freeze mode's tick and picture as rac1 hook points (#863)",
+       "author": "Promises",
+       "date": "2026-11-25T14:20:52Z"
+      },
+      {
+       "sha": "ed6bf468f2fe993276a2b85798b875138ebae706",
+       "title": "fix(port): rac1's freeze screens keep the Field of View they were frozen with (#862)",
+       "author": "Promises",
+       "date": "2026-11-25T14:15:44Z"
+      },
+      {
+       "sha": "326442cfe2a553d3d81e10adcd0804cb92569832",
+       "title": "fix(rac3): add signatures for the map 40-53 head point wraps (#906)",
+       "author": "Veradictus",
+       "date": "2026-11-25T14:13:55Z"
+      },
+      {
+       "sha": "5e114323c2a9c3a71d72bf3485327c8dcf49ebbd",
+       "title": "fix(frontend): synchronous rendering keeps the alpha continuous across ticks (#898)",
+       "author": "Veradictus",
+       "date": "2026-11-25T14:09:20Z"
+      },
+      {
+       "sha": "e334d72297a19497bd46f6f9fa74e8f7587a61da",
+       "title": "feat(audio): continue P11 native sound API and float mixer (#815)",
+       "author": "llesieur99",
+       "date": "2026-11-25T14:01:54Z"
+      },
+      {
+       "sha": "7f33782c793de2fbcf69de55c403e9ed72cbb05b",
+       "title": "ci: build the games only by hand (#905)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T13:43:33Z"
+      },
+      {
+       "sha": "5863f1c99708792151db4cbe7d91790a13aabb6f",
+       "title": "fix(rac3): the maps' camera starts from the head point, not the feet (Aquatos Sewers' blue picture) (#778)",
+       "author": "Veradictus",
+       "date": "2026-11-25T12:42:09Z"
+      },
+      {
+       "sha": "fec85a658249a12155b6e9076cb335526d84190b",
+       "title": "fix(rac3): pair more Veldin functions with their real level copies (#897)",
+       "author": "Veradictus",
+       "date": "2026-11-25T12:42:06Z"
+      },
+      {
+       "sha": "de4031cf93f981d953bb3593cc2275c4d00bfd4c",
+       "title": "fix(rac3): calls through an address hand on the stack arguments (#896)",
+       "author": "Veradictus",
+       "date": "2026-11-25T12:41:55Z"
+      },
+      {
+       "sha": "86f5d0d79b752ce3ad356cea7e2f8c4e8e95946a",
+       "title": "perf(effects): draw quads that take turns with two textures in one draw (#895)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T12:41:40Z"
+      },
+      {
+       "sha": "507921794e17746fe40a99f1aac72e376cb4d887",
+       "title": "ci: one version per game on pull requests, leaner develop runs (#900)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T12:40:19Z"
+      },
+      {
+       "sha": "2fa98d0719a0a9785615fd2999f818cbf1b20acf",
+       "title": "ci: fast pull request checks, full checks in the merge queue (#893)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T09:28:11Z"
+      },
+      {
+       "sha": "35269035ad2ddd8bc25d8301232e285b5e3880d9",
+       "title": "fix(rac3): drop func_L01_004C1028's allow entry, rac3-decomp 0ed13519 matched it (#892)",
+       "author": "llesieur99",
+       "date": "2026-11-25T08:53:32Z"
+      },
+      {
+       "sha": "db0f0068d84831b3cc49c534a6ecea7e2c5d6baa",
+       "title": "docs: coding conventions in docs/, with reuse and design rules and a repeated-code check (#890)",
+       "author": "Veradictus",
+       "date": "2026-11-25T08:16:25Z"
+      },
+      {
+       "sha": "08b09dd17a313717cd5cddc493aadcb5adbc98f1",
+       "title": "feat(rac1): an added planet's own name, picture and caption (#886)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T08:16:01Z"
+      },
+      {
+       "sha": "a622e5faafa7ee2eb2e99fb66492d32f6789aa38",
+       "title": "fix: mouse selects a menu item only when over it (rac1, rac2) (#866)",
+       "author": "nickyyOO",
+       "date": "2026-11-25T08:03:36Z"
+      },
+      {
+       "sha": "aaf3a3bcceb3041f06dbd32628a608223f75f5db",
+       "title": "feat(port): name keys as the player's keyboard layout prints them (#873)",
+       "author": "Wasabules",
+       "date": "2026-11-25T07:55:12Z"
+      },
+      {
+       "sha": "22ed99266d9cee473bfa8e0279da90092f908af5",
+       "title": "fix(rac2): keep the gun in Ratchet's right hand in first person (#872)",
+       "author": "Wasabules",
+       "date": "2026-11-25T07:54:48Z"
+      },
+      {
+       "sha": "9361c302f2f098d02a72c36671bc0092f2c77309",
+       "title": "chore(import): rac3 decomp 0ed13519 (merge round, NTSC-U carry) (#889)",
+       "author": "Veradictus",
+       "date": "2026-11-25T07:51:02Z"
+      },
+      {
+       "sha": "0d10e024b3fc7cd48b98f5f98c3a2d795e5f2992",
+       "title": "fix(rac3): leave multiplayer without freezing on the adaptor's power-off (#883)",
+       "author": "llesieur99",
+       "date": "2026-11-25T07:43:48Z"
+      },
+      {
+       "sha": "f7e6b09f1dcdad7214926311c1bc926649b552a5",
+       "title": "fix(rac3-ntsc): read frontbin's own scene tables on New Game (#882)",
+       "author": "llesieur99",
+       "date": "2026-11-25T07:43:43Z"
+      },
+      {
+       "sha": "af53266f7231d1122b1c860be09ca3730449f961",
+       "title": "fix(rac3): replace frontbin's MobyProc and draw side as the boot program's (#884)",
+       "author": "llesieur99",
+       "date": "2026-11-25T07:43:37Z"
+      },
+      {
+       "sha": "66b7b005239d5f9f263829be6491a008eb695be0",
+       "title": "fix(rac3): func_L01_004AABF0 and func_L01_00443E10 return values (#885)",
+       "author": "llesieur99",
+       "date": "2026-11-25T07:43:32Z"
+      },
+      {
+       "sha": "19b46b228ed4a85538723b1f7aa7caf7a17f5c59",
+       "title": "chore(import): rac3-decomp bd5ea38f, the duplicate INCLUDE_ASM fix (#881)",
+       "author": "Veradictus",
+       "date": "2026-11-25T04:37:41Z"
+      },
+      {
+       "sha": "c2b4703dd764213e77e5026abd00b764cadeddad",
+       "title": "chore(import): rac3 decomp merge round (#146-#150), PAL 15893 and NTSC-U 15510 functions (#880)",
+       "author": "Veradictus",
+       "date": "2026-11-25T04:12:15Z"
+      },
+      {
+       "sha": "495a82aacf032bf6d8493e163a74b7cc9c6bdf91",
+       "title": "feat(port): compile Vulkan shader variants during the build (#879)",
+       "author": "pezzadev",
+       "date": "2026-11-25T03:24:18Z"
+      },
+      {
+       "sha": "881517ef7abb143ed78af6996912798fda6335b1",
+       "title": "docs(rac3): open items after the 2026-11-24 playtest fixes (#878)",
+       "author": "Veradictus",
+       "date": "2026-11-25T02:08:22Z"
+      },
+      {
+       "sha": "dc386c1dcc1c2e91a0cde2c3f35c66e70bbe98bb",
+       "title": "fix(launcher): pick a mod version whose hook points this launcher has (#870)",
+       "author": "Promises",
+       "date": "2026-11-25T02:08:16Z"
+      },
+      {
+       "sha": "9417217872b48097402ca24f1240a908cf2d6688",
+       "title": "fix(hostgen): keep functions whose VU0 assembly names clobbered registers (the Veldin dropship) (#877)",
+       "author": "Veradictus",
+       "date": "2026-11-25T02:06:36Z"
+      },
+      {
+       "sha": "fbc082f917be0b21c951c484ebfe7f1e5629a2e4",
+       "title": "fix(rac3): pair the Veldin getters and wrappers with their real copies (loading flight's destination) (#876)",
+       "author": "Veradictus",
+       "date": "2026-11-25T01:04:44Z"
+      },
+      {
+       "sha": "558ffb1742b3240cad308c17d36b2626d796282a",
+       "title": "fix(rac3): move the loading flight's exhaust between ticks, motion probe (#871)",
+       "author": "Veradictus",
+       "date": "2026-11-25T00:16:35Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 50,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 700,
+      "title": "feat(audio): generate shareable recipes from the player's disc",
+      "author": "llesieur99",
+      "untrustedBody": "Audio authors currently have to distribute finished recordings to share changes such as a speed adjustment. This adds a metadata-only recipe that each player prepares from their own disc.\n\nIn Mods → Audio, creators choose the sounds and level, name the pack, and set speed and volume. The tool writes a small folder and ZIP and installs the recipe in My mods. Players can add the ZIP/folder or import the creator's GitHub repository. Format-5 metadata carries the mod identity/version, supported discs and sound keys; older readers refuse it.\n\nBefore play, stacking generates private WAV replacements and reuses a cache keyed by the disc and recipe. Cached files are hash-checked. The generated recordings stay outside the installed pack, so sharing it cannot accidentally include the cache. Normal pack precedence and disable behavior are preserved. Recipe updates retain their installed position and enabled state. The installed-launcher bundle carries the new action and tool.\n\nSpeed changes pitch",
+      "mergedAt": "2026-11-25T23:02:43Z"
+     },
+     {
+      "number": 774,
+      "title": "feat(rac3): split-screen views and the game's 2D screen on the frame recorder; movies on it",
+      "author": "Veradictus",
+      "untrustedBody": "Draft: split-screen views and the game's 2D screen on the frame recorder (P2 of the no-emulation plan), rac3 movies on the recorder. **Not verified at run time yet; do not merge until the checks below pass.**\n\n## What it does\n- `openrac/frame.h` (additive): `openrac_frame_screen(w, h)` (the game's 2D screen the next commands' coordinates are in, kept across recordings) and `openrac_frame_view_begin(view, const openrac_frame_viewport*)` / `openrac_frame_view_end()`. The world recorded between them is a local player's view, drawn into its rectangle with the camera the game holds when the view's `openrac_frame_world` is recorded.\n- `renderer/frame`: `ViewBegin`/`ViewEnd` commands, `FrameRecording::views` (view, rectangle, screen, camera), the screen stamped on every command. `frame_record_test` covers it (passes on box2).\n- `frontend/split_views.cpp` + `scene_frame.cpp`: each recorded view's world is drawn alone, with its own camera and its own scenery choice, into a kept picture. Every k",
+      "mergedAt": "2026-11-25T16:53:17Z"
+     },
+     {
+      "number": 778,
+      "title": "fix(rac3): the maps' camera starts from the head point, not the feet (Aquatos Sewers' blue picture)",
+      "author": "Veradictus",
+      "untrustedBody": "**Draft: written and generated, but its build had not finished and it has not been run.**\n\nDone: host/mp_fixes.c `fix_head_point` wraps each map's copy of level 39's 0x00646B98 (map 48's 0x0050C348). While the camera matrix (player +0x1100) is still zero before the match, the spawn's head point (+0x1180) is computed from the moby's matrix (+0x20) instead. Without that, the first gameplay frame places the camera at the hero's feet, under Aquatos Sewers' puddle surface (941.25), and the camera's underwater flag (0x0024A010) sticks. The rows come from mp/fixes.py and mp/maps.py, and NTSC-U's are carried by rac3_mp_pairs.py and release_carry_rac3.py. OPENRAC_RAC3_MP_STOCK=1 turns it off.\n\nLeft to do:\n1. Build PAL and NTSC-U (with the disc, then CI's disc-less build).\n2. LOCAL PLAY > Aquatos Sewers (CTF) with OPENRAC_WATCH=24A010:1:i: the flag must stay 0, and the picture must not be blue at the start.\n3. If both hold, squash-merge.\n\nRisk: this is a game-logic fix. It has not been proven th",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 779,
+      "title": "feat(port): rac1 and rac2 hand-off on the frame recorder (R1, draft)",
+      "author": "Veradictus",
+      "untrustedBody": "Draft: R1 of the no-emulation plan (audit section 6), rac1 and rac2 host C on the frame recorder instead of GS NOP markers written into the game's display list. **Not merged: rac1's anchors need checking first.**\n\n## Done\n- `openrac/frame.h` (additive): `openrac_frame_anchor_at(cursor)`, `_world_shrubs`, `_effect_parent`, `_hud_side(side, OPENRAC_HUD_STRETCH|OPENRAC_HUD_SPLIT(x))`, `_wide`, `_picture_band`, `_last_frame`. New `FrameOp`s (WorldShrubs, EffectParent, HudSide, Wide, PictureBand, LastFrame), applied in `frontend/frame.cpp` run_commands and `GifInterpreter::run_command` exactly where the old markers applied.\n- rac1: `render_native.c` (world, moby lists, shrubs), `ui2d.c` (`openrac_ui_record`), `hud.c` (picture band, Visibomb whole-target scope). rac2: `render.c` (world, world mobys, moby lists, effect quads), `ui2d.c`, `hud.c` (HUD sides), `wide_view.c` (effect parent). `rac2.h` gains `RAC2_LIST_CURSOR` / `rac2_anchor()`.\n- Built rac1-pal and rac2-ntsc (offline, box2); ctest",
+      "mergedAt": "2026-11-25T20:26:38Z"
+     },
+     {
+      "number": 781,
+      "title": "feat(rac3): online rooms past 8 players, step 2 (work in progress)",
+      "author": "Veradictus",
+      "untrustedBody": "Draft. Continues #769 (rooms past 8 players). Built and run (box2, PAL).\n\n## Fixed here\n- **The 9th joiner.** It did not back out after 8 s: it started the match. The host's join handler (core 0x0019A6F8, slot search at 0x0019ABA8) reads `client[slot]` through a wide site (0x0019ABB8) and then stores the joiner's DME client with `sh` through the same register (0x0019ABD4), which was not a site: slot 8 was written in place into the settings object, onto `state[0]` (the client array is followed by the state array), and \"state[0] >= 7\" is the game's \"started\". `mp/wide.json` now names 17 second uses of an address register that an existing site translates (that store, the send's destination at 0x006C442C, level 39's and each map's third players-array load at 0x0061CE30 and its copies).\n- **The CREATE page's players spinner.** The page is built when the multiplayer menu opens, before the login, so the constructor wrap never saw a connection. `create_page_sync()` (each MediusUpdate) sets the",
+      "mergedAt": "2026-11-25T23:21:27Z"
+     },
+     {
+      "number": 789,
+      "title": "wip: p12-p14-native-kernel (unfinished, unbuilt)",
+      "author": "Veradictus",
+      "untrustedBody": "Stopped at handoff (see docs/HANDOFF.md). Work-in-progress commits from the no-emulation package of the same name; never built through or run. Read docs/handoff/notes/rac3-port-no-emulation-audit.md for the package's scope and NO-EMULATION-STATUS.md for notes, then build, finish and squash.",
+      "mergedAt": "2026-11-25T21:39:09Z"
+     },
+     {
+      "number": 809,
+      "title": "fix(rac3): restore Windows headless builds and multiplayer input checks",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nRestore the Windows, disc-less headless RAC3 build and catch its multiplayer input regressions before a full native build.\n\n- Give the multiplayer SetScissor wraps their verified signatures.\n- Keep native map references (HUD TEX0 getters, grid relinks and the stock fixes' DeleteMoby/DeleteLight calls) as typed roots. Reuse the existing reference metadata instead of duplicating addresses, and regenerate NTSC-U with the carry tool.\n- Add `maps.py --references-only` to refresh these references without level ELF inputs or changing the configured map entries.\n- Read/write carry inputs and outputs as UTF-8 and preserve LF on Windows.\n- Avoid the Windows `ERROR_WRONG_PASSWORD` macro while retaining protocol reason 9.\n- Supply the no-frontend mod-pages contract in headless builds.\n- Add compiler-free configuration, wrapper-ownership and native-reference regression tests, discovered by the existing hostgen suite. Workflow wiring for an additional lightweight repository check (includ",
+      "mergedAt": "2026-11-25T19:39:53Z"
+     },
+     {
+      "number": 815,
+      "title": "feat(audio): continue P11 native sound API and float mixer",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nContinue **#782 (P11)**: cut RAC2/RAC3 sound at the native 989snd API and replace the SPU2 voice model with a shared float mixer. This retains the original P11 commits `8f0eefce0` and `cae8d0132`, their authorship and implementation; it is not a second implementation.\n\nThe original branch is organization-owned and I cannot push to it, so this continuation is published from my fork for review. The original draft is left intact.\n\n### Original P11 work retained\n\n- Remove `snd_ring.c`; use native requests whose answers reach callbacks at the next pump.\n- Bind the RAC2 and RAC3 boot/multiplayer client entry points directly; unexpected raw transport calls warn instead of sending sound RPCs.\n- Decode tone samples once, convert bank envelope fields into native rates/levels, resample with cubic Hermite, and mix voices/reverb/streams in float before one output limiter.\n\n### Continuation fixes and tests\n\n- Integrate develop `b568fe8b8`, retaining upstream stream-gain ramps with P11's ",
+      "mergedAt": "2026-11-25T14:38:51Z"
+     },
+     {
+      "number": 827,
+      "title": "feat(rac2): expose story hooks and scoped gameplay queries",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "Adds fifteen generic inventory/story hook mappings and a proposed SDK 1.40 `on_play_query` API so native mods can own gameplay decisions without private host patches or activation bytes. The hooks and twenty query-point functions cover all three Going Commando discs: USA v1.01, PAL SCES_516.07 and USA v2.00.\n\nThe callback exposes scoped prerequisite, item-respawn, revisit-reward, extras-menu, shortcut and gate decisions. With no owner, on unload/load failure, on reentry or invalid output, the game keeps its original decision. Settings, seed state, receipts and destinations belong to the mod. Source hashes and edit counts guard the native query insertion; no game-function bodies or retail assets are included. See [the API contract and review validation](https://github.com/SavedbyBlood9/OpenRAC/blob/feat/rac2-archipelago-hooks/sdk/docs/gameplay-queries.md).\n\nAddresses [the latest review](https://github.com/OpenRAC/OpenRAC/pull/827#issuecomment-7156155989):\n\n- Spaceship queries wrap only ",
+      "mergedAt": "2026-11-25T15:53:59Z"
+     },
+     {
+      "number": 862,
+      "title": "fix(port): rac1's freeze screens keep the Field of View they were frozen with",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nRatchet & Clank's freeze screens (level mode 4) now keep the player's Field of View.\n\n- `GameProfile::freeze_mode()` (`port/game/common/profile.h`) names a game's freeze mode, the way `pause_mode()` names its pause menu's. rac1's is 4 (`port/game/rac1/profile.cpp`).\n- In `frame.cpp` (where the kept tick takes the camera it was paused with), a frame in the freeze mode is treated like a frame in the pause mode: the world under it keeps the camera it had in play (`paused_from_play`).\n\n## Why\n\nThe freeze mode covers the help text, the prompts (the ship's, the hoverbike exit), the memory card dialog and a mod's own freeze. Each draws the level again as it stopped (`draw_dialog_background_and_text` → `DrawDebugProfiler` with mask 0x100FF). The frame took mode 4 for \"no gameplay view\", so the player's Field of View was dropped for those frames: with a wider Field of View than the default, the frozen world jumped to the native lens, visibly zoomed in, for as long as the screen was up.",
+      "mergedAt": "2026-11-25T15:14:11Z"
+     },
+     {
+      "number": 863,
+      "title": "feat(sdk): the level's play tick and the freeze mode's tick and picture as rac1 hook points",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nThree new rac1 hook points for mods. Together they let a mod stop the world under a menu of its own, the way the game does for its help and prompt screens (its freeze mode, level mode 4):\n\n- **`rac1.level.update_play`** (`Level_UpdatePlay`, `void()`): `handle_pause_input`, the level's tick in play (mode 0). It runs the pause, freeze and help triggers, then the mobys, the hero, the particles, the camera, the sound, the HUD's elements and the frame counters. A replacement that returns without calling the original holds the world for that tick, as the game does when it changes mode.\n- **`rac1.freeze.update`** (`Freeze_Update`, `void()`): `update_mode_freeze`, the freeze mode's tick, by `mode_freeze_info`'s kind (0 to 8 are the game's). A mod enters its own kind with `mode_freeze_init` (found by name) and runs it here, before or after the original. The original runs the sound and, once the mode has been left, puts the sounds and the music back on.\n- **`rac1.freeze.draw`** (`Freeze",
+      "mergedAt": "2026-11-25T15:46:41Z"
+     },
+     {
+      "number": 866,
+      "title": "fix: mouse selects a menu item only when over it (rac1, rac2)",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** in rac1 menus (e.g. the main menu), moving the mouse off the items stepped the d-pad, so the selection jumped between options. Hovering Exit or a mod's row in the rac1 main menu did nothing. In rac2, moving onto an item two or more rows away moved the selection one step only, so it stopped short.\n\n**After:** the selection moves only when the pointer is over an item, and goes all the way to it. Off the items nothing changes. In rac1, Exit and the mods' rows react to the mouse like the game's rows.\n\n**How:** rac1: off a page's items the mouse no longer feeds the d-pad stepper (dialogs without items keep it); the pointer check also accepts the port's statics, where Exit and the mods' rows live. rac2: hovering queues all the steps to the item (the click walk, without Cross); a click on the way confirms it.\n\n**Tested:** in the container, NTSC main menus of rac1 and rac2: mouse moved around the screen (selection stays), hover on rac1 Exit and on rac2 Options from New Game (select",
+      "mergedAt": "2026-11-25T08:03:37Z"
+     },
+     {
+      "number": 870,
+      "title": "fix(launcher): pick a mod version whose hook points this launcher has",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nThe launcher now picks a mod version by its hook points as well as its mod interface.\n\n- `hook_ids::missing(game, hooks)` (`launcher/core/src/hook_ids.rs`) lists the hook ids of a version that this launcher's port does not have. It reads the table that is already built in (`hook_ids.json`, generated by `sdk/tools/gen_binding.py` from the port's bindings), so there is no second list. Only ids of the game being installed for are checked (`rac1.*` on rac1). Names and aliases (`Hero_TurnToHeading`, a disc's symbol) are not, since the table holds names but not every alias. Another game's ids (`rac2.*` on a mod for both) are not checked either. A version with no hooks needs none.\n- **Resolver** (`resolver.rs`, `pick`): the newest version that fits the interface *and* the hook points wins. When the newest is skipped for its hook points, `PlanNote::OlderForHooks { id, name, picked, newest, hooks }` says so, as `OlderForApi` does for the interface. When no version fits, the reason is `",
+      "mergedAt": "2026-11-25T02:08:17Z"
+     },
+     {
+      "number": 871,
+      "title": "fix(rac3): move the loading flight's exhaust between ticks, motion probe",
+      "author": "Veradictus",
+      "untrustedBody": "The last part of the first loading flight (the approach to the planet) staggered. This time it was measured in a run before anything was changed.\n\n**How it was measured.** Hidden, muted runs on box2: new game to Veldin, and loading a save (the same boot flight, to the Phoenix). Vulkan with its render thread (the path the report came from), 480x270, `OPENRAC_FOCUSED_PACING`, and the new `OPENRAC_MOTION_LOG`. Each run drew about 450 frames over the approach's 123 ticks.\n\n**What it showed.**\n- The approach runs at 20 ticks a second (`loading.c` stretches it 2.5 times). The game's work is about 1 ms a tick, so the frames are not slow.\n- The ship was drawn part way between ticks every frame: each frame's move was 1.01 to 1.02 times what its pace predicts (median). The glass was too, and the eye does not move in the approach.\n- The sky's shells turn only about 0.04° a tick. The planet stands still.\n- The exhaust did not move between ticks. Each frame had about 130 effect quads, and only 25% ",
+      "mergedAt": "2026-11-25T00:16:36Z"
+     },
+     {
+      "number": 872,
+      "title": "fix(rac2): keep the gun in Ratchet's right hand in first person",
+      "author": "Wasabules",
+      "untrustedBody": "**Before:** in Going Commando, turning the first-person view (L1) with the mouse put Ratchet's gun, and its sound, on his other side for as long as the mouse moved, with every weapon.\n\n**After:** the gun stays in his right hand.\n\n**How:** the mouse wrote the view's side row as view x up. The game builds it as up x view (`cam_aligned_update_from_input`, by the way `FastVecCross` takes its operands), and the hero's aim copies those rows (his block +0x730) and places the gun by them. A memory dump showed his side row flipping each tick the mouse moved. The mouse now writes the side as up x view and the up as view x side, as the game does.\n\n**Tested:** `keyboard_mouse_rac2` (new check, fails without the fix); conventions. In game on the PAL disc (Linux): the gun stays put while the mouse turns the view.",
+      "mergedAt": "2026-11-25T07:54:49Z"
+     },
+     {
+      "number": 873,
+      "title": "feat(port): name keys as the player's keyboard layout prints them",
+      "author": "Wasabules",
+      "untrustedBody": "**Before:** keys are bound by place (`KeyQ` is the key right of Tab), and the icons, menus and prompts named them by the US layout. On AZERTY the movement keys showed as WASD and the camera reset as Q, while the keys print ZQSD and A.\n\n**After:** letters and signs are named as the player's layout prints them, in every game. Digits, mouse buttons and other keys keep their names. Binds and settings do not change.\n\n**How:** `platform/key_layout` reads each place's character from SDL's keymap when the window opens and on `SDL_EVENT_KEYMAP_CHANGED`. `key_labels.h` asks it first for letters and signs. With no layout set, names are as before.\n\n**Tested:** `key_prompts` (AZERTY names, digits, unknown keys, the movement label, back to place names with no layout), the `keyboard_mouse_*` tests, conventions, layering. In game on Linux with AZERTY: icons and menus show ZQSD and A. Not tested: Windows, macOS, Android.",
+      "mergedAt": "2026-11-25T07:55:13Z"
+     },
+     {
+      "number": 876,
+      "title": "fix(rac3): pair the Veldin getters and wrappers with their real copies (loading flight's destination)",
+      "author": "Veradictus",
+      "untrustedBody": "Leaving the Starship Phoenix (or Florana, or any of the 24 story levels outside Veldin's family) the loading flight showed the level being left: \"Starship Phoenix\" as the name and the Phoenix's picture on the approach, then landed on Florana.\n\n**Cause.** rac3-decomp's catalogue folds the 8-byte class type getters by fingerprint and, outside Veldin's family, files each level's places one row along. `split_places.tsv` already made each such place a variant of its own, so it runs its own code, but Veldin's names were left with no copy in those levels. The translation calls some of them by Veldin's address (`OPENRAC_LCODE`). The flight's transition start (`func_L01_004DB320`) asks for the destination through `func_L01_004D5DE0`. With no code pair, that call went to the wrong place.\n\nThe same thing affects the draw callback adder `func_L01_00404A10` (levels 3, 11, 16, 23) and the font wrappers `func_L01_0041A198`, `func_L01_00412E50` and `func_L01_00412E30` (the movie-mode routine calls the",
+      "mergedAt": "2026-11-25T01:04:45Z"
+     },
+     {
+      "number": 877,
+      "title": "fix(hostgen): keep functions whose VU0 assembly names clobbered registers (the Veldin dropship)",
+      "author": "Veradictus",
+      "untrustedBody": "func_L01_003AA658 (class 6476, the controller that flies one of Veldin's four parked ships) was matched in rac3-decomp c62db12f. Its C ends in VU0 inline assembly with \"vf1\", \"vf2\" clobbers, which Clang rejects, so hostgen stubbed the whole function and that ship never left the formation. Clobbers on VU0 registers are now dropped instead, so the function is translated from the disc. Four Annihilation Nation functions with the same statements move to their assembly too; a void tail call left to assembly no longer inherits a result. Checked in a hidden run: the controller reaches state 253 and carries its ship off by frame 2400. Notes in docs/handoff/notes/rac3-port-NO-EMULATION-STATUS.md.",
+      "mergedAt": "2026-11-25T02:06:37Z"
+     },
+     {
+      "number": 878,
+      "title": "docs(rac3): open items after the 2026-11-24 playtest fixes",
+      "author": "Veradictus",
+      "untrustedBody": "Lists what the 2026-11-24 rac3 fixes left open: the Veldin print crash, the Phoenix message box width, misfiled getters in other levels, the synchronous-render hitch, the Solana sequence, the unreproduced blank weapon slot, additive tie blends and water mips.",
+      "mergedAt": "2026-11-25T02:08:23Z"
+     },
+     {
+      "number": 879,
+      "title": "feat(port): compile Vulkan shader variants during the build",
+      "author": "pezzadev",
+      "untrustedBody": "Vulkan currently compiles GLSL variants during startup. This adds `openrac-shader-compiler` to compile shared C++ shader recipes during the build and embed their SPIR-V and reflection in the executable. OpenGL/ES retain their existing runtime compilation, and Vulkan retains GPU-specific pipeline caching.\n\nMissing graphics variants use an embedded magenta/black checkerboard, including development builds. Known vertex variants retain their original geometry and resources; unknown vertices use a procedural fallback, with render graph attachment and draw-state protections. Strict mode rejects missing variants. Custom tool/test shaders and compute can use the optional runtime compiler.\n\nThe build tool supports a native host build for cross compilation and writes a manifest plus a timed summary with counts per shader family. Enhanced graphics with FSR generates 2,337 executable variants in a 107.07 MiB archive. The package is embedded automatically as a build dependency; installed games need",
+      "mergedAt": "2026-11-25T03:24:19Z"
+     },
+     {
+      "number": 880,
+      "title": "chore(import): rac3 decomp merge round (#146-#150)",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3/decomp pin to 55fbd8c6: five community PRs merged (#146 to #150), progress regenerated (PAL 15893 of 16589, NTSC-U 15510 of 16582) and the NTSC-U carry. sources.py check passes; no port table changes needed.",
+      "mergedAt": "2026-11-25T04:12:16Z"
+     },
+     {
+      "number": 881,
+      "title": "chore(import): rac3-decomp bd5ea38f, the duplicate INCLUDE_ASM fix",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 pin to rac3-decomp bd5ea38f: a second func_L01_00389C28 INCLUDE_ASM left by the #147/#150 merges is removed (its rac3-decomp CI failure) and carried to NTSC-U. Regenerates rac3-ntsc's release_names.json, which had not been regenerated since 5eb0ce11.",
+      "mergedAt": "2026-11-25T04:37:42Z"
+     },
+     {
+      "number": 882,
+      "title": "fix(rac3-ntsc): read frontbin's own scene tables on New Game",
+      "author": "llesieur99",
+      "untrustedBody": "On NTSC-U, New Game from frontbin (the front end loaded after Quit Game) never reaches Veldin. The log shows four `call to code address 0x7FA300C0 / 0x27B000D0 / 0x27A500A0 / 0x0C0EFCBE, which no function of the port has (overlay 100)` errors, then the screen stays black. PAL completes the same route.\n\n**Cause.** frontbin's scene switch (PAL `func_003BD030`, NTSC-U `func_003B7B50`, a `match`) reads two tables of frontbin's own data: the rules `D_0037FCB8` and the callbacks `D_0037FBE0` (value, init, step, event, render, finish; 24 bytes a row). rac3-decomp's `config/us/names.tsv` has these two names only as `boot_elf` rows (0x0037FD48, 0x0037FC70). With no frontbin row, `release_rac3.py` gave frontbin's C the boot program's addresses. On PAL both programs keep the tables at the same place. On NTSC-U frontbin's `.text` starts at 0x0037D100, so those addresses are frontbin's code. No rule matched, the default row 8 held instruction words as init/step/event/render (the four \"addresses\" ab",
+      "mergedAt": "2026-11-25T07:43:44Z"
+     },
+     {
+      "number": 883,
+      "title": "fix(rac3): leave multiplayer without freezing on the adaptor's power-off",
+      "author": "llesieur99",
+      "untrustedBody": "EXIT MULTIPLAYER froze the game on PAL and NTSC-U: no frame after the press, the last log line `func_00126D00 has no C in the port yet; it does nothing`.\n\n**Cause.** The multiplayer exit routine (`func_L39_0059D978`) calls the network shutdown (`0x00195338`, NTSC-U `0x00195428`), which switches the network adaptor off with\n\n```c\nif (sceSifSearchModuleByName(\"dev9\") >= 0) {\n    ...\n    while (sceDevctl(\"dev9x:\", 0x4402 /* DDIOC_OFF */, 0, 0, 0, 0) < 0);\n}\n```\n\nThe port's `sceSifSearchModuleByName` wrap (`0x0012C220`) always finds the module, so the loop is entered. `sceDevctl` (`0x0012B610`, the same address on both discs) is translated from its assembly. Its fileio RPC 0x17 reaches the port's `sceSifCallRpc`, which returns at once and writes no reply. The reply word (`0x001C5F40`) stays 0, `sceDevctl` returns -11 and the loop never ends.\n\nlldb on the frozen PAL game: `sceSifCallRpc(ssize 2076, receive 0x1C5F40, rsize 4)` ← `0x0012A170` ← `0x0012B610` ← `0x00195338` ← `L39_0059D978`; th",
+      "mergedAt": "2026-11-25T07:43:49Z"
+     },
+     {
+      "number": 884,
+      "title": "fix(rac3): replace frontbin's MobyProc and draw side as the boot program's",
+      "author": "llesieur99",
+      "untrustedBody": "New Game from frontbin (the front end loaded after Quit Game) stops as the level starts loading, with a fatal `func_003C7E20__frontbin at 003C7F6C reached the scratchpad DMA register 1000D400 in a way the port does not copy (asm.spr_copies)` (NTSC-U: `func_003C28B0__frontbin at 003C29FC`).\n\n**Cause.** frontbin's scene switch draws the level loading screen with its own copies of the boot program's pass:\n- PAL `0x003C3860` → `0x003CB3E0` (MobyProc) → `0x003C3800` → `0x003C35F0` → `0x003CB300` (MobyAnimProc's draw side) → `0x003C7E20`;\n- NTSC-U `0x003BE340` → `0x003C5E70` → `0x003BE2E0` → `0x003BE0D0` → `0x003C5D90` → `0x003C28B0`.\n\nOnly the boot program's copies (`0x003CB798`, `0x003CB6B8`) had host rows; frontbin's are translated from their assembly, and the draw side's jobs reach the scratchpad's DMA. Before #830 (`vu0_assembly_from_retail`) frontbin's flight mobys stayed thousands of units from its camera (RAM at the first MobyProc pass: the ship at (-2590, -766, 3578), its parts at t",
+      "mergedAt": "2026-11-25T07:43:38Z"
+     },
+     {
+      "number": 885,
+      "title": "fix(rac3): func_L01_004AABF0 and func_L01_00443E10 return values, SOURCES.md for bd5ea38f",
+      "author": "llesieur99",
+      "untrustedBody": "Since rac3-decomp bd5ea38f (#880, #881), a disc build of rac3-pal fails in two places.\r\n\r\n**1. hostgen stops with 40 errors of this kind:**\r\n\r\n```\r\nhostgen: error: func_L01_0030C1B8 (translated from its assembly): func_L01_004AABF0: the code reads $v0 after the call at 0030C76C, its signature returns void: give the function its real signature (an \"asm\" \"signatures\" entry) or an entry with the reason in \"asm\" \"signature_allow\"\r\n```\r\n\r\nThe new decomp file `src/levels/shared/L01_004BD618.c` declares `extern void func_L01_004AABF0(s32, s32, s32);`. Its one call there ignores the result. That declaration is now the only one hostgen sees, so the function is given a `void` signature. Its assembly-translated callers (`func_L01_0030C1B8`, `func_L01_00320088`, `func_L01_00344D68`, ...) read `$v0` after the call. The decomp's own `L09_003CAC70` uses the result too (`n = func_L01_004AABF0(8, 4, self)`): with `void` it was generated as `(func_L01_004AABF0(...), (s32)0)`, so `n` was always 0.\r\n\r\n**2",
+      "mergedAt": "2026-11-25T07:43:33Z"
+     },
+     {
+      "number": 886,
+      "title": "feat(rac1): an added planet's own name, picture and caption",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** a mod's planet showed its template's name on the ship's planet page, and Pokitaru's globe and caption on the flight there. Having planets in the mods skipped the title and turned saving off.\n\n**After:** the game starts as the original. The planet page names the added planet, and the template's own row keeps its name. The flight shows the planet's own flight_picture.png and flight_caption.png from its level's textures. Saving is off only while Ratchet is on an added planet.\n\n**How:** the planet texts are swapped by text id in destinations.c. The flight's lump gets the planet's pictures after its end, in the lump's own format, when WadDecompress (host C on every disc) unpacks it (flight_pictures.c). No new wraps.\n\n**Tested:** ship_destination test. PAL in game: Kerwan ship, galactic map, flight to OpenRAC Museum.",
+      "mergedAt": "2026-11-25T08:16:01Z"
+     },
+     {
+      "number": 889,
+      "title": "chore(import): rac3 decomp 0ed13519",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 decomp pin to the merge round (#151, #152, progress, NTSC-U carry) and regenerates the rac3-ntsc release data.",
+      "mergedAt": "2026-11-25T07:51:03Z"
+     },
+     {
+      "number": 890,
+      "title": "docs: coding conventions in docs/, with reuse and design rules and a repeated-code check",
+      "author": "Veradictus",
+      "untrustedBody": "Moves port/docs/CODING_CONVENTIONS.md to docs/CODING_CONVENTIONS.md and points every link at it.\n\nSection 22 becomes Reuse and design: one responsibility per class, interfaces for behaviour that varies, composition before inheritance, one shared type for behaviour the three games share with per-game data from the profile, and merging copies before fixing them.\n\ntools/dup_check.py lists runs of 60 or more tokens repeated in the C and C++ under port/ and sdk/ (tests and generated files excluded). The 1,836 copies found today are its baseline, so only new ones are reported; CI runs it report-only, like cpp_style.",
+      "mergedAt": "2026-11-25T08:16:26Z"
+     },
+     {
+      "number": 892,
+      "title": "fix(rac3): drop func_L01_004C1028's allow entry, rac3-decomp 0ed13519 matched it",
+      "author": "llesieur99",
+      "untrustedBody": "Since rac3-decomp 0ed13519 (#889), a disc build of rac3-pal stops in hostgen:\n\n```\nhostgen: error: hostgen.json \"asm\" \"signature_allow\" allows func_L01_004C1028, whose code no longer disagrees with its signature: remove the entry\n```\n\n**Cause.** 0ed13519 has C for `func_L01_004C1028` (`src/levels/shared/L01_004C1028.c`), so it is no longer translated from its assembly. Its allow entry for the folded-wrapper check is now stale.\n\n**Fix.**\n- The PAL entry goes.\n- Its NTSC-U twin, `func_L01_004BD480`, is still translated from assembly on NTSC-U and still needs the entry: without it NTSC-U hostgen stops on \"reads 2 integer and 2 float argument registers, its signature takes 1 and 0\".\n- `release.json` keeps the NTSC-U entry with the reason \"still from assembly on NTSC-U (PAL has its C now)\", like the six entries before it. `hostgen.json` is regenerated by `release_carry_rac3.py`.\n\n**Checks (on db0f0068d plus this commit, rac3-decomp 0ed13519).**\n- PAL and NTSC-U hostgen with the discs: 0 err",
+      "mergedAt": "2026-11-25T08:53:33Z"
+     },
+     {
+      "number": 893,
+      "title": "ci: fast pull request checks, full checks in the merge queue",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nA pull request ran up to 22 jobs, about 240 runner-minutes. Every PR job built cold: PRs wrote caches only they could read, the repo's 10 GB cache was full, and develop held no `checks` caches at all. Each merge to develop started a full `checks` run (mostly cancelled by the next merge) and six launcher installer builds.\n\n## After\n\n- **Pull request (fast tier):** scope, Repository, Launcher (Linux), Pages, Port / Linux for `common` and the touched games. A carried release (rac2-pal, rac2-ntsc2, rac1-pal1, rac1-jp, rac3-ntsc) only when its own folder changed.\n- **Merge queue (full tier):** the fast tier plus Launcher / Windows, Port / Windows, Enhanced Vulkan, carried releases and iOS, for the group's diff. Nothing lands without every check.\n- **Caches:** PRs and the merge queue only restore. A develop push saves a compiler cache only when it compiled something new, and hostgen output only when a game's inputs changed. develop runs are no longer cancelled.\n- **Enhanced Vulkan",
+      "mergedAt": "2026-11-25T09:28:12Z"
+     },
+     {
+      "number": 894,
+      "title": "perf(shadows): clear and composite the hero shadow only where its volumes reach",
+      "author": "nickyyOO",
+      "untrustedBody": "The hero shadow cleared the stencil and blended its composite over the whole target every frame. On a tiled GPU with a large multisampled target that touches every tile. The clear and the composite now use a scissor around the volumes' screen area (a pixel of margin); the whole target is still used when a volume corner is at or behind the eye.\n\nOPENRAC_SHADOW_SCISSOR_OFF=1 turns it off for comparison.",
+      "mergedAt": "2026-11-25T16:18:01Z"
+     },
+     {
+      "number": 895,
+      "title": "perf(effects): draw quads that take turns with two textures in one draw",
+      "author": "nickyyOO",
+      "untrustedBody": "A field of effect quads that alternates two textures (Blarg Station by the ship: ~1200 quads) was one draw per quad, because each quad changed the texture. Runs of quads that differ only in which of two placed textures they use are now one draw: the second texture sits on unit 2 and a per-vertex byte picks it. Order and blending are unchanged.\n\nOPENRAC_EFFECT_PAIRS_OFF=1 turns it off for comparison.",
+      "mergedAt": "2026-11-25T12:41:58Z"
+     },
+     {
+      "number": 896,
+      "title": "fix(rac3): calls through an address hand on the stack arguments",
+      "author": "Veradictus",
+      "untrustedBody": "Fixes the SIGSEGV on Veldin after a new game's first flight (func_L01_004CDF20 -> func_0011B2E8 -> openrac_guest_vformat).\n\nCause: the in-level message box func_L01_004CDF20 takes eleven integers (two or three past the eighth, on the stack). func_L01_00436150 reaches it through a call copy, a call through an address that handed on only the eight argument registers, so the string arguments a8-a10 were stack leftovers and a %s read 0xFFFFFFC0. Reproduced in a hidden box2 run (new game, intro, Veldin, frame 10136, the 'Progress is saving' box) with gdb on the crash.\n\nFix: a jalr's cast carries four doublewords from 0($sp); a function's thunk reads its arguments past the eighth from the saved guest stack pointer instead of 0; Apple arm64 (stack args packed by size) uses the thunks. The port's %s also prints (null) for an address that is no memory.\n\nTests: tests/guest_format_test.c (vformat), test_retail.CallsThroughRegisters (stack arguments by cast and thunk).",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 897,
+      "title": "fix(rac3): pair more Veldin functions with their real level copies",
+      "author": "Veradictus",
+      "untrustedBody": "Follow-up to #876. Audit of every OPENRAC_LCODE(1, a) in the generated C against the callers' own code (the real target is the one a caller's copy forms at the same instruction as Veldin's): only these cells reached another row's code, and hostgen.json more_places (PAL) and release.json (NTSC-U) now name them.\n\nPAL: func_L01_00412E30 (10, 13, 17, 21, 23, 30, 31, 33, 36), func_L01_0041A198 (6, 14, 16, 32, 40-53), func_L01_004D8820 (23), func_L01_003A6BB0 (2, 5, 10, 11, 14, 22, 34).\nNTSC-U: func_L01_003EE980 (24 levels), func_L01_004026A0 (3, 11, 16, 23), func_L01_004D4B48 (23).\n\nChecked: fresh rac3-pal and rac3-ntsc hostgen runs finish with no errors and the audit finds no wrong cell in either; release_carry_rac3.py --check passes. Getters no LCODE call names are reached through class tables or read private globals and are left alone. The catalogue root fix (copy_groups in rac3-decomp) is not part of this; notes updated.",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 898,
+      "title": "fix(frontend): synchronous rendering keeps the alpha continuous across ticks",
+      "author": "Veradictus",
+      "untrustedBody": "On OpenGL, or Vulkan without the render thread, the pacing ran the scene half a tick behind (lag 0.5), but synchronous rendering cannot draw past the next tick, so the alpha topped out near 0.47 and restarted at 0 at each tick: a half-tick jump every tick. The render-thread path already used no lag (alpha 0 to 1 across the tick). Every path now does, in the shared pacing code (no game branches).",
+      "mergedAt": "2026-11-25T14:38:51Z"
+     },
+     {
+      "number": 899,
+      "title": "fix(rac3): keep the executable's memset out of the misnamed call copies (Phoenix \"Enter ship\" box)",
+      "author": "Veradictus",
+      "untrustedBody": "func_L01_004CDC38 clears its line buffer with the executable's memset (func_0011A264) and measures with the level's func_L01_00412708. call_copies.tsv lists only the measure's jals, and _misnamed_call_copy gave any callee it did not know (the memset) that row, so both clears ran the width measure and the stack buffer kept whatever the last call left there. The Phoenix's \"Enter ship\" box measured 253 units (about 88 expected) and drew enlarged with the text off centre; Florana's stack happened to be clean.\n\nAn executable function is never a misnamed level function now (program.py), with a regression test. Notes entry updated.\n\nChecked in hidden box2 runs on the Phoenix with gdb on the measure: every measure of the prompt string is now 88 (was 120 or 253 with stray bytes after the string), and the captured frame shows the box fitting the text, centred.",
+      "mergedAt": "2026-11-25T16:53:17Z"
+     },
+     {
+      "number": 900,
+      "title": "ci: one version per game on pull requests, leaner develop runs",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nA pull request built every region of each game it touched (a rac1 change: rac1-ntsc and rac1-pal), and the launcher for any change outside `port/` (a decomp patch too). Each develop push built everything (11 parts, Enhanced, Windows) even though the queue had just checked it. A failed build saved no compiler cache. An SDK pull request built on Linux, macOS, Windows and Android.\n\n## After\n\n- **Pull request:** one version of each touched game (rac1-ntsc, rac2-ntsc, rac3-pal, rac4-ntsc), plus a version whose own `port/game/<version>/` folder changed. Other regions and carried releases build in the queue. The repository job still checks every version's tables and parity with no build.\n- **Launcher on a pull request:** only for `launcher/`, files its Rust side reads, `games/*/game.json`, `progress/`, `sdk/` and the build scripts. The rest waits for the queue.\n- **develop push:** the full tier for what the push changed. A nightly run (01:41 UTC) checks everything and refreshes eve",
+      "mergedAt": "2026-11-25T12:40:36Z"
+     },
+     {
+      "number": 903,
+      "title": "feat(renderer): mipmap the effect strips' world-tiled textures (rac3 water surface)",
+      "author": "Veradictus",
+      "untrustedBody": "Follows #868. Effect textures had one mip level, so the plane water's surface texture (tiled across the world) shimmered in the distance.\n\n- `TexturePool::ensure_mipmaps` gives a texture a mip chain, made natively from its first level when its GL texture is next made (not for pack blocks or distance fields).\n- `EffectRenderer::apply` asks for it only when a strip's TEX1 is mipmapped (`Tex1::mipmapped`: a MIPMAP minification filter with MXL above 0) and samples it LINEAR_MIPMAP_LINEAR. The effect quads' and UI's textures never ask, so they stay at one level. The strip key keeps the new bit.\n- rac3's water plane sets that TEX1 on its surface layer only (the reflection keeps one level).\n\nUnit tests in tests/renderer_texture_test.cpp (chain request, Tex1 decoding).",
+      "mergedAt": "2026-11-25T16:18:16Z"
+     },
+     {
+      "number": 905,
+      "title": "ci: build the games only by hand",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nPull requests and the merge queue ran hostgen and built the games they touched. Port / Windows, Launcher / Windows and iOS ran in the queue. The launcher's dev build (six installers of up to two hours) ran every three hours from develop.\n\n## After\n\n- **Pull requests to develop, the queue, develop pushes:** the repository checks, the port's shared part and its tests, the launcher and its pages when touched; the queue and develop pushes add the enhanced Vulkan build and tests. No hostgen, no game builds, no Windows, no iOS.\n- **Dev release (by hand):** Actions, \"dev release\", Run workflow. It puts develop on `release/dev` and opens a pull request to master listing what changed (new, fixes, performance, other). That pull request runs everything: hostgen, every game in every version, Windows, iOS. Merge it with \"Create a merge commit\"; the push to master builds the launcher and publishes it on `launcher-dev-develop`, the launcher's Development channel; master's launchers look th",
+      "mergedAt": "2026-11-25T13:43:51Z"
+     },
+     {
+      "number": 906,
+      "title": "fix(rac3): add signatures for the map 40-53 head point wraps",
+      "author": "Veradictus",
+      "untrustedBody": "The no-disc hostgen could not see the prototypes of the rac3PlayerHeadPointMap40-53 wraps added in #778. Adds them (float (int)) to rac3-pal's hostgen.json and carries them to NTSC-U.",
+      "mergedAt": "2026-11-25T15:11:06Z"
+     },
+     {
+      "number": 909,
+      "title": "fix(port): read each game's own moby fields in the debug inspector",
+      "author": "TheBoso",
+      "untrustedBody": "## What\n\nThe debug overlay's moby inspector (and the Mobys list, and the two developer moby logs in `frame.cpp`) read a moby's update function, pvars, rotation and animation block at Ratchet & Clank's offsets for every game. Going Commando and Up Your Arsenal keep them elsewhere, so on those games the inspector showed wrong values.\n\nSeen on Up Your Arsenal (PAL), Veldin, a one-eyed Tyhrranoid (class 5821 = `0x16BD`): `+74 update 0x3e74c280 (no C)`, `+78 pvars 0x0`, `+40 rotation 0.000 0.000 1.000`, an all-zero animation row, and a collision sphere about 1024 times the position's size. Nothing there was a bad moby: `+0x74` held a float (the shadow slab's half thickness), `+0x78` is UYA's glow word (0 = no glow), `+0x40` holds the key and sequence bytes and `+0x50/+0x54` the layer pointers. The real pvars pointer at `+0x68` was never shown.\n\n## Offsets\n\n| | Ratchet & Clank | Going Commando, Up Your Arsenal |\n| --- | --- | --- |\n| update function | `+0x74` | `+0x64` |\n| pvars | `+0x78` | ",
+      "mergedAt": "2026-11-25T19:38:45Z"
+     },
+     {
+      "number": 910,
+      "title": "docs: hand-off state after the 2026-11-25 wrap-up",
+      "author": "Veradictus",
+      "untrustedBody": "Brings docs/HANDOFF.md up to date (state per game, mods, SDK, merge queue and CI rules, open items, open PRs, no-emulation status) and removes the stale tick-boundary hitch bullet from the no-emulation status note (fixed by #898). Draft: to be refreshed once the last PRs merge.",
+      "mergedAt": "2026-11-25T22:41:15Z"
+     },
+     {
+      "number": 911,
+      "title": "ci(enhanced): faster Enhanced Vulkan job",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** \"Enhanced Vulkan: build and tests\" took 25-36 min. The build took 14-22 min, about as long as a cold build, so ccache was not helping. The shader package compiled on one thread (~2.5 min) every run. Tests ran in 5 groups one after another, and shared setup tests ran twice.\n\n**After:**\n- ccache: CCACHE_DIR, size and compression are set in the job environment, so compiles always use the restored folder. The save step prints hits, misses and the restored key as a notice on the run page.\n- The shader compiler uses every core. Each unique program compiles once, and results are applied in recipe order, so the package is byte-identical to a one-thread run. It also deletes cache entries it did not use.\n- The shader compiler cache (`generated/shader_package/.cache`) is kept between runs. Only pushes write it, and only when it changed.\n- All enhanced tests run in one `ctest -j4` call. Required tests are still checked.\n\n**Tested (4-core container, same CMake flags):**\n- Build with war",
+      "mergedAt": "2026-11-25T18:30:02Z"
+     },
+     {
+      "number": 913,
+      "title": "docs: call the level editor OpenRAC Editor",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** README, docs, extractor comments and help texts called the level editor \"Godot\". The by-hand steps in docs/DEVELOPING.md used `extract.py godot` and a plain `godot` binary, which no longer exist here.\n\n**After:** they say OpenRAC Editor and link https://github.com/OpenRAC/OpenRAC-Editor where a link fits. DEVELOPING.md uses `openrac_editor.py projects` / `pack` and `openrac-editor.x86_64`. The Mods page shows `openrac_editor.py projects` (the editor's own name; `godot` is an alias).\n\n**Left as Godot on purpose:**\n- `project.godot`, `.godot/`, `assets/godot` paths, the `\"godot\"` export kind, `godot_scales`, `GAME_TO_GODOT`, and the editor's `openrac/tools/godot.py` file name: real identifiers and file names.\n- THIRD_PARTY_NOTICES.md and port/enhanced/fsr3/README.md: FSR's own Godot integration, a third-party notice.\n- launcher/release-notes/: past release notes.\n\n**Tested:** extractor unit tests (91, pass), launcher `yarn verify` (pass). Rust code not touched.",
+      "mergedAt": "2026-11-25T18:31:05Z"
+     },
+     {
+      "number": 915,
+      "title": "fix(ci): a disabled ios workflow does not fail the dev release",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nThe dev release failed at its last step when the ios workflow is disabled: `gh workflow run ios.yml` returns HTTP 422. The pull request and the checks run were already made.\n\n## After\n\nIt warns and finishes. The pull request then has no iOS checks.\n\n## Tested\n\nactionlint: clean.",
+      "mergedAt": "2026-11-25T19:10:41Z"
+     },
+     {
+      "number": 916,
+      "title": "ci: the dev release builds everything on its pull request, merging it publishes that build",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nThe dev release's pull request to master conflicted (master's release version bumps were never merged back into develop). It started iOS, which is disabled, so the job failed. The installers were built only after the merge, on the push to master, which also ran every check again.\n\n## After\n\n- `release/dev` is develop with master merged in by `git merge -s ours`: the pull request never conflicts and its merge is exactly develop's tree.\n- The pull request builds everything: `checks` (hostgen, every game and version, Windows) and `launcher` (every system's installers, kept as artifacts). No iOS.\n- Merging it publishes those same installers on `launcher-dev-develop` at once. Nothing is built again. A master push with no green `launcher` run of `release/dev` at its second parent fails with an error.\n- A push to master runs only the repository checks.\n\n## Tested\n\n- actionlint: clean. `test_ci_scope`, `test_ci_cache`: pass.\n- Simulated on the real branches: develop with master merg",
+      "mergedAt": "2026-11-25T20:26:37Z"
+     },
+     {
+      "number": 917,
+      "title": "fix(rac3): file the level copies of tiny functions by their call sites (rac3-decomp catalogue fix)",
+      "author": "Veradictus",
+      "untrustedBody": "rac3-decomp's catalogue filed a level's copies of identical tiny getters, setters and wrappers one row along in many levels. The root fix is in rac3-decomp (7453660c, 0bf00a6a, carried to NTSC-U in 06a01a8b): copy_groups() now files copies by the callers' call sites.\n\n- pin moved to 06a01a8b (also takes the merge round #153, #154, #155)\n- call_copies.tsv and variant_callees.tsv regenerated (PAL, NTSC-U); split_places.tsv rows rekeyed to the new rows\n- the class type getter splits and the large more_places entries are gone; only the copies the catalogue holds as their own rows keep a more_places entry\n- docs note updated, stray merge markers removed\n\nVerified: rac3-pal hostgen with the disc (box1, --jobs 6) and rac3-ntsc (box2, --jobs 12), 0 errors; the callers' call-site audit finds no wrong cell outside the multiplayer maps' unchanged func_L39_ rows.",
+      "mergedAt": "2026-11-25T21:34:40Z"
+     },
+     {
+      "number": 920,
+      "title": "ci: check line formatting on develop only, not on the dev release to master",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the dev release pull request (release/dev to master) ran the line format check against master. It flagged every line develop changed since the last release, also lines that were already merged on develop.\n\nAfter: a pull request or push to master runs only the every-file convention rules. Line formatting is checked on develop's pull requests and the merge queue, as before.\n\nHow: the Port conventions step skips --since when the target is master.\n\nTested: the every-file rules pass on release/dev (0 to fix). tools CI tests pass. The workflow itself runs only on GitHub.",
+      "mergedAt": "2026-11-25T22:37:48Z"
+     },
+     {
+      "number": 921,
+      "title": "chore(import): rac3-decomp 7a8149b8",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 pin to rac3-decomp 7a8149b8: TheBoso's #156 (14 shared level 1 functions) and the NTSC-U carry (15,590 of 16,582). Regenerates docs/SOURCES.md and rac3-ntsc's release_names.json. This couldn't go into #917 while it sat in the merge queue.",
+      "mergedAt": "2026-11-25T23:46:04Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 872,
+      "title": "fix(rac2): keep the gun in Ratchet's right hand in first person",
+      "author": "Wasabules",
+      "untrustedBody": "**Before:** in Going Commando, turning the first-person view (L1) with the mouse put Ratchet's gun, and its sound, on his other side for as long as the mouse moved, with every weapon.\n\n**After:** the gun stays in his right hand.\n\n**How:** the mouse wrote the view's side row as view x up. The game builds it as up x view (`cam_aligned_update_from_input`, by the way `FastVecCross` takes its operands), and the hero's aim copies those rows (his block +0x730) and places the gun by them. A memory dump showed his side row flipping each tick the mouse moved. The mouse now writes the side as up x view and the up as view x side, as the game does.\n\n**Tested:** `keyboard_mouse_rac2` (new check, fails without the fix); conventions. In game on the PAL disc (Linux): the gun stays put while the mouse turns the view.",
+      "mergedAt": "2026-11-25T07:54:49Z"
+     },
+     {
+      "number": 873,
+      "title": "feat(port): name keys as the player's keyboard layout prints them",
+      "author": "Wasabules",
+      "untrustedBody": "**Before:** keys are bound by place (`KeyQ` is the key right of Tab), and the icons, menus and prompts named them by the US layout. On AZERTY the movement keys showed as WASD and the camera reset as Q, while the keys print ZQSD and A.\n\n**After:** letters and signs are named as the player's layout prints them, in every game. Digits, mouse buttons and other keys keep their names. Binds and settings do not change.\n\n**How:** `platform/key_layout` reads each place's character from SDL's keymap when the window opens and on `SDL_EVENT_KEYMAP_CHANGED`. `key_labels.h` asks it first for letters and signs. With no layout set, names are as before.\n\n**Tested:** `key_prompts` (AZERTY names, digits, unknown keys, the movement label, back to place names with no layout), the `keyboard_mouse_*` tests, conventions, layering. In game on Linux with AZERTY: icons and menus show ZQSD and A. Not tested: Windows, macOS, Android.",
+      "mergedAt": "2026-11-25T07:55:13Z"
+     },
+     {
+      "number": 874,
+      "title": "feat(rac2): weapon keys, aim, dodge, strafe while firing and a Modern preset",
+      "author": "Wasabules",
+      "untrustedBody": "**Before:** in Going Commando the number keys, the wheel and Q did nothing, and aiming meant\nholding V for the first-person view. There was no dodge key and no way to strafe while firing\nwithout holding Shift.\n\n**After:**\n- **Weapon keys:** 1 to 8 and the wheel switch weapons on foot, as in Ratchet & Clank. A new\n  *Last weapon* key (unbound) takes the item held before.\n- **Q:** swings the camera behind Ratchet.\n- **Aim key** (unbound; R&C too): the first-person view (L1): the shots go where you look, and the\n  movement keys leave the view alone.\n  - held, or toggled with *Aim toggles*;\n  - a vignette while aiming;\n  - *Aim sensitivity* for the mouse while aiming.\n- **Strafe while firing:** Off, While firing (and half a second after), or Always.\n- **Dodge** (unbound): a side, back or front flip the way you move.\n- **Modern preset:** right click aims, middle click holds the Quick Select, F the wrench, Left\n  Shift dodges, X takes the last weapon, strafe while firing.\n- New settings are ",
+      "mergedAt": "2026-11-26T13:47:34Z"
+     },
+     {
+      "number": 875,
+      "title": "feat(rac2): a Keyboard and mouse page in the pause menu",
+      "author": "Wasabules",
+      "untrustedBody": "**Before:** the keyboard and mouse could only be set in the port's menu or the launcher, not from\nthe game's pause menu.\n\n**After:** pause, Options, *Keyboard and mouse*. The game's own *Controls* row stays the pad's.\n- **Main page:**\n  - *Device* (Auto / Keyboard and mouse / Gamepad);\n  - the mouse's sensitivities, invert and tilt;\n  - key icons;\n  - the keys' preset (*Custom* when no preset matches);\n  - then *Aim and combat* (aim toggle and sensitivity, vignette, strafe while firing), *Change\n    keys* and *Reset to defaults*.\n- **Change keys:** a page per group (Moving, Actions, Weapons, Menus). Choose an action, then press\n  its new key, mouse button or wheel notch. The key leaves the group's other actions, and Escape\n  keeps the old one.\n- A preset over your own keys, and the reset, ask first.\n- Docs: also fixes \"F1\" for the port's menu (it opens on the key under Escape).\n\n**How:**\n- The pages use `ui_page` and `ui_pause_item`; settings are written with `set_setting` and read\n  a",
+      "mergedAt": "2026-11-27T10:30:25Z"
+     },
+     {
+      "number": 876,
+      "title": "fix(rac3): pair the Veldin getters and wrappers with their real copies (loading flight's destination)",
+      "author": "Veradictus",
+      "untrustedBody": "Leaving the Starship Phoenix (or Florana, or any of the 24 story levels outside Veldin's family) the loading flight showed the level being left: \"Starship Phoenix\" as the name and the Phoenix's picture on the approach, then landed on Florana.\n\n**Cause.** rac3-decomp's catalogue folds the 8-byte class type getters by fingerprint and, outside Veldin's family, files each level's places one row along. `split_places.tsv` already made each such place a variant of its own, so it runs its own code, but Veldin's names were left with no copy in those levels. The translation calls some of them by Veldin's address (`OPENRAC_LCODE`). The flight's transition start (`func_L01_004DB320`) asks for the destination through `func_L01_004D5DE0`. With no code pair, that call went to the wrong place.\n\nThe same thing affects the draw callback adder `func_L01_00404A10` (levels 3, 11, 16, 23) and the font wrappers `func_L01_0041A198`, `func_L01_00412E50` and `func_L01_00412E30` (the movie-mode routine calls the",
+      "mergedAt": "2026-11-25T01:04:45Z"
+     },
+     {
+      "number": 877,
+      "title": "fix(hostgen): keep functions whose VU0 assembly names clobbered registers (the Veldin dropship)",
+      "author": "Veradictus",
+      "untrustedBody": "func_L01_003AA658 (class 6476, the controller that flies one of Veldin's four parked ships) was matched in rac3-decomp c62db12f. Its C ends in VU0 inline assembly with \"vf1\", \"vf2\" clobbers, which Clang rejects, so hostgen stubbed the whole function and that ship never left the formation. Clobbers on VU0 registers are now dropped instead, so the function is translated from the disc. Four Annihilation Nation functions with the same statements move to their assembly too; a void tail call left to assembly no longer inherits a result. Checked in a hidden run: the controller reaches state 253 and carries its ship off by frame 2400. Notes in docs/handoff/notes/rac3-port-NO-EMULATION-STATUS.md.",
+      "mergedAt": "2026-11-25T02:06:37Z"
+     },
+     {
+      "number": 878,
+      "title": "docs(rac3): open items after the 2026-11-24 playtest fixes",
+      "author": "Veradictus",
+      "untrustedBody": "Lists what the 2026-11-24 rac3 fixes left open: the Veldin print crash, the Phoenix message box width, misfiled getters in other levels, the synchronous-render hitch, the Solana sequence, the unreproduced blank weapon slot, additive tie blends and water mips.",
+      "mergedAt": "2026-11-25T02:08:23Z"
+     },
+     {
+      "number": 879,
+      "title": "feat(port): compile Vulkan shader variants during the build",
+      "author": "pezzadev",
+      "untrustedBody": "Vulkan currently compiles GLSL variants during startup. This adds `openrac-shader-compiler` to compile shared C++ shader recipes during the build and embed their SPIR-V and reflection in the executable. OpenGL/ES retain their existing runtime compilation, and Vulkan retains GPU-specific pipeline caching.\n\nMissing graphics variants use an embedded magenta/black checkerboard, including development builds. Known vertex variants retain their original geometry and resources; unknown vertices use a procedural fallback, with render graph attachment and draw-state protections. Strict mode rejects missing variants. Custom tool/test shaders and compute can use the optional runtime compiler.\n\nThe build tool supports a native host build for cross compilation and writes a manifest plus a timed summary with counts per shader family. Enhanced graphics with FSR generates 2,337 executable variants in a 107.07 MiB archive. The package is embedded automatically as a build dependency; installed games need",
+      "mergedAt": "2026-11-25T03:24:19Z"
+     },
+     {
+      "number": 880,
+      "title": "chore(import): rac3 decomp merge round (#146-#150)",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3/decomp pin to 55fbd8c6: five community PRs merged (#146 to #150), progress regenerated (PAL 15893 of 16589, NTSC-U 15510 of 16582) and the NTSC-U carry. sources.py check passes; no port table changes needed.",
+      "mergedAt": "2026-11-25T04:12:16Z"
+     },
+     {
+      "number": 881,
+      "title": "chore(import): rac3-decomp bd5ea38f, the duplicate INCLUDE_ASM fix",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 pin to rac3-decomp bd5ea38f: a second func_L01_00389C28 INCLUDE_ASM left by the #147/#150 merges is removed (its rac3-decomp CI failure) and carried to NTSC-U. Regenerates rac3-ntsc's release_names.json, which had not been regenerated since 5eb0ce11.",
+      "mergedAt": "2026-11-25T04:37:42Z"
+     },
+     {
+      "number": 882,
+      "title": "fix(rac3-ntsc): read frontbin's own scene tables on New Game",
+      "author": "llesieur99",
+      "untrustedBody": "On NTSC-U, New Game from frontbin (the front end loaded after Quit Game) never reaches Veldin. The log shows four `call to code address 0x7FA300C0 / 0x27B000D0 / 0x27A500A0 / 0x0C0EFCBE, which no function of the port has (overlay 100)` errors, then the screen stays black. PAL completes the same route.\n\n**Cause.** frontbin's scene switch (PAL `func_003BD030`, NTSC-U `func_003B7B50`, a `match`) reads two tables of frontbin's own data: the rules `D_0037FCB8` and the callbacks `D_0037FBE0` (value, init, step, event, render, finish; 24 bytes a row). rac3-decomp's `config/us/names.tsv` has these two names only as `boot_elf` rows (0x0037FD48, 0x0037FC70). With no frontbin row, `release_rac3.py` gave frontbin's C the boot program's addresses. On PAL both programs keep the tables at the same place. On NTSC-U frontbin's `.text` starts at 0x0037D100, so those addresses are frontbin's code. No rule matched, the default row 8 held instruction words as init/step/event/render (the four \"addresses\" ab",
+      "mergedAt": "2026-11-25T07:43:44Z"
+     },
+     {
+      "number": 883,
+      "title": "fix(rac3): leave multiplayer without freezing on the adaptor's power-off",
+      "author": "llesieur99",
+      "untrustedBody": "EXIT MULTIPLAYER froze the game on PAL and NTSC-U: no frame after the press, the last log line `func_00126D00 has no C in the port yet; it does nothing`.\n\n**Cause.** The multiplayer exit routine (`func_L39_0059D978`) calls the network shutdown (`0x00195338`, NTSC-U `0x00195428`), which switches the network adaptor off with\n\n```c\nif (sceSifSearchModuleByName(\"dev9\") >= 0) {\n    ...\n    while (sceDevctl(\"dev9x:\", 0x4402 /* DDIOC_OFF */, 0, 0, 0, 0) < 0);\n}\n```\n\nThe port's `sceSifSearchModuleByName` wrap (`0x0012C220`) always finds the module, so the loop is entered. `sceDevctl` (`0x0012B610`, the same address on both discs) is translated from its assembly. Its fileio RPC 0x17 reaches the port's `sceSifCallRpc`, which returns at once and writes no reply. The reply word (`0x001C5F40`) stays 0, `sceDevctl` returns -11 and the loop never ends.\n\nlldb on the frozen PAL game: `sceSifCallRpc(ssize 2076, receive 0x1C5F40, rsize 4)` ← `0x0012A170` ← `0x0012B610` ← `0x00195338` ← `L39_0059D978`; th",
+      "mergedAt": "2026-11-25T07:43:49Z"
+     },
+     {
+      "number": 884,
+      "title": "fix(rac3): replace frontbin's MobyProc and draw side as the boot program's",
+      "author": "llesieur99",
+      "untrustedBody": "New Game from frontbin (the front end loaded after Quit Game) stops as the level starts loading, with a fatal `func_003C7E20__frontbin at 003C7F6C reached the scratchpad DMA register 1000D400 in a way the port does not copy (asm.spr_copies)` (NTSC-U: `func_003C28B0__frontbin at 003C29FC`).\n\n**Cause.** frontbin's scene switch draws the level loading screen with its own copies of the boot program's pass:\n- PAL `0x003C3860` → `0x003CB3E0` (MobyProc) → `0x003C3800` → `0x003C35F0` → `0x003CB300` (MobyAnimProc's draw side) → `0x003C7E20`;\n- NTSC-U `0x003BE340` → `0x003C5E70` → `0x003BE2E0` → `0x003BE0D0` → `0x003C5D90` → `0x003C28B0`.\n\nOnly the boot program's copies (`0x003CB798`, `0x003CB6B8`) had host rows; frontbin's are translated from their assembly, and the draw side's jobs reach the scratchpad's DMA. Before #830 (`vu0_assembly_from_retail`) frontbin's flight mobys stayed thousands of units from its camera (RAM at the first MobyProc pass: the ship at (-2590, -766, 3578), its parts at t",
+      "mergedAt": "2026-11-25T07:43:38Z"
+     },
+     {
+      "number": 885,
+      "title": "fix(rac3): func_L01_004AABF0 and func_L01_00443E10 return values, SOURCES.md for bd5ea38f",
+      "author": "llesieur99",
+      "untrustedBody": "Since rac3-decomp bd5ea38f (#880, #881), a disc build of rac3-pal fails in two places.\r\n\r\n**1. hostgen stops with 40 errors of this kind:**\r\n\r\n```\r\nhostgen: error: func_L01_0030C1B8 (translated from its assembly): func_L01_004AABF0: the code reads $v0 after the call at 0030C76C, its signature returns void: give the function its real signature (an \"asm\" \"signatures\" entry) or an entry with the reason in \"asm\" \"signature_allow\"\r\n```\r\n\r\nThe new decomp file `src/levels/shared/L01_004BD618.c` declares `extern void func_L01_004AABF0(s32, s32, s32);`. Its one call there ignores the result. That declaration is now the only one hostgen sees, so the function is given a `void` signature. Its assembly-translated callers (`func_L01_0030C1B8`, `func_L01_00320088`, `func_L01_00344D68`, ...) read `$v0` after the call. The decomp's own `L09_003CAC70` uses the result too (`n = func_L01_004AABF0(8, 4, self)`): with `void` it was generated as `(func_L01_004AABF0(...), (s32)0)`, so `n` was always 0.\r\n\r\n**2",
+      "mergedAt": "2026-11-25T07:43:33Z"
+     },
+     {
+      "number": 886,
+      "title": "feat(rac1): an added planet's own name, picture and caption",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** a mod's planet showed its template's name on the ship's planet page, and Pokitaru's globe and caption on the flight there. Having planets in the mods skipped the title and turned saving off.\n\n**After:** the game starts as the original. The planet page names the added planet, and the template's own row keeps its name. The flight shows the planet's own flight_picture.png and flight_caption.png from its level's textures. Saving is off only while Ratchet is on an added planet.\n\n**How:** the planet texts are swapped by text id in destinations.c. The flight's lump gets the planet's pictures after its end, in the lump's own format, when WadDecompress (host C on every disc) unpacks it (flight_pictures.c). No new wraps.\n\n**Tested:** ship_destination test. PAL in game: Kerwan ship, galactic map, flight to OpenRAC Museum.",
+      "mergedAt": "2026-11-25T08:16:01Z"
+     },
+     {
+      "number": 887,
+      "title": "fix(android): configure the host shader compiler on a runner without X11 or Wayland headers",
+      "author": "Veradictus",
+      "untrustedBody": "The Android launcher job runs the host shader compiler's configure (#879) on a runner without X11 or Wayland headers, and SDL stops there. The compiler opens no window, so the host configure now passes SDL_UNIX_CONSOLE_BUILD on Unix hosts. (The card tests' link error this branch also fixed was fixed on develop meanwhile.)",
+      "mergedAt": "2026-11-26T01:31:15Z"
+     },
+     {
+      "number": 888,
+      "title": "chore(port): the native-port drafts together, played on RAC3 PAL and NTSC-U (reference)",
+      "author": "llesieur99",
+      "untrustedBody": "One branch that holds the five native-port drafts (#774, #779, #783, #789, #790) together with the work that continued each of them. It is merged with develop 35269035a (rac3-decomp 0ed13519), built as one program and played on the RAC3 PAL and NTSC-U discs on Windows.\r\n\r\nIt is opened as a **draft reference**: each draft can land on its own with the commits listed for it below, and this branch shows that they work together. It is not meant to be merged as one PR.\r\n\r\n### What each lot holds here\r\n\r\n**#774 P2: split-screen views on the frame recorder** (draft head `ee7153639`, on the first-parent line)\r\n- `b073d7848` continues it on develop 5d2c1a6b1.\r\n- `cf50caa92`, `ffb2b24c5`, `b15988967`: split-screen worlds only in compatible layouts; recorder panels clipped in their own pixels; decoded pictures non-indexed. `62d825c62` pins the map layout and collision wrapper ABI in a test.\r\n- `86f6575fb` (merged at `60b9a7359`): drops the multiplayer VU0 table develop retired.\r\n- `eef0aec6b`, `be"
+     },
+     {
+      "number": 889,
+      "title": "chore(import): rac3 decomp 0ed13519",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 decomp pin to the merge round (#151, #152, progress, NTSC-U carry) and regenerates the rac3-ntsc release data.",
+      "mergedAt": "2026-11-25T07:51:03Z"
+     },
+     {
+      "number": 890,
+      "title": "docs: coding conventions in docs/, with reuse and design rules and a repeated-code check",
+      "author": "Veradictus",
+      "untrustedBody": "Moves port/docs/CODING_CONVENTIONS.md to docs/CODING_CONVENTIONS.md and points every link at it.\n\nSection 22 becomes Reuse and design: one responsibility per class, interfaces for behaviour that varies, composition before inheritance, one shared type for behaviour the three games share with per-game data from the profile, and merging copies before fixing them.\n\ntools/dup_check.py lists runs of 60 or more tokens repeated in the C and C++ under port/ and sdk/ (tests and generated files excluded). The 1,836 copies found today are its baseline, so only new ones are reported; CI runs it report-only, like cpp_style.",
+      "mergedAt": "2026-11-25T08:16:26Z"
+     },
+     {
+      "number": 891,
+      "title": "fix(rac2): bind flight ship parts to the selected paint",
+      "author": "Veradictus",
+      "untrustedBody": "Carries llesieur99's #788 (their commit, authorship kept) rebased onto develop: the editor moved to extractor/, and the Going Commando export stamp is 21 (develop was at 20).\n\nChecked in a hidden Going Commando run on Linux with paint 9 forced: the flight's wings kept the default red on a brown hull before, and now match the hull.\n\nReplaces #788.",
+      "mergedAt": "2026-11-26T00:59:33Z"
+     },
+     {
+      "number": 892,
+      "title": "fix(rac3): drop func_L01_004C1028's allow entry, rac3-decomp 0ed13519 matched it",
+      "author": "llesieur99",
+      "untrustedBody": "Since rac3-decomp 0ed13519 (#889), a disc build of rac3-pal stops in hostgen:\n\n```\nhostgen: error: hostgen.json \"asm\" \"signature_allow\" allows func_L01_004C1028, whose code no longer disagrees with its signature: remove the entry\n```\n\n**Cause.** 0ed13519 has C for `func_L01_004C1028` (`src/levels/shared/L01_004C1028.c`), so it is no longer translated from its assembly. Its allow entry for the folded-wrapper check is now stale.\n\n**Fix.**\n- The PAL entry goes.\n- Its NTSC-U twin, `func_L01_004BD480`, is still translated from assembly on NTSC-U and still needs the entry: without it NTSC-U hostgen stops on \"reads 2 integer and 2 float argument registers, its signature takes 1 and 0\".\n- `release.json` keeps the NTSC-U entry with the reason \"still from assembly on NTSC-U (PAL has its C now)\", like the six entries before it. `hostgen.json` is regenerated by `release_carry_rac3.py`.\n\n**Checks (on db0f0068d plus this commit, rac3-decomp 0ed13519).**\n- PAL and NTSC-U hostgen with the discs: 0 err",
+      "mergedAt": "2026-11-25T08:53:33Z"
+     },
+     {
+      "number": 893,
+      "title": "ci: fast pull request checks, full checks in the merge queue",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nA pull request ran up to 22 jobs, about 240 runner-minutes. Every PR job built cold: PRs wrote caches only they could read, the repo's 10 GB cache was full, and develop held no `checks` caches at all. Each merge to develop started a full `checks` run (mostly cancelled by the next merge) and six launcher installer builds.\n\n## After\n\n- **Pull request (fast tier):** scope, Repository, Launcher (Linux), Pages, Port / Linux for `common` and the touched games. A carried release (rac2-pal, rac2-ntsc2, rac1-pal1, rac1-jp, rac3-ntsc) only when its own folder changed.\n- **Merge queue (full tier):** the fast tier plus Launcher / Windows, Port / Windows, Enhanced Vulkan, carried releases and iOS, for the group's diff. Nothing lands without every check.\n- **Caches:** PRs and the merge queue only restore. A develop push saves a compiler cache only when it compiled something new, and hostgen output only when a game's inputs changed. develop runs are no longer cancelled.\n- **Enhanced Vulkan",
+      "mergedAt": "2026-11-25T09:28:12Z"
+     },
+     {
+      "number": 894,
+      "title": "perf(shadows): clear and composite the hero shadow only where its volumes reach",
+      "author": "nickyyOO",
+      "untrustedBody": "The hero shadow cleared the stencil and blended its composite over the whole target every frame. On a tiled GPU with a large multisampled target that touches every tile. The clear and the composite now use a scissor around the volumes' screen area (a pixel of margin); the whole target is still used when a volume corner is at or behind the eye.\n\nOPENRAC_SHADOW_SCISSOR_OFF=1 turns it off for comparison.",
+      "mergedAt": "2026-11-25T16:18:01Z"
+     },
+     {
+      "number": 895,
+      "title": "perf(effects): draw quads that take turns with two textures in one draw",
+      "author": "nickyyOO",
+      "untrustedBody": "A field of effect quads that alternates two textures (Blarg Station by the ship: ~1200 quads) was one draw per quad, because each quad changed the texture. Runs of quads that differ only in which of two placed textures they use are now one draw: the second texture sits on unit 2 and a per-vertex byte picks it. Order and blending are unchanged.\n\nOPENRAC_EFFECT_PAIRS_OFF=1 turns it off for comparison.",
+      "mergedAt": "2026-11-25T12:41:58Z"
+     },
+     {
+      "number": 896,
+      "title": "fix(rac3): calls through an address hand on the stack arguments",
+      "author": "Veradictus",
+      "untrustedBody": "Fixes the SIGSEGV on Veldin after a new game's first flight (func_L01_004CDF20 -> func_0011B2E8 -> openrac_guest_vformat).\n\nCause: the in-level message box func_L01_004CDF20 takes eleven integers (two or three past the eighth, on the stack). func_L01_00436150 reaches it through a call copy, a call through an address that handed on only the eight argument registers, so the string arguments a8-a10 were stack leftovers and a %s read 0xFFFFFFC0. Reproduced in a hidden box2 run (new game, intro, Veldin, frame 10136, the 'Progress is saving' box) with gdb on the crash.\n\nFix: a jalr's cast carries four doublewords from 0($sp); a function's thunk reads its arguments past the eighth from the saved guest stack pointer instead of 0; Apple arm64 (stack args packed by size) uses the thunks. The port's %s also prints (null) for an address that is no memory.\n\nTests: tests/guest_format_test.c (vformat), test_retail.CallsThroughRegisters (stack arguments by cast and thunk).",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 897,
+      "title": "fix(rac3): pair more Veldin functions with their real level copies",
+      "author": "Veradictus",
+      "untrustedBody": "Follow-up to #876. Audit of every OPENRAC_LCODE(1, a) in the generated C against the callers' own code (the real target is the one a caller's copy forms at the same instruction as Veldin's): only these cells reached another row's code, and hostgen.json more_places (PAL) and release.json (NTSC-U) now name them.\n\nPAL: func_L01_00412E30 (10, 13, 17, 21, 23, 30, 31, 33, 36), func_L01_0041A198 (6, 14, 16, 32, 40-53), func_L01_004D8820 (23), func_L01_003A6BB0 (2, 5, 10, 11, 14, 22, 34).\nNTSC-U: func_L01_003EE980 (24 levels), func_L01_004026A0 (3, 11, 16, 23), func_L01_004D4B48 (23).\n\nChecked: fresh rac3-pal and rac3-ntsc hostgen runs finish with no errors and the audit finds no wrong cell in either; release_carry_rac3.py --check passes. Getters no LCODE call names are reached through class tables or read private globals and are left alone. The catalogue root fix (copy_groups in rac3-decomp) is not part of this; notes updated.",
+      "mergedAt": "2026-11-25T12:42:28Z"
+     },
+     {
+      "number": 898,
+      "title": "fix(frontend): synchronous rendering keeps the alpha continuous across ticks",
+      "author": "Veradictus",
+      "untrustedBody": "On OpenGL, or Vulkan without the render thread, the pacing ran the scene half a tick behind (lag 0.5), but synchronous rendering cannot draw past the next tick, so the alpha topped out near 0.47 and restarted at 0 at each tick: a half-tick jump every tick. The render-thread path already used no lag (alpha 0 to 1 across the tick). Every path now does, in the shared pacing code (no game branches).",
+      "mergedAt": "2026-11-25T14:38:51Z"
+     },
+     {
+      "number": 899,
+      "title": "fix(rac3): keep the executable's memset out of the misnamed call copies (Phoenix \"Enter ship\" box)",
+      "author": "Veradictus",
+      "untrustedBody": "func_L01_004CDC38 clears its line buffer with the executable's memset (func_0011A264) and measures with the level's func_L01_00412708. call_copies.tsv lists only the measure's jals, and _misnamed_call_copy gave any callee it did not know (the memset) that row, so both clears ran the width measure and the stack buffer kept whatever the last call left there. The Phoenix's \"Enter ship\" box measured 253 units (about 88 expected) and drew enlarged with the text off centre; Florana's stack happened to be clean.\n\nAn executable function is never a misnamed level function now (program.py), with a regression test. Notes entry updated.\n\nChecked in hidden box2 runs on the Phoenix with gdb on the measure: every measure of the prompt string is now 88 (was 120 or 253 with stray bytes after the string), and the captured frame shows the box fitting the text, centred.",
+      "mergedAt": "2026-11-25T16:53:17Z"
+     },
+     {
+      "number": 900,
+      "title": "ci: one version per game on pull requests, leaner develop runs",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nA pull request built every region of each game it touched (a rac1 change: rac1-ntsc and rac1-pal), and the launcher for any change outside `port/` (a decomp patch too). Each develop push built everything (11 parts, Enhanced, Windows) even though the queue had just checked it. A failed build saved no compiler cache. An SDK pull request built on Linux, macOS, Windows and Android.\n\n## After\n\n- **Pull request:** one version of each touched game (rac1-ntsc, rac2-ntsc, rac3-pal, rac4-ntsc), plus a version whose own `port/game/<version>/` folder changed. Other regions and carried releases build in the queue. The repository job still checks every version's tables and parity with no build.\n- **Launcher on a pull request:** only for `launcher/`, files its Rust side reads, `games/*/game.json`, `progress/`, `sdk/` and the build scripts. The rest waits for the queue.\n- **develop push:** the full tier for what the push changed. A nightly run (01:41 UTC) checks everything and refreshes eve",
+      "mergedAt": "2026-11-25T12:40:36Z"
+     },
+     {
+      "number": 901,
+      "title": "feat(launcher): a mod pack gives its mods' settings values",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nA mod pack can now give the mods it includes settings values. Until now a pack version was only `{version, released, requires: [{id, version?}]}`, so installing a pack left every mod at its manifest defaults. Motivating case: an \"R&C1 QoL\" pack (Going Commando features in R&C1) wants `rac1-enhanced-movement` with `camera = \"rac2\"` and `clank = \"rac2\"` (the mod's defaults are `\"enhanced\"`).\n\nThe index shape (one optional field on a pack version's requires item):\n\n```json\n\"requires\": [\n  {\"id\": \"rac1-enhanced-movement\", \"version\": \">=1.0.1\", \"settings\": {\"camera\": \"rac2\", \"clank\": \"rac2\"}}\n]\n```\n\n- **index.rs**: `Require.settings` (key to scalar), absent when empty. Unknown index fields were already ignored, so older launchers read an index with it and leave the settings alone.\n- **resolver.rs**: a planned pack carries its versions' values (`PlannedMod.settings`, by mod id). A mod's own requires never carry any.\n- **index_apply.rs / plugins.rs**: once all of a pack's mods are in",
+      "mergedAt": "2026-11-26T20:30:09Z"
+     },
+     {
+      "number": 902,
+      "title": "feat(rac3): carry the ties' additive blends (ALPHA_1 0x58 and 0x68) to the window",
+      "author": "Veradictus",
+      "untrustedBody": "Follows #869. The extractor reads each tie material's ALPHA_1 and, for 0x58 (Cs Ad + Cd) and 0x68 (Cs FIX + Cd), writes glTF `extras: {\"additive\": factor}` (1.0, or FIX / 0x80) and no MASK. The port's `Material::additive` draws such a material in the static translucent pass, all texels, with ONE, ONE and the effect pass's additive output scaled by the factor (`mesh.frag`, `effect_additive` 2), instead of the normal 0x44 blend.\n\nLevels format 18 -> 19 (extractor/port.py GAME_FORMATS, launcher/actions.json stamps); re-extract the levels.\n\nTests: `gs_alpha_additive`, gltf extras and tie key unit tests in extractor/.\n\nChecked on box1 (hidden, software GL): retail PAL has 14 tie materials at 0x58 and 3 at 0x68, but a full extraction found no tie face that uses one, so PAL looks the same today. To exercise the render path every tie material of Veldin was marked additive in a scratch copy: the ties then add to the frame instead of blending, as expected."
+     },
+     {
+      "number": 903,
+      "title": "feat(renderer): mipmap the effect strips' world-tiled textures (rac3 water surface)",
+      "author": "Veradictus",
+      "untrustedBody": "Follows #868. Effect textures had one mip level, so the plane water's surface texture (tiled across the world) shimmered in the distance.\n\n- `TexturePool::ensure_mipmaps` gives a texture a mip chain, made natively from its first level when its GL texture is next made (not for pack blocks or distance fields).\n- `EffectRenderer::apply` asks for it only when a strip's TEX1 is mipmapped (`Tex1::mipmapped`: a MIPMAP minification filter with MXL above 0) and samples it LINEAR_MIPMAP_LINEAR. The effect quads' and UI's textures never ask, so they stay at one level. The strip key keeps the new bit.\n- rac3's water plane sets that TEX1 on its surface layer only (the reflection keeps one level).\n\nUnit tests in tests/renderer_texture_test.cpp (chain request, Tex1 decoding).",
+      "mergedAt": "2026-11-25T16:18:16Z"
+     },
+     {
+      "number": 904,
+      "title": "ci: manual dev releases through a pull request to master, no game builds on develop",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nPull requests and the merge queue ran hostgen and built the games they touched. Port / Windows, Launcher / Windows and iOS ran in the queue. The launcher's dev build (six installers of up to two hours) ran every three hours from develop.\n\n## After\n\n- **Pull requests to develop, the queue, develop pushes:** the repository checks, the port's shared part and its tests, the launcher and its pages when touched; the queue and develop pushes add the enhanced Vulkan build and tests. No hostgen, no game builds, no Windows, no iOS.\n- **Dev release (by hand):** Actions, \"dev release\", Run workflow. It puts develop on `release/dev` and opens a pull request to master listing what changed (new, fixes, performance, other). That pull request runs everything: hostgen, every game in every version, Windows, iOS. Merge it with \"Create a merge commit\"; the push to master builds the launcher and publishes it on `launcher-dev-develop`, the launcher's Development channel; master's launchers look th"
+     },
+     {
+      "number": 905,
+      "title": "ci: build the games only by hand",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nPull requests and the merge queue ran hostgen and built the games they touched. Port / Windows, Launcher / Windows and iOS ran in the queue. The launcher's dev build (six installers of up to two hours) ran every three hours from develop.\n\n## After\n\n- **Pull requests to develop, the queue, develop pushes:** the repository checks, the port's shared part and its tests, the launcher and its pages when touched; the queue and develop pushes add the enhanced Vulkan build and tests. No hostgen, no game builds, no Windows, no iOS.\n- **Dev release (by hand):** Actions, \"dev release\", Run workflow. It puts develop on `release/dev` and opens a pull request to master listing what changed (new, fixes, performance, other). That pull request runs everything: hostgen, every game in every version, Windows, iOS. Merge it with \"Create a merge commit\"; the push to master builds the launcher and publishes it on `launcher-dev-develop`, the launcher's Development channel; master's launchers look th",
+      "mergedAt": "2026-11-25T13:43:51Z"
+     },
+     {
+      "number": 906,
+      "title": "fix(rac3): add signatures for the map 40-53 head point wraps",
+      "author": "Veradictus",
+      "untrustedBody": "The no-disc hostgen could not see the prototypes of the rac3PlayerHeadPointMap40-53 wraps added in #778. Adds them (float (int)) to rac3-pal's hostgen.json and carries them to NTSC-U.",
+      "mergedAt": "2026-11-25T15:11:06Z"
+     },
+     {
+      "number": 907,
+      "title": "feat(sdk): services between mods and a call once every mod has loaded, interface 1.42",
+      "author": "Promises",
+      "untrustedBody": "## Why\n\nMods can only collide today. When two mods change the same thing, each hooks it, and a mod that wants to cooperate with another has to guess from game state whether that mod is there: Enhanced Movement had to guess whether Going Commando Magneboots was active (https://github.com/kmomoney/rac1-enhanced-movement/pull/1).\n\nA mod can already list the loaded mods (`mod_count`, `mod_entry`, 1.14; C++ `mods()`), but while it loads it sees only the mods loaded before it, and it cannot call another mod's code.\n\nThis adds **services**: a *base mod* owns a contested area and offers a small versioned table of functions; other mods call it instead of hooking the same thing. The first planned user is the Rumble mod (`rumble`), offering `rumble/effects` (a per-tick hold per caller, plus one-shot bursts) so that Thruster Charge's vibration goes through Rumble's mixer and strength setting when Rumble is loaded, and straight to `set_motors` when it is not.\n\n## What\n\n| | C (`openrac_api`) | C++ (",
+      "mergedAt": "2026-11-27T10:18:31Z"
+     },
+     {
+      "number": 908,
+      "title": "fix(port): share overlay picture textures between both overlay layers",
+      "author": "nickyyOO",
+      "untrustedBody": "*Merge after #865*\n---\n\n**Before:** the top overlay and the layer under the HUD each kept their own texture cache, so a mod picture drawn in both layers was uploaded to the GPU twice.\n\n**After:** both layers share one `OverlayTextures` cache, so each picture is uploaded once.\n\n**How:** new `OverlayTextures` class in `overlay_draw.h`. `OverlayDraw` can take a shared one, or keeps its own. `mod_overlay` passes one shared cache to both draws and releases it once. Both draws run on the thread that holds the graphics, one at a time, so the cache needs no lock.\n\n**Tested:** `overlay_draw` (new case: two draws share one cache, and one draw's release leaves it to the other), `overlay_draw_vulkan`, `overlay_images`, `ui_overlay_list`, `mod_loader`; conventions and layering checks. Not run in the game. No SDK change."
+     },
+     {
+      "number": 909,
+      "title": "fix(port): read each game's own moby fields in the debug inspector",
+      "author": "TheBoso",
+      "untrustedBody": "## What\n\nThe debug overlay's moby inspector (and the Mobys list, and the two developer moby logs in `frame.cpp`) read a moby's update function, pvars, rotation and animation block at Ratchet & Clank's offsets for every game. Going Commando and Up Your Arsenal keep them elsewhere, so on those games the inspector showed wrong values.\n\nSeen on Up Your Arsenal (PAL), Veldin, a one-eyed Tyhrranoid (class 5821 = `0x16BD`): `+74 update 0x3e74c280 (no C)`, `+78 pvars 0x0`, `+40 rotation 0.000 0.000 1.000`, an all-zero animation row, and a collision sphere about 1024 times the position's size. Nothing there was a bad moby: `+0x74` held a float (the shadow slab's half thickness), `+0x78` is UYA's glow word (0 = no glow), `+0x40` holds the key and sequence bytes and `+0x50/+0x54` the layer pointers. The real pvars pointer at `+0x68` was never shown.\n\n## Offsets\n\n| | Ratchet & Clank | Going Commando, Up Your Arsenal |\n| --- | --- | --- |\n| update function | `+0x74` | `+0x64` |\n| pvars | `+0x78` | ",
+      "mergedAt": "2026-11-25T19:38:45Z"
+     },
+     {
+      "number": 910,
+      "title": "docs: hand-off state after the 2026-11-25 wrap-up",
+      "author": "Veradictus",
+      "untrustedBody": "Brings docs/HANDOFF.md up to date (state per game, mods, SDK, merge queue and CI rules, open items, open PRs, no-emulation status) and removes the stale tick-boundary hitch bullet from the no-emulation status note (fixed by #898). Draft: to be refreshed once the last PRs merge.",
+      "mergedAt": "2026-11-25T22:41:15Z"
+     },
+     {
+      "number": 911,
+      "title": "ci(enhanced): faster Enhanced Vulkan job",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** \"Enhanced Vulkan: build and tests\" took 25-36 min. The build took 14-22 min, about as long as a cold build, so ccache was not helping. The shader package compiled on one thread (~2.5 min) every run. Tests ran in 5 groups one after another, and shared setup tests ran twice.\n\n**After:**\n- ccache: CCACHE_DIR, size and compression are set in the job environment, so compiles always use the restored folder. The save step prints hits, misses and the restored key as a notice on the run page.\n- The shader compiler uses every core. Each unique program compiles once, and results are applied in recipe order, so the package is byte-identical to a one-thread run. It also deletes cache entries it did not use.\n- The shader compiler cache (`generated/shader_package/.cache`) is kept between runs. Only pushes write it, and only when it changed.\n- All enhanced tests run in one `ctest -j4` call. Required tests are still checked.\n\n**Tested (4-core container, same CMake flags):**\n- Build with war",
+      "mergedAt": "2026-11-25T18:30:02Z"
+     },
+     {
+      "number": 912,
+      "title": "feat(sdk): Going Commando's follow camera stick read as a hook point",
+      "author": "Wasabules",
+      "untrustedBody": "**Before:** a mod could not move Going Commando's follow camera: the camera eases each tick\ntowards goals the game sets again that same tick, and no hook point runs between the two.\n\n**After:** `rac2.camera.follow.read_stick` (`FollowCamera_ReadStick`, `void(u32 camera, u32 turn,\nu32 tilt)`), on the three discs. It is the follow camera's read of the right stick: by then the\ntick's goals for the eye's distance and height are set (the camera's data +0x1A0, +0x1AC), and\nafter it the camera eases towards them and builds its view. A mod that calls the original, then\nwrites them, moves the camera that tick. SDK 1.40.1.\n\nIt is what the built-in keyboard and mouse used for the camera distance and the aim over the\nshoulder, which #874 moves to a mod (OpenRAC/openrac-mods#348).\n\n**How:**\n- A `hook` row in `rac2-ntsc/libraries.tsv` (and in the PAL and v2.00 copies) on\n  `func_L00_00424F98`, which the port already wraps (`camera_latch.c`: the late camera latch and\n  the built-in mouse's turn). The",
+      "mergedAt": "2026-11-26T13:38:29Z"
+     },
+     {
+      "number": 913,
+      "title": "docs: call the level editor OpenRAC Editor",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** README, docs, extractor comments and help texts called the level editor \"Godot\". The by-hand steps in docs/DEVELOPING.md used `extract.py godot` and a plain `godot` binary, which no longer exist here.\n\n**After:** they say OpenRAC Editor and link https://github.com/OpenRAC/OpenRAC-Editor where a link fits. DEVELOPING.md uses `openrac_editor.py projects` / `pack` and `openrac-editor.x86_64`. The Mods page shows `openrac_editor.py projects` (the editor's own name; `godot` is an alias).\n\n**Left as Godot on purpose:**\n- `project.godot`, `.godot/`, `assets/godot` paths, the `\"godot\"` export kind, `godot_scales`, `GAME_TO_GODOT`, and the editor's `openrac/tools/godot.py` file name: real identifiers and file names.\n- THIRD_PARTY_NOTICES.md and port/enhanced/fsr3/README.md: FSR's own Godot integration, a third-party notice.\n- launcher/release-notes/: past release notes.\n\n**Tested:** extractor unit tests (91, pass), launcher `yarn verify` (pass). Rust code not touched.",
+      "mergedAt": "2026-11-25T18:31:05Z"
+     },
+     {
+      "number": 914,
+      "title": "chore(release): dev build 2026-11-25",
+      "author": "github-actions[bot]",
+      "untrustedBody": "Develop at a20472b0f: 262 changes since master.\n\n## New\n\n- feat(rac3): split-screen views and the game's 2D screen on the frame recorder; movies on it (#774)\n- feat(renderer): mipmap the effect strips' world-tiled textures (rac3 water surface) (#903)\n- feat(rac2): expose story hooks and scoped gameplay queries (#827)\n- feat(sdk): the level's play tick and the freeze mode's tick and picture as rac1 hook points (#863)\n- feat(audio): continue P11 native sound API and float mixer (#815)\n- feat(rac1): an added planet's own name, picture and caption (#886)\n- feat(port): name keys as the player's keyboard layout prints them (#873)\n- feat(port): compile Vulkan shader variants during the build (#879)\n- feat(rac2): mod API for ride mods (hero pose, collision, held item, HUD text) (#864)\n- feat(sdk): paint that draws a moby's effects in its colour, interface 1.39 (#828)\n- feat(sdk): an accent colour for the paint material, interface 1.38 (#826)\n- feat(lighting): add cloud shadows and Early Lit ca"
+     },
+     {
+      "number": 915,
+      "title": "fix(ci): a disabled ios workflow does not fail the dev release",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nThe dev release failed at its last step when the ios workflow is disabled: `gh workflow run ios.yml` returns HTTP 422. The pull request and the checks run were already made.\n\n## After\n\nIt warns and finishes. The pull request then has no iOS checks.\n\n## Tested\n\nactionlint: clean.",
+      "mergedAt": "2026-11-25T19:10:41Z"
+     },
+     {
+      "number": 916,
+      "title": "ci: the dev release builds everything on its pull request, merging it publishes that build",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n\nThe dev release's pull request to master conflicted (master's release version bumps were never merged back into develop). It started iOS, which is disabled, so the job failed. The installers were built only after the merge, on the push to master, which also ran every check again.\n\n## After\n\n- `release/dev` is develop with master merged in by `git merge -s ours`: the pull request never conflicts and its merge is exactly develop's tree.\n- The pull request builds everything: `checks` (hostgen, every game and version, Windows) and `launcher` (every system's installers, kept as artifacts). No iOS.\n- Merging it publishes those same installers on `launcher-dev-develop` at once. Nothing is built again. A master push with no green `launcher` run of `release/dev` at its second parent fails with an error.\n- A push to master runs only the repository checks.\n\n## Tested\n\n- actionlint: clean. `test_ci_scope`, `test_ci_cache`: pass.\n- Simulated on the real branches: develop with master merg",
+      "mergedAt": "2026-11-25T20:26:37Z"
+     },
+     {
+      "number": 917,
+      "title": "fix(rac3): file the level copies of tiny functions by their call sites (rac3-decomp catalogue fix)",
+      "author": "Veradictus",
+      "untrustedBody": "rac3-decomp's catalogue filed a level's copies of identical tiny getters, setters and wrappers one row along in many levels. The root fix is in rac3-decomp (7453660c, 0bf00a6a, carried to NTSC-U in 06a01a8b): copy_groups() now files copies by the callers' call sites.\n\n- pin moved to 06a01a8b (also takes the merge round #153, #154, #155)\n- call_copies.tsv and variant_callees.tsv regenerated (PAL, NTSC-U); split_places.tsv rows rekeyed to the new rows\n- the class type getter splits and the large more_places entries are gone; only the copies the catalogue holds as their own rows keep a more_places entry\n- docs note updated, stray merge markers removed\n\nVerified: rac3-pal hostgen with the disc (box1, --jobs 6) and rac3-ntsc (box2, --jobs 12), 0 errors; the callers' call-site audit finds no wrong cell outside the multiplayer maps' unchanged func_L39_ rows.",
+      "mergedAt": "2026-11-25T21:34:40Z"
+     },
+     {
+      "number": 918,
+      "title": "feat(rac2): expose Moby_BoldanClock_Update and Moby_ItemRewardTrigger_Update hooks",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "This PR adds two Going Commando hook points, both `void(u32)` (the moby). It now also holds the hook point from #1008, which is closed in favour of this one.\n\n| Hook point | Name | USA v1.01 | PAL SCES_516.07 | USA v2.00 |\n| --- | --- | --- | --- | --- |\n| `rac2.moby.boldan_clock.update` | `Moby_BoldanClock_Update` | `func_L13_004067F8` | `func_L13_0040B090` | `func_L13_00407D60` |\n| `rac2.moby.item_reward_trigger.update` | `Moby_ItemRewardTrigger_Update` | `func_003334B0` | `func_00335118` | `func_003342A8` |\n\nWith no mod taking either hook, the original function runs.\n\n### `rac2.moby.boldan_clock.update`\n\nThis is Boldan's clock tower update (`UpdateBoldanClock`, rac2-decomp `src/levels/13_boldan/L13_004067F8-g8.c`).\n\n- **What it does:** it sets the tower's hands from the console's clock. Once a second of its own time, it shows the Nanotech Upgrade (the moby at its pvars `+0x28`, class `0x11C4`) on an even hour of the twelve-hour dial and hides it on an odd one.\n- **What it's for:** ["
+     },
+     {
+      "number": 919,
+      "title": "chore(release): dev build 2026-11-25",
+      "author": "github-actions[bot]",
+      "untrustedBody": "Develop at e98a069a7: 272 changes since master.\n\n## New\n\n- feat(port): rac1 and rac2 hand-off on the frame recorder (R1, draft) (#779)\n- feat(rac3): split-screen views and the game's 2D screen on the frame recorder; movies on it (#774)\n- feat(renderer): mipmap the effect strips' world-tiled textures (rac3 water surface) (#903)\n- feat(rac2): expose story hooks and scoped gameplay queries (#827)\n- feat(sdk): the level's play tick and the freeze mode's tick and picture as rac1 hook points (#863)\n- feat(audio): continue P11 native sound API and float mixer (#815)\n- feat(rac1): an added planet's own name, picture and caption (#886)\n- feat(port): name keys as the player's keyboard layout prints them (#873)\n- feat(port): compile Vulkan shader variants during the build (#879)\n- feat(rac2): mod API for ride mods (hero pose, collision, held item, HUD text) (#864)\n- feat(sdk): paint that draws a moby's effects in its colour, interface 1.39 (#828)\n- feat(sdk): an accent colour for the paint materi",
+      "mergedAt": "2026-11-26T05:14:32Z"
+     },
+     {
+      "number": 920,
+      "title": "ci: check line formatting on develop only, not on the dev release to master",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the dev release pull request (release/dev to master) ran the line format check against master. It flagged every line develop changed since the last release, also lines that were already merged on develop.\n\nAfter: a pull request or push to master runs only the every-file convention rules. Line formatting is checked on develop's pull requests and the merge queue, as before.\n\nHow: the Port conventions step skips --since when the target is master.\n\nTested: the every-file rules pass on release/dev (0 to fix). tools CI tests pass. The workflow itself runs only on GitHub.",
+      "mergedAt": "2026-11-25T22:37:48Z"
+     },
+     {
+      "number": 921,
+      "title": "chore(import): rac3-decomp 7a8149b8",
+      "author": "Veradictus",
+      "untrustedBody": "Moves the rac3 pin to rac3-decomp 7a8149b8: TheBoso's #156 (14 shared level 1 functions) and the NTSC-U carry (15,590 of 16,582). Regenerates docs/SOURCES.md and rac3-ntsc's release_names.json. This couldn't go into #917 while it sat in the merge queue.",
+      "mergedAt": "2026-11-25T23:46:04Z"
+     },
+     {
+      "number": 922,
+      "title": "feat(rac3): wide rooms' match end, results past 8 players, joiner name fix",
+      "author": "Veradictus",
+      "untrustedBody": "Continues #781. Wraps each map's end routine to fill the results for slots 8-23 (winner over every slot), sends slots 8+ of the channel 5 end message as a new relay kind (RELAY_MATCH_END_WIDE), loops the native staging and scoreboard to the room's width, names a joiner that has no net name, and logs the slots' state with the net log. NTSC-U carry rerun (widening stays off). Built and run hidden on box1/box2 (10-player rooms fill and agree on all 10 slots); a match from a room of more than 8 could not be started: READY does not hold with 3+ joiners (also at 8) and slots 8+ send no READY. Findings and next steps in docs/handoff/notes/rac3-mp-wide-rooms.md section 6.",
+      "mergedAt": "2026-11-26T03:32:50Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "llesieur99",
+    "nickyyOO",
+    "pezzadev",
+    "Promises",
+    "SavedbyBlood9",
+    "TheBoso",
+    "Veradictus",
+    "Wasabules"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 473,
+      "title": "[Going Commando NTSC 2.00] SteamOS Playthrough Feedback – Bugs, Widescreen Issues and Crash Report - 25/11/2026",
+      "author": "kwfrrb562c-boop"
+     }
+    ],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "134902568ab2093b849e72cbea4bbfb857b38d4a",
+       "title": "feat(levels): match 20 functions",
+       "author": "Lynder063",
+       "date": "2026-11-25T22:14:23Z"
+      },
+      {
+       "sha": "7a8149b89e1a9eca5e6b831851a75bca6dab015e",
+       "title": "chore(us): carry the level 1 matches to NTSC-U; 15590 of 16582 functions",
+       "author": "Veradictus",
+       "date": "2026-11-25T20:09:02Z"
+      },
+      {
+       "sha": "03fc04bccc51d3c4f42177fe2bf18a031846cfe7",
+       "title": "chore(progress): 15580 of 16582 functions (us), pal report refresh",
+       "author": "Veradictus",
+       "date": "2026-11-25T19:37:53Z"
+      },
+      {
+       "sha": "9b932e8832266bb46378c12bb11f2f21f0bf4abb",
+       "title": "feat(levels): match 14 functions in the shared level 1 files (#156)",
+       "author": "TheBoso",
+       "date": "2026-11-25T19:36:24Z"
+      },
+      {
+       "sha": "8fd1f5b39f6af10e8b0c1a2efc2e90684948eb8c",
+       "title": "feat(levels): match 20 functions",
+       "author": "Lynder063",
+       "date": "2026-11-25T19:20:57Z"
+      },
+      {
+       "sha": "ea09f420f7601ff6edc5c40f91bc9de07a9b98ee",
+       "title": "fix(us): check L01_0037C798.c on NTSC-U and list func_L01_0037DC70 as an exception",
+       "author": "Veradictus",
+       "date": "2026-11-25T18:25:49Z"
+      },
+      {
+       "sha": "06a01a8b99438fcfd8edbf6e8186688e12c49ec2",
+       "title": "chore(us): carry the catalogue fix and the merged PRs to NTSC-U; 15580 of 16582 functions",
+       "author": "Veradictus",
+       "date": "2026-11-25T17:46:57Z"
+      },
+      {
+       "sha": "0bf00a6a369e25cd24ad711d34c5fd4a3ef577f3",
+       "title": "fix(levels): leave the multiplayer menu's callers out of the call-site matching",
+       "author": "Veradictus",
+       "date": "2026-11-25T17:22:28Z"
+      },
+      {
+       "sha": "154d2292d4d3697a3100f62b205bc5b25c788770",
+       "title": "chore(progress): 16033 of 16589 functions",
+       "author": "Veradictus",
+       "date": "2026-11-25T17:04:23Z"
+      },
+      {
+       "sha": "180653751fca4898eb1212f83c15490bfacf7eff",
+       "title": "feat(us): match 22 native NTSC-U functions (#153)",
+       "author": "GianniGr",
+       "date": "2026-11-25T17:03:21Z"
+      },
+      {
+       "sha": "cb1d38c00fb7d8a050575781c975164fe06c8ac4",
+       "title": "feat(levels): match 13 functions in levels 1, 2, 4, 5 and 10 (L01_00302118 to L10_003580D8) (#155)",
+       "author": "TheBoso",
+       "date": "2026-11-25T17:03:05Z"
+      },
+      {
+       "sha": "39bcf641701d47422c63fc34909c23bd69348ea8",
+       "title": "docs(names): name 52 campaign functions from the PAL campaign research notes (#154)",
+       "author": "TheBoso",
+       "date": "2026-11-25T17:03:00Z"
+      },
+      {
+       "sha": "7453660cba84999e6138f211a3b957bd3816ab53",
+       "title": "fix(levels): file each level's copies by their call sites",
+       "author": "Veradictus",
+       "date": "2026-11-25T16:53:25Z"
+      },
+      {
+       "sha": "dab8d0a2be4c438d84d0d09f73ded5612279e2e6",
+       "title": "feat(levels): match 20 functions",
+       "author": "Lynder063",
+       "date": "2026-11-25T13:35:48Z"
+      },
+      {
+       "sha": "b12e2a81f06cd9fa962c659884dccc56831210e7",
+       "title": "feat(levels): match 20 functions",
+       "author": "Lynder063",
+       "date": "2026-11-25T12:34:26Z"
+      },
+      {
+       "sha": "90415e67cfe6f7cda547dee74ff7ad0d517eff59",
+       "title": "feat(levels): match 20 functions",
+       "author": "Lynder063",
+       "date": "2026-11-25T09:13:52Z"
+      },
+      {
+       "sha": "e4fcfa607d3a0eb859e8543436f61d93381086b8",
+       "title": "feat(levels): match 20 functions",
+       "author": "Lynder063",
+       "date": "2026-11-25T08:36:40Z"
+      },
+      {
+       "sha": "9ec7adef745e93867dac558dc9dec903f44b6974",
+       "title": "feat(levels): match 20 functions",
+       "author": "Lynder063",
+       "date": "2026-11-25T08:04:50Z"
+      },
+      {
+       "sha": "0ed135192c8bb6c5acaaf57319d581fa5185f4fb",
+       "title": "chore(us): carry the merged PRs to NTSC-U; 15517 of 16582 functions",
+       "author": "Veradictus",
+       "date": "2026-11-25T07:50:24Z"
+      },
+      {
+       "sha": "0404476b7eaba7ac7170924481d52e05afe34ad7",
+       "title": "chore(progress): 15920 of 16589 functions",
+       "author": "Veradictus",
+       "date": "2026-11-25T07:29:09Z"
+      },
+      {
+       "sha": "1f692729ab08d955eb80774e1c827c7f1c6ffbee",
+       "title": "Match func_00393930, mark func_0038DBA0 and func_003981AC; final near-miss notes (#151)",
+       "author": "Promises",
+       "date": "2026-11-25T07:27:45Z"
+      },
+      {
+       "sha": "b00bcfa8c60b5ad94b29434e7f640d9b1721771c",
+       "title": "feat(levels): match 26 functions in shared level code (#152)",
+       "author": "TheBoso",
+       "date": "2026-11-25T07:27:07Z"
+      },
+      {
+       "sha": "bd5ea38f75f442fe510a27b1c262cb66776e2aa2",
+       "title": "chore(us): carry the duplicate INCLUDE_ASM fix to NTSC-U",
+       "author": "Veradictus",
+       "date": "2026-11-25T04:36:51Z"
+      },
+      {
+       "sha": "d6a8313e64bf231ec7b88bbbf6969062fa3d518e",
+       "title": "fix(levels): drop a second func_L01_00389C28 INCLUDE_ASM left by the #147 and #150 merges",
+       "author": "Veradictus",
+       "date": "2026-11-25T04:15:05Z"
+      },
+      {
+       "sha": "55fbd8c61d40fbb2059c936a52a2128a1a9ba4e6",
+       "title": "chore(us): carry the merged PRs to NTSC-U; 15510 of 16582 functions",
+       "author": "Veradictus",
+       "date": "2026-11-25T04:11:09Z"
+      },
+      {
+       "sha": "2dc3200c4b9361097a0ab52494f09c65e4e02504",
+       "title": "fix(levels): give func_L01_0042D3A8 its own declarations of D_001A1ED0 and func_0012CCC8 after the merge",
+       "author": "Veradictus",
+       "date": "2026-11-25T03:48:55Z"
+      },
+      {
+       "sha": "3efdb94ba93cb91b1eabab69f20b231997fd84bb",
+       "title": "chore(progress): 15893 of 16589 functions",
+       "author": "Veradictus",
+       "date": "2026-11-25T03:18:44Z"
+      },
+      {
+       "sha": "401df1df50a50d493f442404b260f4780095ea8d",
+       "title": "feat(levels): match 19 functions in levels 1, 2, 4 and 10 (#146)",
+       "author": "Bozo",
+       "date": "2026-11-25T03:17:35Z"
+      },
+      {
+       "sha": "fdabd9cb6ad0f0a7b1c086a8a7f7078fa3a159f0",
+       "title": "feat(levels): match 38 more shared level functions open-rac-engine names (#147)",
+       "author": "manstie",
+       "date": "2026-11-25T03:08:40Z"
+      },
+      {
+       "sha": "d9e1b1cfe00ce96b678d2992b201b6481e6f4269",
+       "title": "feat(frontbin): match func_003EF7F8 and func_003EFBB0 with split addresses (#148)",
+       "author": "Promises",
+       "date": "2026-11-25T03:01:00Z"
+      },
+      {
+       "sha": "51a93a7b276ebd4391a8a3b38edda5f43e2254f9",
+       "title": "feat(decomp): match 19 PAL and NTSC-U functions (#149)",
+       "author": "GianniGr",
+       "date": "2026-11-25T03:00:48Z"
+      },
+      {
+       "sha": "766119d5320bda0324c73737e8c8bd154ca34b9b",
+       "title": "feat(levels): match 20 shared level 1 and level 7 functions (#150)",
+       "author": "cadelass",
+       "date": "2026-11-25T03:00:38Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 32,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 152,
+      "title": "feat(levels): match 26 functions in shared level code",
+      "author": "TheBoso",
+      "untrustedBody": "## Functions\r\n\r\n26 functions, all plain C, in 2 commits (16 and 10). Every one is byte-exact at every place it has in the 49 PAL levels. Near-miss drafts and big functions finished by Claude and Codex workers (rounds 25 to 27).\r\n\r\n**Commit 1 (16 functions)**\r\n\r\n- `func_L01_0030DC38`\r\n- `func_L01_0030EAE8`\r\n- `func_L01_0032FC70`\r\n- `func_L01_00336D90`\r\n- `func_L01_0039FBD0`\r\n- `func_L01_00430118`\r\n- `func_L01_00467B20`\r\n- `func_L01_0046D5A8`\r\n- `func_L01_0046FE60`\r\n- `func_L01_00471748`\r\n- `func_L01_00495A98`\r\n- `func_L01_004ACF48`\r\n- `func_L01_004C1028`\r\n- `func_L01_00513FD8`\r\n- `func_L02_0034CB58`\r\n- `func_L02_0034F958`\r\n\r\n**Commit 2 (10 functions, with the improved drafts of round 27)**\r\n\r\n- `func_L01_002FEA20`\r\n- `func_L01_0032CB38`\r\n- `func_L01_00361690`\r\n- `func_L01_0038D5C0`\r\n- `func_L01_0038DF00`\r\n- `func_L01_003EC1A0`\r\n- `func_L01_00451A68`\r\n- `func_L01_0048C4A0`\r\n- `func_L03_003B2158`\r\n- `func_L19_0033ECB8`\r\n\r\n## Checks\r\n\r\nRun in Ubuntu with the real toolchain. The first half ",
+      "mergedAt": "2026-11-25T07:27:08Z"
+     },
+     {
+      "number": 154,
+      "title": "docs(names): name 52 campaign functions from the PAL campaign research notes",
+      "author": "TheBoso",
+      "untrustedBody": "Readable names for 52 campaign functions (51 descriptive, 1 candidate) from this project's own notes on the PAL campaign: live tests in the running game (PCSX2) and reads of its code. Names only: no source, struct or build file changes.\n\n## What is named\n\n- **Engine (11):** hit records (`damage_queue_get`, `damage_info_fill_unpushed`, `ball_damage_pushed_at_joint`), the enemies' targeting and the Infector's infection (`enemy_infection_update`, `enemy_find_target_in_zone`, `enemy_target_in_range`, `moby_target_info`), mobys (`moby_update_chain`, `moby_attach_to_joint`, `moby_class_change`, `moby_state_table_run`).\n- **The hero's body switch (3):** `hero_restore_character`, `hero_guise_spawn`, `hero_guise_anim_remap`.\n- **Campaign enemies (38):** update, perception, fire and shot-spawn functions of the One-, Two-, Three- and Four-Eyed, Mecha and Saucer Tyhrranoids, the Galactic Ranger, the Battledrone, Ninjabot, Sharpshooter, Soldier Bot, Scoutbot, Machine Gun Enemy, Megabot, Obani Troop",
+      "mergedAt": "2026-11-25T17:03:00Z"
+     },
+     {
+      "number": 155,
+      "title": "feat(levels): match 13 functions in shared level code",
+      "author": "TheBoso",
+      "untrustedBody": "## Functions\n\n13 functions, all plain C, in one commit. Every one is byte-exact at every place it has in the 49 PAL levels. Big near-miss functions finished by Claude workers (round 28: several 4 to 6 KB functions through repeated looks, each finished by one Opus escalation).\n\n- `func_L01_00302118` (4364 B; file cut into `L01_00302118.c` + tail, S-mode, divs row; 6-entry `switch`)\n- `func_L01_00377C38` (5932 B; cut into `L01_00377C38.c` with `-mvu0-use-vf0-vf2 @ps2as` + tail; 6-entry `switch`)\n- `func_L02_003A0EE8` (5176 B; `-mvu0-use-vf0-vf2` on its file's line; 5-entry `switch`)\n- `func_L05_003C4F88` (4340 B; `switch`)\n- `func_L01_004C1838` (cut into `L01_004C1838.c` with `@ps2as` + tail; 5-entry `switch`)\n- `func_L10_003580D8` (`-mvu0-use-vf0-vf2` on its file's line, divs row; 6-entry `switch`)\n- `func_L01_003E25B8` (cut into `L01_003E25B8.c` with `-fno-gcse` + tail, divs row)\n- `func_L01_0044A030` (cut into `L01_0044A030.c`, `sq_ra_funcs` row; the `LINKER_REMNANT` line is kept)\n- `",
+      "mergedAt": "2026-11-25T17:03:05Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 151,
+      "title": "Match func_00393930, mark func_0038DBA0 and func_003981AC; final near-miss notes",
+      "author": "Promises",
+      "untrustedBody": "One more front-end function, two markings, and the final state of the near misses in the files I claimed in #3. With this pull request I'm finishing my claim: the files are released in #3 once it merges.\n\n## Functions\n\n**C**\n- frontbin `func_00393930` (96938573, 3ed7d39a), 448 bytes, in `src/frontbin/393808.c`. 96938573 gives the file `@ps2as` on its own (Notes 1).\n\n**Markings**\n- frontbin `func_0038DBA0` → `ASM_FUNC` (41d2f78c), with the evidence in the commit body (Notes 2). Flavius's draft stays, as a study aid (5feaf908).\n- boot_elf `func_003981AC` → `LINKER_REMNANT` (fa1ee928): one alignment `nop` after a remnant, between the inventory's entries.\n\n**Near misses**: final drafts and README rows for the functions in my claimed files that still differ, each with `tools/check.py`'s count:\n\n| function | differences | commits |\n|---|---|---|\n| `func_L04_00355740` | 2 | 8e51b0f7 |\n| `func_L04_004FCAF0` | 2 | 30c163e5 |\n| `func_L04_00325C08` | 3 (was 381) | b9a1f2fd, 5d958853 |\n| `func_L05"
+     },
+     {
+      "number": 152,
+      "title": "feat(levels): match 26 functions in shared level code",
+      "author": "TheBoso",
+      "untrustedBody": "## Functions\r\n\r\n26 functions, all plain C, in 2 commits (16 and 10). Every one is byte-exact at every place it has in the 49 PAL levels. Near-miss drafts and big functions finished by Claude and Codex workers (rounds 25 to 27).\r\n\r\n**Commit 1 (16 functions)**\r\n\r\n- `func_L01_0030DC38`\r\n- `func_L01_0030EAE8`\r\n- `func_L01_0032FC70`\r\n- `func_L01_00336D90`\r\n- `func_L01_0039FBD0`\r\n- `func_L01_00430118`\r\n- `func_L01_00467B20`\r\n- `func_L01_0046D5A8`\r\n- `func_L01_0046FE60`\r\n- `func_L01_00471748`\r\n- `func_L01_00495A98`\r\n- `func_L01_004ACF48`\r\n- `func_L01_004C1028`\r\n- `func_L01_00513FD8`\r\n- `func_L02_0034CB58`\r\n- `func_L02_0034F958`\r\n\r\n**Commit 2 (10 functions, with the improved drafts of round 27)**\r\n\r\n- `func_L01_002FEA20`\r\n- `func_L01_0032CB38`\r\n- `func_L01_00361690`\r\n- `func_L01_0038D5C0`\r\n- `func_L01_0038DF00`\r\n- `func_L01_003EC1A0`\r\n- `func_L01_00451A68`\r\n- `func_L01_0048C4A0`\r\n- `func_L03_003B2158`\r\n- `func_L19_0033ECB8`\r\n\r\n## Checks\r\n\r\nRun in Ubuntu with the real toolchain. The first half ",
+      "mergedAt": "2026-11-25T07:27:08Z"
+     },
+     {
+      "number": 153,
+      "title": "feat(us): match 22 native NTSC-U functions",
+      "author": "GianniGr",
+      "untrustedBody": "## Summary\n\nMatch 22 native NTSC-U functions at 37 retail placements. No PAL source changes. The frontbin and boot copies of one routine are two separately verified placements; the progress report may count them as one.\n\n### Matches\n\n| Target | Native catalogue functions |\n| --- | --- |\n| NTSC-U frontbin | `func_0038B1E8`, `func_003BC218` |\n| NTSC-U boot | `func_003C19D8` |\n| Levels 06 and 14 | `func_L06_00351DA0`, `func_L06_003582D8` |\n| Level 07 | `func_L07_0030FC78`, `func_L07_00350F58`, `func_L07_003A7110`, `func_L07_003AE498`, `func_L07_003B1010`, `func_L07_003B36E0`, `func_L07_003B5C58`, `func_L07_003BDB38`, `func_L07_003CA8B0`, `func_L07_003CB0D8`, `func_L07_003CB450`, `func_L07_003DA448` |\n| Levels 07 and 16 | `func_L07_00350588` |\n| Levels 08 and 27 | `func_L08_004CDA88` |\n| Level 20 | `func_L20_003F27E0` |\n| Level 36 | `func_L36_0031D218` |\n| Levels 40–45 and 50–55 | `func_L40_0042C490` |\n\nThese sources retain NTSC-U timing, constants, and data references rather than changing"
+     },
+     {
+      "number": 154,
+      "title": "docs(names): name 52 campaign functions from the PAL campaign research notes",
+      "author": "TheBoso",
+      "untrustedBody": "Readable names for 52 campaign functions (51 descriptive, 1 candidate) from this project's own notes on the PAL campaign: live tests in the running game (PCSX2) and reads of its code. Names only: no source, struct or build file changes.\n\n## What is named\n\n- **Engine (11):** hit records (`damage_queue_get`, `damage_info_fill_unpushed`, `ball_damage_pushed_at_joint`), the enemies' targeting and the Infector's infection (`enemy_infection_update`, `enemy_find_target_in_zone`, `enemy_target_in_range`, `moby_target_info`), mobys (`moby_update_chain`, `moby_attach_to_joint`, `moby_class_change`, `moby_state_table_run`).\n- **The hero's body switch (3):** `hero_restore_character`, `hero_guise_spawn`, `hero_guise_anim_remap`.\n- **Campaign enemies (38):** update, perception, fire and shot-spawn functions of the One-, Two-, Three- and Four-Eyed, Mecha and Saucer Tyhrranoids, the Galactic Ranger, the Battledrone, Ninjabot, Sharpshooter, Soldier Bot, Scoutbot, Machine Gun Enemy, Megabot, Obani Troop",
+      "mergedAt": "2026-11-25T17:03:00Z"
+     },
+     {
+      "number": 155,
+      "title": "feat(levels): match 13 functions in shared level code",
+      "author": "TheBoso",
+      "untrustedBody": "## Functions\n\n13 functions, all plain C, in one commit. Every one is byte-exact at every place it has in the 49 PAL levels. Big near-miss functions finished by Claude workers (round 28: several 4 to 6 KB functions through repeated looks, each finished by one Opus escalation).\n\n- `func_L01_00302118` (4364 B; file cut into `L01_00302118.c` + tail, S-mode, divs row; 6-entry `switch`)\n- `func_L01_00377C38` (5932 B; cut into `L01_00377C38.c` with `-mvu0-use-vf0-vf2 @ps2as` + tail; 6-entry `switch`)\n- `func_L02_003A0EE8` (5176 B; `-mvu0-use-vf0-vf2` on its file's line; 5-entry `switch`)\n- `func_L05_003C4F88` (4340 B; `switch`)\n- `func_L01_004C1838` (cut into `L01_004C1838.c` with `@ps2as` + tail; 5-entry `switch`)\n- `func_L10_003580D8` (`-mvu0-use-vf0-vf2` on its file's line, divs row; 6-entry `switch`)\n- `func_L01_003E25B8` (cut into `L01_003E25B8.c` with `-fno-gcse` + tail, divs row)\n- `func_L01_0044A030` (cut into `L01_0044A030.c`, `sq_ra_funcs` row; the `LINKER_REMNANT` line is kept)\n- `",
+      "mergedAt": "2026-11-25T17:03:05Z"
+     },
+     {
+      "number": 156,
+      "title": "feat(levels): match 14 functions in the shared level 1 files",
+      "author": "TheBoso",
+      "untrustedBody": "## Functions\n\n14 functions, all plain C, in one commit. Every one is byte-exact at every place it has in the 49 PAL levels. Near-miss drafts and big functions finished by Claude workers (round 29: Sonnet looks brought the drafts down to a handful of diffs, one Opus look finished each).\n\n- `func_L01_00358B00` (4872 B), `func_L01_00356C98` (4568 B), `func_L01_00344D68` (3740 B, a `switch` that compiles to compares), `func_L01_003E6120` (3200 B)\n- `func_L01_00310DB8` (new file `L01_00310DB8.c`, `-mvu0-use-vf0-vf2 @ps2as`)\n- `func_L01_0037C3C8` (cut: `L01_0037C3C8.c` + tail `L01_0037C6E8.c`)\n- `func_L01_004BD170` (cut: `L01_004BD170.c` with `@ps2as` + tail `L01_004BD4A8.c`)\n- `func_L01_0033B530` (cut: `L01_0033B530.c` + tail `L01_0033B7C0.c`)\n- `func_L01_003E8360` (a port of the level 39 function), `func_L01_00392328`, `func_L01_00393EF8`, `func_L01_00437B68`, `func_L01_0049AC88`, `func_L01_0035E010`\n\n## Checks\n\nRun in Ubuntu with the real toolchain on this branch's tree (master `dab8d0a2`"
+     },
+     {
+      "number": 157,
+      "title": "fix(levels): pass the moby to func_00382348 in func_L01_004CB128",
+      "author": "TheBoso",
+      "untrustedBody": "Fixes a crash in the native port (OpenRAC). It happened in level 4 at frame 52737: a read at 0xBF68E18F inside `func_L01_004CB128` (`target_mark_draw`).\n\n## Cause\n`func_L01_004CB128` declared `func_00382348` (`moby_damage_record`) as `u8 *(void)` and called it with no argument. The bytes match only because retail leaves the moby in `$a0`: the `daddu $4, $16, $0` in the delay slot of `beqz $5` sets it before the `jal`. The port had to pick an argument for the call and picked the wrong one, `out` instead of `moby`. So `func_00382348` read `out + 0x68` from the stack and returned garbage, and the `lwc1 $f12, 0x10($2)` that follows crashed.\n\n## Change\nThe prototype now takes the moby, and the call passes `moby`. Two lines, and the bytes don't change.\n\n## Verified\n- `tools/check.py` gives `MATCH` on PAL (level 01, 0x004CB128) and on NTSC-U (0x004C74C0), before and after the change.\n- `tests/check_repository.py` passes.\n- Unit tests: all pass except `test_progress_report_is_current`, which f",
+      "mergedAt": "2026-11-26T00:11:22Z"
+     },
+     {
+      "number": 158,
+      "title": "fix(levels): name the callees of the level C by the call-site catalogue",
+      "author": "Veradictus",
+      "untrustedBody": "After the catalogue fix filed each level's copies of the tiny leaves by their call sites, 32 functions of src/levels/ named a leaf by its old row and called another function at some places (check.py: jal mismatch). Among them the Vid-comic password panel (func_L03_003A3838), which called the help box's flag getter instead of its entry flag's, so the \"Enter Password\" popup opened on every arrival at the Phoenix. Renamed to the rows that hold retail's callees; each checks MATCH again at every place it matched before the catalogue fix.\n\nStill failing (not touched): func_L09_00350CB0 and func_L32_0034A198 (one name, different callees by level), func_L30_00344340 and func_L32_003B37A8 (data addresses), the multiplayer menu's callers (func_L39_005DD3C0, func_L39_005DD810, func_L39_0066FC08).",
+      "mergedAt": "2026-11-26T00:11:29Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 6307740,
+      "total": 7524640
+     },
+     "functions": {
+      "done": 15829,
+      "total": 16589
+     }
+    },
+    "after": {
+     "code": {
+      "done": 6570732,
+      "total": 7525200
+     },
+     "functions": {
+      "done": 16090,
+      "total": 16590
+     }
+    }
+   },
+   "contributors": [
+    "Bozo",
+    "cadelass",
+    "GianniGr",
+    "Lynder063",
+    "manstie",
+    "Promises",
+    "TheBoso",
+    "Veradictus"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "6a1d4c9a93b2369ae551a6bb62a84521000a3c78",
+       "title": "chore(index): approve rumble 1.0.1",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-25T07:42:04Z"
+      },
+      {
+       "sha": "071f13addbf2818b1e8ddf1656f9917c27766a69",
+       "title": "feat(ng-plus-plus): draw the Ice Gun as a stream of liquid nitrogen that sets enemies in ice",
+       "author": "Veradictus",
+       "date": "2026-11-25T04:04:59Z"
+      },
+      {
+       "sha": "32eec623eb3809e5386cac5156489555d56912e7",
+       "title": "fix(ng-plus-plus): every line at the top of the picture clears itself after 2.5 seconds",
+       "author": "Veradictus",
+       "date": "2026-11-25T03:18:50Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 3,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 346,
+      "title": "feat(tools): a modpack can give its mods' settings values",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nA modpack can now give the mods it includes settings values. Until now a pack version was only `{version, released, requires: [{id, version?}]}`, so installing a pack left every mod at its manifest defaults. Motivating case: an \"R&C1 QoL\" pack (Going Commando features in R&C1) wants `rac1-enhanced-movement` with `camera = \"rac2\"` and `clank = \"rac2\"` (the mod's defaults are `\"enhanced\"`).\n\n```json\n\"requires\": [\n  {\"id\": \"rac1-enhanced-movement\", \"version\": \">=1.0.1\", \"settings\": {\"camera\": \"rac2\", \"clank\": \"rac2\"}}\n]\n```\n\n- **schema.json / build_index.py**: `settings` is allowed only on a pack's requires items. Keys are `[a-z0-9_]+`. Values are true/false, a number (finite) or text, with at most 64 keys per mod and 200 characters per text value. A pack that names the same mod twice is now refused, because its settings would be ambiguous. `validate_index` checks the shape.\n- **Checked against the mod's manifest**: after the dependency check, `check_pack_settings` reads each val",
+      "mergedAt": "2026-11-26T20:34:12Z"
+     },
+     {
+      "number": 348,
+      "title": "feat(shoulder-camera): aim over Ratchet's shoulder in Going Commando, 1.0.0",
+      "author": "Wasabules",
+      "untrustedBody": "## Summary\n\nA new native mod for Going Commando (NTSC-U, PAL, NTSC-U v2.00), from OpenRAC/OpenRAC#874: the\ncamera distance and the aim over the shoulder moved the game's camera, so review asked for them to\nleave the built-in keyboard and mouse.\n\n- **Aim over the shoulder** (a key, unbound at first; or the pad's L2 with its setting), held or\n  toggled, on foot: the mod holds L2 (the game's strafe), the camera slides in along the line it\n  looks along to *Distance while aiming* (0.6), the screen's edges darken and a crosshair shows\n  where the shots go (they fly level, the way Ratchet faces, so it sits ahead of the gun).\n- **Camera distance** out of the aim: 0.6 to 1.15 of the game's.\n\n## How it works\n\n- `rac2.camera.follow.read_stick` (OpenRAC/OpenRAC#912): the game's read, then the eye's distance\n  and height and their goals while aiming, or the distance goal times the setting.\n- `on_pad`: the aim's key (or L2), then L2 held while aiming. The aim stays off out of play, while\n  swimming"
+     },
+     {
+      "number": 349,
+      "title": "feat(boldan-nanotech): Boldan's Nanotech Upgrade at any hour",
+      "author": "SavedbyBlood9",
+      "untrustedBody": "A new native mod for **Going Commando**, on NTSC-U v1.01 (`ntsc`), PAL (`pal`) and NTSC-U v2.00 (`ntsc2`). It makes Boldan's Nanotech Upgrade collectible at any hour. Without it, the upgrade only appears on an even-numbered hour of the console's clock.\n\n## How the game gates it\nBoldan's clock tower is `UpdateBoldanClock` (`src/levels/13_boldan/L13_004067F8-g8.c`; PAL `func_PAL_L13_0040B090`, v2.00 at `0x00407D60`). It reads the console's clock when Boldan loads and keeps its own time from then on. Once a second of that time, it shows one moby on an even hour of the twelve-hour dial and hides it on an odd one:\n- **Hidden:** flags `|= 0x43`, `0x1000` cleared and no collision.\n- **Shown:** `0x41` and `0x2` cleared, `0x1000` set and the class's collision restored.\n\nThat moby is the Nanotech Upgrade (class `0x11C4`). Its index in the moby array is the clock's pvars `+0x28`.\n\n## What the mod does\n- **The clock's hook point:** the mod takes `rac2.moby.boldan_clock.update` (`Moby_BoldanClock_U"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 345,
+      "title": "Review rumble 1.0.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 347,
+      "title": "Review auto-head-gear 1.1.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 350,
+      "title": "Submit: boldan-nanotech",
+      "author": "SavedbyBlood9"
+     },
+     {
+      "number": 351,
+      "title": "Submit: boldan-nanotech",
+      "author": "SavedbyBlood9"
+     }
+    ],
+    "closed": [
+     {
+      "number": 345,
+      "title": "Review rumble 1.0.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 350,
+      "title": "Submit: boldan-nanotech",
+      "author": "SavedbyBlood9"
+     }
+    ]
+   },
+   "releases": [
+    {
+     "tag": "ng-plus-plus-v0.6.22",
+     "name": "ng-plus-plus-v0.6.22",
+     "publishedAt": "2026-11-25T03:41:08Z"
+    },
+    {
+     "tag": "ng-plus-plus-v0.6.23",
+     "name": "ng-plus-plus-v0.6.23",
+     "publishedAt": "2026-11-25T04:26:51Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "Promises",
+    "SavedbyBlood9",
+    "Veradictus",
+    "Wasabules"
+   ]
+  }
+ ]
+}

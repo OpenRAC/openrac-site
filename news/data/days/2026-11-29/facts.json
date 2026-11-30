@@ -1,0 +1,715 @@
+{
+ "format": 1,
+ "date": "2026-11-29",
+ "totals": {
+  "commits": 25,
+  "pullRequestsMerged": 24,
+  "pullRequestsOpened": 24,
+  "contributors": 5
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "ec99bde9e757109a6d3990d4f8060f90be645010",
+       "title": "fix(rac2): name the line-vs-triangles test's addresses so USA v2.00 gets its own (#1046)",
+       "author": "nickyyOO",
+       "date": "2026-11-29T22:16:52Z"
+      },
+      {
+       "sha": "34f41612bb42b667a75a231f07a7c37c4bffd5d0",
+       "title": "feat: Movies in 4:3, the pre-rendered movies in the console's 4:3 frame (#1040)",
+       "author": "Lynder063",
+       "date": "2026-11-29T19:24:27Z"
+      },
+      {
+       "sha": "5fc2feb0db651cfca42e35689157bbb4bfb78669",
+       "title": "fix(rac2): move Gorn's mist with the camera between ticks (#1036)",
+       "author": "Lynder063",
+       "date": "2026-11-29T19:17:00Z"
+      },
+      {
+       "sha": "2bd767ec95bd7a903cec9d2edc9ef1f9a987a866",
+       "title": "fix(rac2-pal): enemies knocked into the air fall to the ground again (#1045)",
+       "author": "Lynder063",
+       "date": "2026-11-29T19:16:57Z"
+      },
+      {
+       "sha": "3e4fde77361f2edb07b1f440c229b5a0796a409f",
+       "title": "fix(rac2): small drops pay bolts by the level's own limit (#1044)",
+       "author": "Lynder063",
+       "date": "2026-11-29T19:15:28Z"
+      },
+      {
+       "sha": "d68b06c7c038a54db1b1980e465cd54ddabcc1c5",
+       "title": "fix(rac2): keep the pause Options header with its title bar (#1037)",
+       "author": "Lynder063",
+       "date": "2026-11-29T17:39:56Z"
+      },
+      {
+       "sha": "22f9bcb72c3aa1ecd7a073b9c4664386cefc6fa1",
+       "title": "fix(rac2): PAL Mega Turret game fix, on by default (#1043)",
+       "author": "Lynder063",
+       "date": "2026-11-29T17:36:01Z"
+      },
+      {
+       "sha": "62775098d5944fe3ae39cf7e332ef20bc3244ff3",
+       "title": "feat(rac2): Cutscenes in 16:9, the console's own 16:9 cutscene framing (#1039)",
+       "author": "Lynder063",
+       "date": "2026-11-29T17:35:55Z"
+      },
+      {
+       "sha": "66e72bd7143f55a2f6db785e67ae36d14ca1e2a9",
+       "title": "fix(launcher): say why a mod does not fit instead of \"something went wrong\" (#1035)",
+       "author": "Lynder063",
+       "date": "2026-11-29T17:35:51Z"
+      },
+      {
+       "sha": "4ffe252c1e0e158dbc10674bae7bfe03183b5f9d",
+       "title": "fix(port): draw vendor and pause panels at the frame's resolution (#1030)",
+       "author": "Lynder063",
+       "date": "2026-11-29T17:35:49Z"
+      },
+      {
+       "sha": "386e9974387aa2104b0455929dfa7e04d310ebbf",
+       "title": "fix(port): the Mirrored Levels cheat mirrors the world again (#1025)",
+       "author": "Lynder063",
+       "date": "2026-11-29T17:35:47Z"
+      },
+      {
+       "sha": "09b6eef6176e71743b25f575191dbdd2d05b2b79",
+       "title": "test(enhanced): update Pokitaru's ocean inside the sky pass (#1024)",
+       "author": "Lynder063",
+       "date": "2026-11-29T17:35:40Z"
+      },
+      {
+       "sha": "a7198fc5a4d3521670bd4158b2a0695ecc568521",
+       "title": "feat: play shared maps straight from OpenRAC (#1018)",
+       "author": "nickyyOO",
+       "date": "2026-11-29T16:44:01Z"
+      },
+      {
+       "sha": "f975eff1043227ed9b059d436b4cfe2b547c0ad1",
+       "title": "fix(rac2): lay out the port's option pages like the game's Camera page (#1042)",
+       "author": "nickyyOO",
+       "date": "2026-11-29T16:28:29Z"
+      },
+      {
+       "sha": "872cd6c131cd80e9e981f99d2668b96c02d94a06",
+       "title": "feat(launcher): texture packs as rows like mods, PCSX2 packs on Android, Textures switch (#1041)",
+       "author": "nickyyOO",
+       "date": "2026-11-29T16:11:35Z"
+      },
+      {
+       "sha": "54cb730aa294ad6bbd060f0fc971488c81207155",
+       "title": "fix(launcher): one calm failure toast, game band and Mods switch redone (#1038)",
+       "author": "nickyyOO",
+       "date": "2026-11-29T14:38:38Z"
+      },
+      {
+       "sha": "4b4fe663673db76cc49ae24b8f714d734a8a00f5",
+       "title": "feat: show how much OpenRAC checked each mod in the launcher (#1012)",
+       "author": "nickyyOO",
+       "date": "2026-11-29T11:26:15Z"
+      },
+      {
+       "sha": "1567791d615003ba1e96d8aca5577f2cab0675d1",
+       "title": "feat(textures): draw keyboard and mouse key icons from one glyph atlas (#1034)",
+       "author": "nickyyOO",
+       "date": "2026-11-29T11:26:00Z"
+      },
+      {
+       "sha": "5ad3d0e56c9ec9bdf43c5a97cb758fb004ffbdbd",
+       "title": "fix(sdk): a second built-in mod keeps the first one's hooks (#1021)",
+       "author": "nickyyOO",
+       "date": "2026-11-29T11:25:08Z"
+      },
+      {
+       "sha": "da1c9a19f10ecc6f816d2a344afa830c592151df",
+       "title": "ci(windows): build Up Your Arsenal on Windows, in develop's queue when it changes (#1032)",
+       "author": "Veradictus",
+       "date": "2026-11-29T09:08:03Z"
+      },
+      {
+       "sha": "2520111ca1079d0d8e3339d441bf5046b921dca4",
+       "title": "feat: freecam glides back to the game camera (#1033)",
+       "author": "nickyyOO",
+       "date": "2026-11-29T08:59:28Z"
+      },
+      {
+       "sha": "484d637243ea8eb7ccf6f5769302a9dc446d24a1",
+       "title": "fix(rac3): multiplayer camera dives and loading screen seams (#1031)",
+       "author": "Veradictus",
+       "date": "2026-11-29T08:15:57Z"
+      },
+      {
+       "sha": "c9c91126390c64ec4fba4102e2fff470cbe5446e",
+       "title": "perf(hostgen): build Up Your Arsenal about four times faster, same output (#1029)",
+       "author": "Veradictus",
+       "date": "2026-11-29T06:57:48Z"
+      },
+      {
+       "sha": "fa023357cdd1a6539ec6a5ac8541e517a340d123",
+       "title": "fix(hostgen): rac3 online play no longer stops on a black screen after Network Startup (#1028)",
+       "author": "Veradictus",
+       "date": "2026-11-29T05:43:32Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 24,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 1012,
+      "title": "feat: show how much OpenRAC checked each mod in the launcher",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the launcher showed no sign of how much a mod was checked, and a native update that could reach more went in by itself.\n\nAfter: labels on My mods, the install screen and a mod's Safety part; \"Before you install mods\" once on the Mods tab; a Checked by OpenRAC only filter. A Not checked mod that runs code needs \"I trust <author>\" (once per author; index_apply refuses it too). A native update that can reach more waits for a click. Held mods are not offered. community.json is read beside index.json; readme and changelogs come from details-<id>.json when its SHA-256 matches.\n\nHow: core index.rs, resolver.rs, mod_updates.rs, config.rs; TrustLabel.svelte, ModsIntro.svelte, lib/modTrust.svelte.ts.\n\nTested: cargo test (the 2 failures need decomp files the container lacks, same on develop), clippy, yarn verify, yarn test:android, desktop and Android view.",
+      "mergedAt": "2026-11-29T11:38:11Z"
+     },
+     {
+      "number": 1018,
+      "title": "feat: play shared maps straight from OpenRAC",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\nA shared map from OpenRAC Editor could only be opened in the editor. Playing it needed the editor, a project and the editor-runtime mod.\n\n## After\nThe launcher's Mods tab adds a `.openrac-map` in about a second and the map plays at once, with no editor, no download and no extra mod. The map carries no disc bytes: it holds only the maker's own bytes and rebuilds each level file from the player's disc and extracted levels.\n\n## How\n- `launcher/core/src/maps.rs` + `wad.rs`: read map.json, check every source and file by sha256, rebuild the pack files (WAD packing byte for byte like the editor's) and install one pack for each disc.\n- The editor's cutscene and behaviour player is built into rac1 (`port/game/rac1/editor_runtime`), hidden from the mod list, on every rac1 disc.\n- Built-in mods get the play hooks. Their world calls run only on levels their pack has, so the game's own levels never call them. A listed mod can still take the moby gate from a built-in one.\n- Keyboard and mo",
+      "mergedAt": "2026-11-29T17:40:55Z"
+     },
+     {
+      "number": 1021,
+      "title": "fix(sdk): a second built-in mod keeps the first one's hooks",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: mods built into the program share the SDK's statics. When a second built-in mod loaded, it let go of every hook the first one took. With editor-runtime built in beside keyboard-mouse, the follow camera hook then called a null replacement and the game crashed when a level's camera started (SIGSEGV at 0x10, around frame 900).\n\nAfter: built-in mods keep each other's hooks.\n\nHow: a new `detail::load_built_in` loads a built-in mod without letting go of an earlier load's hooks. `detail::load` (a mod in its own library) still does that first, then calls it. Both keyboard-mouse mods use the new one. A built-in editor-runtime must call it too.\n\nTested: SDK test `mod_hpp_test` with a new check (it segfaults with the old load). rac1 PAL in the container with editor-runtime built in: levels 1, 3 and 11 crashed at frame 902 before, and now run 2500 frames. Not tested: rac2 (one-line change), real mouse input, Windows, Android.",
+      "mergedAt": "2026-11-29T11:33:59Z"
+     },
+     {
+      "number": 1024,
+      "title": "test(enhanced): update Pokitaru's ocean inside the sky pass",
+      "author": "Lynder063",
+      "untrustedBody": "Before: in 1.1.0, landing on Pokitaru with Enhanced Graphics (Vulkan) stops the game: \"sky: dispatch binds an undeclared storage buffer or lacks matching access\". It came with #491 (stricter render graph); 1.0.2 has the ocean without that check. #731 already fixed it on develop, but no test covered it.\n\nAfter: effect_material_ocean_spectrum updates the ocean inside a \"sky\" colour pass, as floating objects do in the game. It fails without #731 and passes with it.\n\nHow: one block in effect_material_test.cpp, before the first ocean draw. No game code changes.\n\nTested: rac1 NTSC-U on Windows (RX 9070 XT, Vulkan). 1.1.0 crashes on Pokitaru with the level 11 bake; develop runs 1500 frames there with the ocean on. effect_material, effect_material_ocean and effect_material_ocean_spectrum pass; with #731's water_resources.cpp change undone the new check fails (\"transfer image access is outside the owning graph pass declaration\"). Conventions (clang-format 21.1.8) and layering checks are clean.\n",
+      "mergedAt": "2026-11-29T17:44:25Z"
+     },
+     {
+      "number": 1025,
+      "title": "fix(port): the Mirrored Levels cheat mirrors the world again",
+      "author": "Lynder063",
+      "untrustedBody": "Before: with \"Levels are mirrored\" on (Goodies, Cheats), only Ratchet's left and right controls swap. The world, Ratchet and his shadow are drawn as without the cheat.\n\nAfter: the world is drawn mirrored left and right, as on the PS2, with the controls the game already swaps.\n\nHow: the game reverses its camera's left row when the cheat is on (update_camera's cross product). The port built its view from forward and up only, so it lost that. The view now flips its side axis when the game's left row is reversed, blend_pose keeps the reversed left between ticks, and usable_view accepts a view with determinant -1.\n\nTested: rac1 NTSC-U on Windows (Vulkan, RX 9070 XT), Kerwan with the cheat flag set (OPENRAC_WRITE=60:15EDB4:1): the world is mirrored, no geometry missing. Cheat off: same picture as before. frontend_geometry (new check for a mirrored blend; the old \"mirrored view is refused\" check now expects it drawn), camera_debug, renderer_math and cull_coverage pass. Conventions and layerin",
+      "mergedAt": "2026-11-29T17:52:09Z"
+     },
+     {
+      "number": 1028,
+      "title": "fix(hostgen): rac3 online play no longer stops on a black screen after Network Startup",
+      "author": "Veradictus",
+      "untrustedBody": "Up Your Arsenal (PAL): choosing ONLINE PLAY and the OpenRAC server on Network Startup left a black screen whenever the memory card held an online profile.\n\n## Cause\n\nAfter the DNAS screen and the card check, level 39's menu goes through state 18, whose handler `0x005A5990` (the state table at `D_004992B8`) picks the next screen. That handler, and its neighbour `0x005A5920`, were never made functions of the PAL multiplayer program. Each frame the call ended in `call to code address 0x005a5990, which no function of the port has (overlay 39)`, the state never moved on and the faded-out screen stayed black. The player's log from the report shows exactly that.\n\nThey were left out by hostgen's pointer discovery (`retail.pointed`). It drops a data word's target when that target lies inside a function that starts before it. It judged the starts by every address `called()` found, and `called()` also returns the values a `lui` + `addiu`/`ori` pair forms that happen to fall in code. Those are con",
+      "mergedAt": "2026-11-29T06:32:39Z"
+     },
+     {
+      "number": 1029,
+      "title": "perf(hostgen): build Up Your Arsenal about four times faster, same output",
+      "author": "Veradictus",
+      "untrustedBody": "Building Up Your Arsenal (PAL) through the launcher (`tools/build_port.py rac3-pal --disc ... --probe-baker`) spent almost all of its time in hostgen, not in the compiler. This cuts the hostgen part to a quarter, with the same generated C.\n\n## Where the time went (Mac, 18 cores, 48 GB)\n\nAn incremental build after a decompilation change (one comment added to one unit, so both translations run again), before:\n\n| step | time |\n|---|---|\n| configure (CMake files changed) | 15 s |\n| baker, extractor (already built) | 6 s |\n| hostgen rac3-pal | 452 s |\n| hostgen rac3-pal's mp (waits for the first: pool of 1) | 346 s |\n| compile, archive, link | 3 s |\n| **total** | **822 s (13.7 min)** |\n\nInside the main translation (425 s run alone): the input fingerprint 29 s, preparing the copy 5 s, reading the units 15 s, the assembly stage 122 s (the retail programs' `%hi/%lo` pairs about 50 s of it, one program at a time; the signature check over every function with C 52 s), lowering 29 s, and then **al",
+      "mergedAt": "2026-11-29T07:08:14Z"
+     },
+     {
+      "number": 1030,
+      "title": "fix(port): draw vendor and pause panels at the frame's resolution",
+      "author": "Lynder063",
+      "untrustedBody": "Before: at 1440p and above, the vendor's monitors (the item, the salesman, Buy and Exit) and the pause menu's tiles look about half as sharp as the HUD around them. An HD texture pack's button icons look rough there and sharp on the HUD.\n\nAfter: the panels are as sharp as the HUD. At 1280x960 and below nothing changes.\n\nHow: DirectRenderer drew every off-screen panel into a fixed 1024x1024 target (512 chip pixels times kOffscreenScale 2). The size now follows the frame: ceil(frame height / 448) texels per chip pixel, 2 at least and 4 at most. A new frame size drops the targets, and the next draws make them again.\n\nTested: rac1 NTSC-U on Windows (Vulkan, RX 9070 XT), Novalis vendor route at render scale 200% (2560x1920): text, the triangle icon and the salesman are sharp; the monitor scanlines keep their spacing and are no longer blurred. renderer_direct_vulkan, renderer_gif, vendor_draw, frame_record, rac1_hud_panels, pause_options and screen_effect pass (renderer_direct on GL skipped ",
+      "mergedAt": "2026-11-29T17:56:06Z"
+     },
+     {
+      "number": 1031,
+      "title": "fix(rac3): multiplayer camera dives and loading screen seams",
+      "author": "Veradictus",
+      "untrustedBody": "Three things a local multiplayer match showed: the camera glitching in play, a line down the middle of the loading screen, and the camera going wrong when zooming in (first person).\n\n## Camera: float results read as int\n\nThe multiplayer executable (`mp/hostgen.json`) is translated without `asm.signature_check`. Run with it, 1,553 calls in level 39 and the maps read `$f0` from a callee translated as `int`: 44 routines that return a float (the core's math, the vector and camera helpers level 39 and every map carry). Their callers used whatever `$f0` held before the call. Not a NaN or an infinity: a stale register.\n\n- The head height (`0x00646B98`, map 40's `0x00518C98`) takes the crouch's drop from `func_L39_00632678` every tick. With the stale `$f0` it fell about 2.5 units a tick while L1 was held. The camera dived through the ground (z 202 to 31 on Bakisi Isles), then crawled back at 1.28 a tick.\n- L2's first-person camera was placed about 40 units ahead of the player, inside the scene",
+      "mergedAt": "2026-11-29T08:26:36Z"
+     },
+     {
+      "number": 1032,
+      "title": "ci(windows): build Up Your Arsenal on Windows, in develop's queue when it changes",
+      "author": "Veradictus",
+      "untrustedBody": "Up Your Arsenal (rac3-pal, rac3-ntsc) had never been built on Windows by any CI run. `port_windows` built only rac1-pal, and only when everything is checked (a dev release, a manual run). So hostgen's translation of rac3's ~5,600 units, its multiplayer executable and the rac3 host C had never been compiled by MSVC-toolchain Clang. That includes #1029's process pools, #1028 and the 6ea1aaa9 pin (#1023). This PR builds rac3 on Windows in CI and keeps it there.\n\n## What was found on Windows\n\n- **No-disc builds work.** CI has no disc, so these use the stub path (`OPENRAC_HOSTGEN_NO_DISC`). Both rac3 programs build with Clang 22.1.8 against Visual Studio 2026's libraries, link, and pass their `rac3-*_call_abi` test. Neither cache had anything in it:\n  - rac3-ntsc: about 30 minutes for the job.\n  - rac3-pal: 37 minutes in the first trial and 53 in the second (runner speed varies); in the first, hostgen for the game and for `mp/` ended 24 minutes in, and the 6,936 build steps followed.\n- **Ov",
+      "mergedAt": "2026-11-29T09:19:28Z"
+     },
+     {
+      "number": 1033,
+      "title": "feat: freecam glides back to the game camera",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: turning the freecam off jumped straight back to the game camera.\n\nAfter: the view glides from wherever the freecam is into the game camera. It swings sideways round Ratchet, slows down at the end, avoids the level's walls and banks a little in turns. Developer > Freecam has Return (Glide/Jump), Return time and Face the hero (distance, height).\n\nHow: scene/camera_glide picks a path round the hero using the walls from collision.glb. While the freecam or its glide is drawn, mobys are kept by the drawn camera and the baked visibility (PVS) is skipped, so nothing pops.\n\nTested: camera_debug and menu_catalog tests; glide clips in rac1 Novalis (front, far, close) checked frame by frame against the level collision.",
+      "mergedAt": "2026-11-29T09:11:06Z"
+     },
+     {
+      "number": 1034,
+      "title": "feat: draw keyboard and mouse key icons from one glyph atlas",
+      "author": "nickyyOO",
+      "untrustedBody": "Builds on #998 (includes its commit until it merges).\n\n**Before:** each keyboard/mouse key icon was dumped as its own 24x16 texture. A pack had to replace every key icon one by one, and a rebound key made a new texture the pack did not have.\n\n**After:** all key icons come from one picture, the glyph atlas (`Interface/727338c69845d62e.png`, 672x352, the same in every game). It holds A-Z, 0-9, signs, return/shift/backspace/space, arrows, the mouse with each button lit, the wheel's ways, and two key boxes (tab and narrow; leave clear to keep the game's key). Each key is built from these squares, so it fits any bound key. Key icons are no longer dumped one by one. Without the atlas in a pack, keys look as before.\n\n**How:** the key prompts record which atlas squares each painted key uses and where. The texture pool draws a pack's atlas over the key's blank face (any atlas size).\n\n**Tested:** key_prompts, sharp_cells, renderer_texture, pack_pictures tests pass; conventions check clean. A key",
+      "mergedAt": "2026-11-29T11:37:36Z"
+     },
+     {
+      "number": 1035,
+      "title": "fix(launcher): say why a mod does not fit instead of \"something went wrong\"",
+      "author": "Lynder063",
+      "untrustedBody": "Before: installing a mod made for another disc failed with \"Installed 0 of 1\" and \"Something went wrong in the launcher. Copy the details and tell us.\" The likely case in the ticket: RAC2 HD Achievements 0.1.3 is NTSC-only, and its repo has an open \"no PAL support\" issue.\n\nAfter: the page shows the reason itself, e.g. \"Not for this disc (pal): it runs on ntsc.\"\n\nHow: Manifest::runs_on returns plain sentences (\"Not for this disc\", \"It is not for\", \"Not built for this computer\", \"Native mods do not run\"). ModError::from_text sorted them as Bug, which the page words as a launcher fault. They are now UserFixable, which the page shows as written.\n\nTested: cargo test -p openrac-launcher-core (new test a_mod_for_another_disc_or_computer_says_why; 626 pass; the_checkouts_actions_json_is_valid fails on develop too here, it needs games/rac5/decomp checked out), cargo fmt --check, cargo clippy -p openrac-launcher-core.\nNot tested: the page in a running launcher, the reporter's disc region (not in",
+      "mergedAt": "2026-11-29T17:56:05Z"
+     },
+     {
+      "number": 1036,
+      "title": "fix(rac2): move Gorn's mist with the camera between ticks",
+      "author": "Lynder063",
+      "untrustedBody": "Before: on Gorn above 60 FPS, a grey see-through rectangle with hard edges showed in the middle of the screen, smaller the faster the ship flew. At 60 FPS or Original it did not show, which is why it could not be reproduced.\n\nAfter: the mist covers the whole picture on every frame, as on the PS2.\n\nHow: Gorn draws its mist (backdrop_draw_fade_layers, func_L15_00438518) as four grey world quads 0.5 units in front of the camera. Frames between ticks move the camera part way to the next tick, but the quads had no ids and stayed at the last tick's place. The draw is now wrapped and its quads get ids (host/gorn_mist.c), the same as the cockpit glass (#578). Wrap rows for all three discs; v2.00 and PAL get the name rows in rac2_names.tsv by hand, as #578 did.\n\nTested: rac2 USA v1.01 on Windows (Vulkan, RX 9070 XT), Gorn challenge 1 at frame_rate 240, vsync off, with OPENRAC_SHOT_BETWEEN: before, the in-between frames show the mist rectangle moving against the tick frame; after, only the rain ",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1037,
+      "title": "fix(rac2): keep the pause Options header with its title bar",
+      "author": "Lynder063",
+      "untrustedBody": "Before: in Going Commando's pause menu, Options: the glowing title bar with its arrows and the panel's header art did not line up (the frame's top edge doubled under the bar), more so with each extra row. \"Keyboard and mouse\" ran past its row into the icon.\n\nAfter: the header, the arrows and the panel frame line up; the label reads \"Keyboard / Mouse\" and fits.\n\nHow: func_00341C20's wrap (host/options.c) squeezed all of the panel art about the first row, header included, but drew the title bar (LIST_TITLE_BAR) unsqueezed. The art above the first row is now drawn as it is (clipped above the first row), only the rows below are squeezed, and the page's name is no longer moved. The squeeze is about the first row, so both parts meet there. The built-in keyboard and mouse row's label is shorter.\n\nTested: rac2 USA v1.01 on Windows (Vulkan), Barlow, Start, Options: picture attached. pause_options and keyboard_mouse_rac2 pass (its label check updated). v2.00 and PAL build. Conventions and layeri",
+      "mergedAt": "2026-11-29T18:18:52Z"
+     },
+     {
+      "number": 1038,
+      "title": "fix(launcher): one calm failure toast, game band and Mods switch redone",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: a failed step showed a red toast with a raw log block, a second note on the game band, and the same message again and again. The Mods switch and the buttons around it had different heights and fills.\n\nAfter:\n- A failed step shows one toast: the step, a short reason, a time bar and View details. A repeat replaces the earlier toast. Toasts are wider.\n- The desktop game band matches Android: name on the picture, then one row of Play, the menu and Mods, all 48 px tall with solid fills. The row wraps on narrow windows. The hint under Play shows only when Play is not the plain play button.\n- Mods is one switch button (\"Enable mods\" / \"Disable mods\") with a count badge that opens smoothly. Same component on Android.\n\nHow:\n- Toasts.svelte, app.svelte.ts: keyed toasts, timed errors, time bar.\n- compact.css, GamePlayer.svelte: desktop band layout.\n- ModsSwitch.svelte, DiscShelf.svelte: new switch.\n- pad.ts: sideways pad moves only count controls in the same row.\n\nTested: yarn verify, yar",
+      "mergedAt": "2026-11-29T14:43:03Z"
+     },
+     {
+      "number": 1039,
+      "title": "feat(rac2): Cutscenes in 16:9, the console's own 16:9 cutscene framing",
+      "author": "Lynder063",
+      "untrustedBody": "Before: in a wide picture (16:9 and up), Going Commando's cutscenes showed the 4:3 letterbox bars over a picture widened to the sides. Players asked for a toggle.\r\n\r\nAfter: a new setting, Cutscenes in 16:9 (`cutscene_widescreen`, Game tab, shown when the picture is wider than 4:3, off by default so nothing changes). On, cutscenes are framed as the game's own 16:9 mode frames them on the PS2: no bars and the 4:3 view across.\r\n\r\nHow: the port keeps the game's 16:9 byte (D_001A7BB1) at 0, as subtitles, the 16:9 resample and vendor models read it too. During a cutscene (or while its bars move), with the setting on and a wide picture, it is set only around UpdateViewContext (new wrap, vertical view x0.75) and DrawLetterboxBars (letterbox.c's wrap; the bars still count in and out, none is drawn). The 16:9 mode keeps the 4:3 horizontal view (the TV stretched it), so such a tick fills the width with that view, not widened (openrac_game_full_width_view, as a movie's tick): the 4:3 width across,",
+      "mergedAt": "2026-11-29T18:10:06Z"
+     },
+     {
+      "number": 1040,
+      "title": "feat: Movies in 4:3, the pre-rendered movies in the console's 4:3 frame",
+      "author": "Lynder063",
+      "untrustedBody": "Before: in a picture wider than 4:3 (16:9 and up), the pre-rendered movies fill the screen, while the cutscenes the game draws itself keep the 4:3 look with bars. Players asked for a switch (T-150 thread).\n\nAfter: a new setting, Movies in 4:3 (`movie_standard_aspect`, Graphics > Picture, shown when the picture is wider than 4:3, off by default so nothing changes). On, a playing movie is shown in the console's 4:3 frame with bars at the sides. The movie keeps its shape (no squash).\n\nHow: `picture_aspect()` (frontend.cpp) gives a playing movie 4:3 instead of the window's shape when the setting is on. The game then frames the movie as it does at 4:3 (Going Commando uses its own 4:3 letterbox strips), and the frame box is the centred 4:3 one.\n\nNote: Going Commando's title screen plays a movie on its TV, so with the setting on the title screen is also shown in 4:3 while it runs.\n\nTested: rac2 USA v1.01 on Windows (Vulkan), 1280x720 at 16:9, the opening logo movie off and on (picture attache",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1041,
+      "title": "feat(launcher): texture packs as rows like mods, PCSX2 packs on Android, Textures switch",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** A PCSX2 texture pack could not be added on Android. On desktop it was a path under \"Your texture pack\", cleared from a menu, and a pack that changed nothing gave no reason. Texture packs had no switch of their own beside Mods.\n\n**After:**\n- Every texture pack is a row like a mod. The PCSX2 pack shows its name, texture count, own switch and a remove button. Your texture pack gets a remove button and its own switch (`own_texture_pack`).\n- A **Textures** switch beside **Mods** on Games (desktop and Android) turns all texture packs on or off. Texture packs no longer follow `--no-mods`; pictures never change game logic.\n- Android: the player picks the pack's .zip. The launcher unpacks only this disc's pictures (no extra mipmaps) into the app's files. Removing the pack deletes that copy. On desktop removing only forgets the folder.\n- Short toasts and row lines say why a pack does nothing: another disc serial, a missing folder, no usable pictures, part of it unusable (4-bit, no pa",
+      "mergedAt": "2026-11-29T16:20:07Z"
+     },
+     {
+      "number": 1042,
+      "title": "fix(rac2): lay out the port's option pages like the game's Camera page",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the Keyboard and mouse, Video, Planets and mod pages packed their rows in a small font at the top of the panel, ran past its frame and showed one cramped hint line. The long \"Keyboard and mouse\" label overflowed its button in the pause list and used the Video icon. Key names with signs the font lacks (\"Num *\", \"\\ (ISO)\") lost them, and a sensitivity set in the launcher off the page's steps (9.8) showed as 3.0.\n\n**After:** rows use the menus' medium font, centred with the Camera page's spacing, scroll past seven rows with a mark, and the hint box shows two lines (Toggle/Select, Back). In the pause list the game's Controls row reads \"Controller\", and under it \"Keyb. and Mouse\" at full size with a keyboard icon. Such keys read as words (\"Num multiply\", \"ISO backslash\"), and an off-step sensitivity shows as it is.\n\n**How:** shared row drawing in rac2/host/page_rows.c; the mods' pause rows placed by row_kind in options.c; key words and step choices in keyboard_mouse/controls.hpp",
+      "mergedAt": "2026-11-29T16:40:30Z"
+     },
+     {
+      "number": 1043,
+      "title": "fix(rac2): PAL Mega Turret game fix, on by default",
+      "author": "Lynder063",
+      "untrustedBody": "Before: on the PAL disc a thrown Mega Turret (Megaturret glove) lands and bobs on its stalk and never fires. Its unfold (state 2) waits for the animation to reach 6.5, but PAL steps it 1.2 frames a tick (9.6, 10.8, then back to 0), so it never gets there. This is the PS2 game's own bug: checked on the real PAL disc in PCSX2 with its game database patch off (turret in state 2 for 5 s, never state 3). PCSX2 patches it for SCES-51607 in GameIndex.yaml (the 6.5 load, 0x3c0140d0, to 1.0, 0x3c013f80). USA v1.01 and v2.00 step 1.0 a tick and work.\n\nAfter: a new game fix, PAL Mega Turret (`fix_pal_megaturret`, PAL only, on by default, in the launcher's Differences from the original and the in-game menu). On, it does what PCSX2's patch does: after PAL's turret update (func_00307CE8, PAL's own copy), a turret still unfolding past 1.0 starts its targeting animation and targets. Off (Original) keeps the disc's turret that never fires.\n\nHow: host/megaturret_pal.c wraps func_00307CE8, built for PAL ",
+      "mergedAt": "2026-11-29T18:10:06Z"
+     },
+     {
+      "number": 1044,
+      "title": "fix(rac2): small drops pay bolts by the level's own limit",
+      "author": "Lynder063",
+      "untrustedBody": "Before: on every disc, small bolt drops (crates, enemies) paid five times their value with no cap, whatever the play rate. On PAL Barlow, 8 crate hits at a rate of 750 bolts a minute gave 1450 bolts; the PS2 gives 31.\n\nAfter: drops follow the game's catch-up rule with the loaded level's own limit, as on PS2: the same 8 hits give 32 (rate 0: 1450, as retail; rule off: unchanged).\n\nHow: each level's copy of moby_spawn_bolt_pickups forms the limit in its own lui/addiu (300 on Aranos, 600 on Barlow). The port's C used the executable's placeholder 0x77FCB227 (or level 0's value). A first rac2 decomp patch makes the four copies of that C call a host function (port/game/rac2/host/bolt_limit.c), which reads the pair from the loaded level's copy in memory. The PS2 build of the decomp is unchanged.\n\nTested: Windows, PAL Barlow, crate pile, 8 wrench hits with the rate written into memory (rate 750, 250, 0, rule off). Limit read from memory: 300 on level 0 and 600 on level 4 on PAL, USA v1.01 and ",
+      "mergedAt": "2026-11-29T19:26:53Z"
+     },
+     {
+      "number": 1045,
+      "title": "fix(rac2-pal): enemies knocked into the air fall to the ground again",
+      "author": "Lynder063",
+      "untrustedBody": "Before: on PAL, an enemy hit hard enough to fly (Minirocket Tube, Plasma Coil) used the wrong motion. On Boldan the Elite Thugs knocked off their strips clipped through the map or stood up again in the air after a short fall, and did not fall to their death. The same goes for the flame robots on Aranos and, likely, every enemy's hit reaction on every planet (73 PAL call sites use this step).\n\nAfter: knocked-off enemies fly and land or fall the way they do in USA v1.01.\n\nHow: PAL has v1.01's hit-reaction step (func_002B1C20) only as level 0's copy, func_L00_00329930. Its C reads g_ground_check_inhibit through a build name, ref_L00_00327858_02, whose value is the executable's 0x001A8D50. hostgen kept that address for the level copy. There it is the text \"shrub patch-light\", never 0, so every hit reaction took the planet gravity step. hostgen now gives such a name the level's place of the executable datum (level_data: 0x001A9070), as it already did for a `D_` name. In USA v2.00 three leve",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1046,
+      "title": "fix(rac2): name the line-vs-triangles test's addresses so USA v2.00 gets its own",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: on USA v2.00, crate pieces, enemy bits and ammo pickups bounced, hung in the air or sank. TestLineVsGatheredTris (0x00278CE0) has functional C with v1.01's addresses as numbers (triangles 0x1C0200, hit record 0x1BAF80). v2.00 has both 0x80 lower, so it read another list and wrote its hits in the wrong place.\n\nAfter: an override per disc writes the two addresses as names, which the release carry maps (v2.00: 0x1C0180, 0x1BAF00; PAL keeps v1.01's). The decomp C is unchanged.\n\nHow: port/game/rac2-*/hand/ override of the function, the functional C with named data.\n\nTested:\n- v2.00 disc on Windows: a crate route on Oozla bounced before; with these addresses patched in, pieces and ammo settle.\n- v1.01 in the container: same route, positions identical every frame before and after.\n- Generated C: v1.01 and PAL keep 0x1C0200/0x1BAF80, v2.00 gets 0x1C0180/0x1BAF00.\n- ctest rac2 call_abi, host_table, stub_calls pass.\nNot tested: PAL with this build (same addresses as v1.01).",
+      "mergedAt": "2026-11-29T22:25:14Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 1026,
+      "title": "fix(launcher): allow safe save-root subfolders",
+      "author": "llesieur99",
+      "untrustedBody": "Choosing the home directory as the save root prevents every subsequent move into one of its subfolders, including a reset to the default. The recursive migration also copies unrelated files when leaving that root.\n\nCopy only per-disc memory-card directories, taking a snapshot before creating the destination. Allow nested save roots while rejecting destinations inside a card, aliased overlaps, and linked card contents or destination entries. Preserve source files, existing destination saves, modification times, backups and mod sidecars.\n\nValidation:\n- Windows: all 23 saves-module tests pass; Clippy with warnings denied and rustfmt pass.\n- Linux: the new home-to-subfolder regression fails against unchanged develop; all three new cases pass with the fix, including symbolic-link checks. These tests compile the actual functions separately with synthetic temporary data; they are not a full launcher or SteamOS UI test.\n- Full launcher-core suite: 626 passed, 1 ignored, 2 failed. Both failures",
+      "mergedAt": "2026-11-30T07:20:17Z"
+     },
+     {
+      "number": 1027,
+      "title": "fix(rac2): preserve PAL language through startup and Quit Game",
+      "author": "llesieur99",
+      "untrustedBody": "On RAC2 PAL, startup and Quit Game run InitOnce, which reads the console language after the port restores the saved menu choice. The console preference was not synchronized, and PAL's SDK reader could also reuse an earlier cached OSD language.\n\nKeep the console preference synchronized with the selected game index and bind PAL's sceScfGetLanguage to the existing portable SDK implementation. The conversion accounts for the different English, Spanish and German codes.\n\nValidation:\n- Reproduced the reset in the Windows PAL 1.1.1 reference. The fixed native build restores saved French at startup.\n- German selected through the real menus survives a fresh tutorial, normal pause-menu Quit Game, return to the title and relaunch. Spanish selected in the menu also survives relaunch.\n- Focused CTest and native Windows C tests pass; 54 release tests pass with 2 skipped. Formatting and diff checks pass.\n\nRuntime tests used isolated settings, --no-card, --no-mods and the supported movie-skip/control "
+     },
+     {
+      "number": 1028,
+      "title": "fix(hostgen): rac3 online play no longer stops on a black screen after Network Startup",
+      "author": "Veradictus",
+      "untrustedBody": "Up Your Arsenal (PAL): choosing ONLINE PLAY and the OpenRAC server on Network Startup left a black screen whenever the memory card held an online profile.\n\n## Cause\n\nAfter the DNAS screen and the card check, level 39's menu goes through state 18, whose handler `0x005A5990` (the state table at `D_004992B8`) picks the next screen. That handler, and its neighbour `0x005A5920`, were never made functions of the PAL multiplayer program. Each frame the call ended in `call to code address 0x005a5990, which no function of the port has (overlay 39)`, the state never moved on and the faded-out screen stayed black. The player's log from the report shows exactly that.\n\nThey were left out by hostgen's pointer discovery (`retail.pointed`). It drops a data word's target when that target lies inside a function that starts before it. It judged the starts by every address `called()` found, and `called()` also returns the values a `lui` + `addiu`/`ori` pair forms that happen to fall in code. Those are con",
+      "mergedAt": "2026-11-29T06:32:39Z"
+     },
+     {
+      "number": 1029,
+      "title": "perf(hostgen): build Up Your Arsenal about four times faster, same output",
+      "author": "Veradictus",
+      "untrustedBody": "Building Up Your Arsenal (PAL) through the launcher (`tools/build_port.py rac3-pal --disc ... --probe-baker`) spent almost all of its time in hostgen, not in the compiler. This cuts the hostgen part to a quarter, with the same generated C.\n\n## Where the time went (Mac, 18 cores, 48 GB)\n\nAn incremental build after a decompilation change (one comment added to one unit, so both translations run again), before:\n\n| step | time |\n|---|---|\n| configure (CMake files changed) | 15 s |\n| baker, extractor (already built) | 6 s |\n| hostgen rac3-pal | 452 s |\n| hostgen rac3-pal's mp (waits for the first: pool of 1) | 346 s |\n| compile, archive, link | 3 s |\n| **total** | **822 s (13.7 min)** |\n\nInside the main translation (425 s run alone): the input fingerprint 29 s, preparing the copy 5 s, reading the units 15 s, the assembly stage 122 s (the retail programs' `%hi/%lo` pairs about 50 s of it, one program at a time; the signature check over every function with C 52 s), lowering 29 s, and then **al",
+      "mergedAt": "2026-11-29T07:08:14Z"
+     },
+     {
+      "number": 1030,
+      "title": "fix(port): draw vendor and pause panels at the frame's resolution",
+      "author": "Lynder063",
+      "untrustedBody": "Before: at 1440p and above, the vendor's monitors (the item, the salesman, Buy and Exit) and the pause menu's tiles look about half as sharp as the HUD around them. An HD texture pack's button icons look rough there and sharp on the HUD.\n\nAfter: the panels are as sharp as the HUD. At 1280x960 and below nothing changes.\n\nHow: DirectRenderer drew every off-screen panel into a fixed 1024x1024 target (512 chip pixels times kOffscreenScale 2). The size now follows the frame: ceil(frame height / 448) texels per chip pixel, 2 at least and 4 at most. A new frame size drops the targets, and the next draws make them again.\n\nTested: rac1 NTSC-U on Windows (Vulkan, RX 9070 XT), Novalis vendor route at render scale 200% (2560x1920): text, the triangle icon and the salesman are sharp; the monitor scanlines keep their spacing and are no longer blurred. renderer_direct_vulkan, renderer_gif, vendor_draw, frame_record, rac1_hud_panels, pause_options and screen_effect pass (renderer_direct on GL skipped ",
+      "mergedAt": "2026-11-29T17:56:06Z"
+     },
+     {
+      "number": 1031,
+      "title": "fix(rac3): multiplayer camera dives and loading screen seams",
+      "author": "Veradictus",
+      "untrustedBody": "Three things a local multiplayer match showed: the camera glitching in play, a line down the middle of the loading screen, and the camera going wrong when zooming in (first person).\n\n## Camera: float results read as int\n\nThe multiplayer executable (`mp/hostgen.json`) is translated without `asm.signature_check`. Run with it, 1,553 calls in level 39 and the maps read `$f0` from a callee translated as `int`: 44 routines that return a float (the core's math, the vector and camera helpers level 39 and every map carry). Their callers used whatever `$f0` held before the call. Not a NaN or an infinity: a stale register.\n\n- The head height (`0x00646B98`, map 40's `0x00518C98`) takes the crouch's drop from `func_L39_00632678` every tick. With the stale `$f0` it fell about 2.5 units a tick while L1 was held. The camera dived through the ground (z 202 to 31 on Bakisi Isles), then crawled back at 1.28 a tick.\n- L2's first-person camera was placed about 40 units ahead of the player, inside the scene",
+      "mergedAt": "2026-11-29T08:26:36Z"
+     },
+     {
+      "number": 1032,
+      "title": "ci(windows): build Up Your Arsenal on Windows, in develop's queue when it changes",
+      "author": "Veradictus",
+      "untrustedBody": "Up Your Arsenal (rac3-pal, rac3-ntsc) had never been built on Windows by any CI run. `port_windows` built only rac1-pal, and only when everything is checked (a dev release, a manual run). So hostgen's translation of rac3's ~5,600 units, its multiplayer executable and the rac3 host C had never been compiled by MSVC-toolchain Clang. That includes #1029's process pools, #1028 and the 6ea1aaa9 pin (#1023). This PR builds rac3 on Windows in CI and keeps it there.\n\n## What was found on Windows\n\n- **No-disc builds work.** CI has no disc, so these use the stub path (`OPENRAC_HOSTGEN_NO_DISC`). Both rac3 programs build with Clang 22.1.8 against Visual Studio 2026's libraries, link, and pass their `rac3-*_call_abi` test. Neither cache had anything in it:\n  - rac3-ntsc: about 30 minutes for the job.\n  - rac3-pal: 37 minutes in the first trial and 53 in the second (runner speed varies); in the first, hostgen for the game and for `mp/` ended 24 minutes in, and the 6,936 build steps followed.\n- **Ov",
+      "mergedAt": "2026-11-29T09:19:28Z"
+     },
+     {
+      "number": 1033,
+      "title": "feat: freecam glides back to the game camera",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: turning the freecam off jumped straight back to the game camera.\n\nAfter: the view glides from wherever the freecam is into the game camera. It swings sideways round Ratchet, slows down at the end, avoids the level's walls and banks a little in turns. Developer > Freecam has Return (Glide/Jump), Return time and Face the hero (distance, height).\n\nHow: scene/camera_glide picks a path round the hero using the walls from collision.glb. While the freecam or its glide is drawn, mobys are kept by the drawn camera and the baked visibility (PVS) is skipped, so nothing pops.\n\nTested: camera_debug and menu_catalog tests; glide clips in rac1 Novalis (front, far, close) checked frame by frame against the level collision.",
+      "mergedAt": "2026-11-29T09:11:06Z"
+     },
+     {
+      "number": 1034,
+      "title": "feat: draw keyboard and mouse key icons from one glyph atlas",
+      "author": "nickyyOO",
+      "untrustedBody": "Builds on #998 (includes its commit until it merges).\n\n**Before:** each keyboard/mouse key icon was dumped as its own 24x16 texture. A pack had to replace every key icon one by one, and a rebound key made a new texture the pack did not have.\n\n**After:** all key icons come from one picture, the glyph atlas (`Interface/727338c69845d62e.png`, 672x352, the same in every game). It holds A-Z, 0-9, signs, return/shift/backspace/space, arrows, the mouse with each button lit, the wheel's ways, and two key boxes (tab and narrow; leave clear to keep the game's key). Each key is built from these squares, so it fits any bound key. Key icons are no longer dumped one by one. Without the atlas in a pack, keys look as before.\n\n**How:** the key prompts record which atlas squares each painted key uses and where. The texture pool draws a pack's atlas over the key's blank face (any atlas size).\n\n**Tested:** key_prompts, sharp_cells, renderer_texture, pack_pictures tests pass; conventions check clean. A key",
+      "mergedAt": "2026-11-29T11:37:36Z"
+     },
+     {
+      "number": 1035,
+      "title": "fix(launcher): say why a mod does not fit instead of \"something went wrong\"",
+      "author": "Lynder063",
+      "untrustedBody": "Before: installing a mod made for another disc failed with \"Installed 0 of 1\" and \"Something went wrong in the launcher. Copy the details and tell us.\" The likely case in the ticket: RAC2 HD Achievements 0.1.3 is NTSC-only, and its repo has an open \"no PAL support\" issue.\n\nAfter: the page shows the reason itself, e.g. \"Not for this disc (pal): it runs on ntsc.\"\n\nHow: Manifest::runs_on returns plain sentences (\"Not for this disc\", \"It is not for\", \"Not built for this computer\", \"Native mods do not run\"). ModError::from_text sorted them as Bug, which the page words as a launcher fault. They are now UserFixable, which the page shows as written.\n\nTested: cargo test -p openrac-launcher-core (new test a_mod_for_another_disc_or_computer_says_why; 626 pass; the_checkouts_actions_json_is_valid fails on develop too here, it needs games/rac5/decomp checked out), cargo fmt --check, cargo clippy -p openrac-launcher-core.\nNot tested: the page in a running launcher, the reporter's disc region (not in",
+      "mergedAt": "2026-11-29T17:56:05Z"
+     },
+     {
+      "number": 1036,
+      "title": "fix(rac2): move Gorn's mist with the camera between ticks",
+      "author": "Lynder063",
+      "untrustedBody": "Before: on Gorn above 60 FPS, a grey see-through rectangle with hard edges showed in the middle of the screen, smaller the faster the ship flew. At 60 FPS or Original it did not show, which is why it could not be reproduced.\n\nAfter: the mist covers the whole picture on every frame, as on the PS2.\n\nHow: Gorn draws its mist (backdrop_draw_fade_layers, func_L15_00438518) as four grey world quads 0.5 units in front of the camera. Frames between ticks move the camera part way to the next tick, but the quads had no ids and stayed at the last tick's place. The draw is now wrapped and its quads get ids (host/gorn_mist.c), the same as the cockpit glass (#578). Wrap rows for all three discs; v2.00 and PAL get the name rows in rac2_names.tsv by hand, as #578 did.\n\nTested: rac2 USA v1.01 on Windows (Vulkan, RX 9070 XT), Gorn challenge 1 at frame_rate 240, vsync off, with OPENRAC_SHOT_BETWEEN: before, the in-between frames show the mist rectangle moving against the tick frame; after, only the rain ",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1037,
+      "title": "fix(rac2): keep the pause Options header with its title bar",
+      "author": "Lynder063",
+      "untrustedBody": "Before: in Going Commando's pause menu, Options: the glowing title bar with its arrows and the panel's header art did not line up (the frame's top edge doubled under the bar), more so with each extra row. \"Keyboard and mouse\" ran past its row into the icon.\n\nAfter: the header, the arrows and the panel frame line up; the label reads \"Keyboard / Mouse\" and fits.\n\nHow: func_00341C20's wrap (host/options.c) squeezed all of the panel art about the first row, header included, but drew the title bar (LIST_TITLE_BAR) unsqueezed. The art above the first row is now drawn as it is (clipped above the first row), only the rows below are squeezed, and the page's name is no longer moved. The squeeze is about the first row, so both parts meet there. The built-in keyboard and mouse row's label is shorter.\n\nTested: rac2 USA v1.01 on Windows (Vulkan), Barlow, Start, Options: picture attached. pause_options and keyboard_mouse_rac2 pass (its label check updated). v2.00 and PAL build. Conventions and layeri",
+      "mergedAt": "2026-11-29T18:18:52Z"
+     },
+     {
+      "number": 1038,
+      "title": "fix(launcher): one calm failure toast, game band and Mods switch redone",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: a failed step showed a red toast with a raw log block, a second note on the game band, and the same message again and again. The Mods switch and the buttons around it had different heights and fills.\n\nAfter:\n- A failed step shows one toast: the step, a short reason, a time bar and View details. A repeat replaces the earlier toast. Toasts are wider.\n- The desktop game band matches Android: name on the picture, then one row of Play, the menu and Mods, all 48 px tall with solid fills. The row wraps on narrow windows. The hint under Play shows only when Play is not the plain play button.\n- Mods is one switch button (\"Enable mods\" / \"Disable mods\") with a count badge that opens smoothly. Same component on Android.\n\nHow:\n- Toasts.svelte, app.svelte.ts: keyed toasts, timed errors, time bar.\n- compact.css, GamePlayer.svelte: desktop band layout.\n- ModsSwitch.svelte, DiscShelf.svelte: new switch.\n- pad.ts: sideways pad moves only count controls in the same row.\n\nTested: yarn verify, yar",
+      "mergedAt": "2026-11-29T14:43:03Z"
+     },
+     {
+      "number": 1039,
+      "title": "feat(rac2): Cutscenes in 16:9, the console's own 16:9 cutscene framing",
+      "author": "Lynder063",
+      "untrustedBody": "Before: in a wide picture (16:9 and up), Going Commando's cutscenes showed the 4:3 letterbox bars over a picture widened to the sides. Players asked for a toggle.\r\n\r\nAfter: a new setting, Cutscenes in 16:9 (`cutscene_widescreen`, Game tab, shown when the picture is wider than 4:3, off by default so nothing changes). On, cutscenes are framed as the game's own 16:9 mode frames them on the PS2: no bars and the 4:3 view across.\r\n\r\nHow: the port keeps the game's 16:9 byte (D_001A7BB1) at 0, as subtitles, the 16:9 resample and vendor models read it too. During a cutscene (or while its bars move), with the setting on and a wide picture, it is set only around UpdateViewContext (new wrap, vertical view x0.75) and DrawLetterboxBars (letterbox.c's wrap; the bars still count in and out, none is drawn). The 16:9 mode keeps the 4:3 horizontal view (the TV stretched it), so such a tick fills the width with that view, not widened (openrac_game_full_width_view, as a movie's tick): the 4:3 width across,",
+      "mergedAt": "2026-11-29T18:10:06Z"
+     },
+     {
+      "number": 1040,
+      "title": "feat: Movies in 4:3, the pre-rendered movies in the console's 4:3 frame",
+      "author": "Lynder063",
+      "untrustedBody": "Before: in a picture wider than 4:3 (16:9 and up), the pre-rendered movies fill the screen, while the cutscenes the game draws itself keep the 4:3 look with bars. Players asked for a switch (T-150 thread).\n\nAfter: a new setting, Movies in 4:3 (`movie_standard_aspect`, Graphics > Picture, shown when the picture is wider than 4:3, off by default so nothing changes). On, a playing movie is shown in the console's 4:3 frame with bars at the sides. The movie keeps its shape (no squash).\n\nHow: `picture_aspect()` (frontend.cpp) gives a playing movie 4:3 instead of the window's shape when the setting is on. The game then frames the movie as it does at 4:3 (Going Commando uses its own 4:3 letterbox strips), and the frame box is the centred 4:3 one.\n\nNote: Going Commando's title screen plays a movie on its TV, so with the setting on the title screen is also shown in 4:3 while it runs.\n\nTested: rac2 USA v1.01 on Windows (Vulkan), 1280x720 at 16:9, the opening logo movie off and on (picture attache",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1041,
+      "title": "feat(launcher): texture packs as rows like mods, PCSX2 packs on Android, Textures switch",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** A PCSX2 texture pack could not be added on Android. On desktop it was a path under \"Your texture pack\", cleared from a menu, and a pack that changed nothing gave no reason. Texture packs had no switch of their own beside Mods.\n\n**After:**\n- Every texture pack is a row like a mod. The PCSX2 pack shows its name, texture count, own switch and a remove button. Your texture pack gets a remove button and its own switch (`own_texture_pack`).\n- A **Textures** switch beside **Mods** on Games (desktop and Android) turns all texture packs on or off. Texture packs no longer follow `--no-mods`; pictures never change game logic.\n- Android: the player picks the pack's .zip. The launcher unpacks only this disc's pictures (no extra mipmaps) into the app's files. Removing the pack deletes that copy. On desktop removing only forgets the folder.\n- Short toasts and row lines say why a pack does nothing: another disc serial, a missing folder, no usable pictures, part of it unusable (4-bit, no pa",
+      "mergedAt": "2026-11-29T16:20:07Z"
+     },
+     {
+      "number": 1042,
+      "title": "fix(rac2): lay out the port's option pages like the game's Camera page",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the Keyboard and mouse, Video, Planets and mod pages packed their rows in a small font at the top of the panel, ran past its frame and showed one cramped hint line. The long \"Keyboard and mouse\" label overflowed its button in the pause list and used the Video icon. Key names with signs the font lacks (\"Num *\", \"\\ (ISO)\") lost them, and a sensitivity set in the launcher off the page's steps (9.8) showed as 3.0.\n\n**After:** rows use the menus' medium font, centred with the Camera page's spacing, scroll past seven rows with a mark, and the hint box shows two lines (Toggle/Select, Back). In the pause list the game's Controls row reads \"Controller\", and under it \"Keyb. and Mouse\" at full size with a keyboard icon. Such keys read as words (\"Num multiply\", \"ISO backslash\"), and an off-step sensitivity shows as it is.\n\n**How:** shared row drawing in rac2/host/page_rows.c; the mods' pause rows placed by row_kind in options.c; key words and step choices in keyboard_mouse/controls.hpp",
+      "mergedAt": "2026-11-29T16:40:30Z"
+     },
+     {
+      "number": 1043,
+      "title": "fix(rac2): PAL Mega Turret game fix, on by default",
+      "author": "Lynder063",
+      "untrustedBody": "Before: on the PAL disc a thrown Mega Turret (Megaturret glove) lands and bobs on its stalk and never fires. Its unfold (state 2) waits for the animation to reach 6.5, but PAL steps it 1.2 frames a tick (9.6, 10.8, then back to 0), so it never gets there. This is the PS2 game's own bug: checked on the real PAL disc in PCSX2 with its game database patch off (turret in state 2 for 5 s, never state 3). PCSX2 patches it for SCES-51607 in GameIndex.yaml (the 6.5 load, 0x3c0140d0, to 1.0, 0x3c013f80). USA v1.01 and v2.00 step 1.0 a tick and work.\n\nAfter: a new game fix, PAL Mega Turret (`fix_pal_megaturret`, PAL only, on by default, in the launcher's Differences from the original and the in-game menu). On, it does what PCSX2's patch does: after PAL's turret update (func_00307CE8, PAL's own copy), a turret still unfolding past 1.0 starts its targeting animation and targets. Off (Original) keeps the disc's turret that never fires.\n\nHow: host/megaturret_pal.c wraps func_00307CE8, built for PAL ",
+      "mergedAt": "2026-11-29T18:10:06Z"
+     },
+     {
+      "number": 1044,
+      "title": "fix(rac2): small drops pay bolts by the level's own limit",
+      "author": "Lynder063",
+      "untrustedBody": "Before: on every disc, small bolt drops (crates, enemies) paid five times their value with no cap, whatever the play rate. On PAL Barlow, 8 crate hits at a rate of 750 bolts a minute gave 1450 bolts; the PS2 gives 31.\n\nAfter: drops follow the game's catch-up rule with the loaded level's own limit, as on PS2: the same 8 hits give 32 (rate 0: 1450, as retail; rule off: unchanged).\n\nHow: each level's copy of moby_spawn_bolt_pickups forms the limit in its own lui/addiu (300 on Aranos, 600 on Barlow). The port's C used the executable's placeholder 0x77FCB227 (or level 0's value). A first rac2 decomp patch makes the four copies of that C call a host function (port/game/rac2/host/bolt_limit.c), which reads the pair from the loaded level's copy in memory. The PS2 build of the decomp is unchanged.\n\nTested: Windows, PAL Barlow, crate pile, 8 wrench hits with the rate written into memory (rate 750, 250, 0, rule off). Limit read from memory: 300 on level 0 and 600 on level 4 on PAL, USA v1.01 and ",
+      "mergedAt": "2026-11-29T19:26:53Z"
+     },
+     {
+      "number": 1045,
+      "title": "fix(rac2-pal): enemies knocked into the air fall to the ground again",
+      "author": "Lynder063",
+      "untrustedBody": "Before: on PAL, an enemy hit hard enough to fly (Minirocket Tube, Plasma Coil) used the wrong motion. On Boldan the Elite Thugs knocked off their strips clipped through the map or stood up again in the air after a short fall, and did not fall to their death. The same goes for the flame robots on Aranos and, likely, every enemy's hit reaction on every planet (73 PAL call sites use this step).\n\nAfter: knocked-off enemies fly and land or fall the way they do in USA v1.01.\n\nHow: PAL has v1.01's hit-reaction step (func_002B1C20) only as level 0's copy, func_L00_00329930. Its C reads g_ground_check_inhibit through a build name, ref_L00_00327858_02, whose value is the executable's 0x001A8D50. hostgen kept that address for the level copy. There it is the text \"shrub patch-light\", never 0, so every hit reaction took the planet gravity step. hostgen now gives such a name the level's place of the executable datum (level_data: 0x001A9070), as it already did for a `D_` name. In USA v2.00 three leve",
+      "mergedAt": "2026-11-29T20:14:42Z"
+     },
+     {
+      "number": 1046,
+      "title": "fix(rac2): name the line-vs-triangles test's addresses so USA v2.00 gets its own",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: on USA v2.00, crate pieces, enemy bits and ammo pickups bounced, hung in the air or sank. TestLineVsGatheredTris (0x00278CE0) has functional C with v1.01's addresses as numbers (triangles 0x1C0200, hit record 0x1BAF80). v2.00 has both 0x80 lower, so it read another list and wrote its hits in the wrong place.\n\nAfter: an override per disc writes the two addresses as names, which the release carry maps (v2.00: 0x1C0180, 0x1BAF00; PAL keeps v1.01's). The decomp C is unchanged.\n\nHow: port/game/rac2-*/hand/ override of the function, the functional C with named data.\n\nTested:\n- v2.00 disc on Windows: a crate route on Oozla bounced before; with these addresses patched in, pieces and ammo settle.\n- v1.01 in the container: same route, positions identical every frame before and after.\n- Generated C: v1.01 and PAL keep 0x1C0200/0x1BAF80, v2.00 gets 0x1C0180/0x1BAF00.\n- ctest rac2 call_abi, host_table, stub_calls pass.\nNot tested: PAL with this build (same addresses as v1.01).",
+      "mergedAt": "2026-11-29T22:25:14Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "llesieur99",
+    "Lynder063",
+    "nickyyOO",
+    "Veradictus"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 477,
+      "title": "Unable to manually switch ship weapons during space combat",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 478,
+      "title": "Incorrect Fog Rendering in 16:9 During Ship Missions",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 479,
+      "title": "Missing Smoke Effect After Customising Ship at Slim Cognito’s Ship Shack",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 480,
+      "title": "Electrolyzer Puzzle Music Does Not Play on Planet Smolg",
+      "author": "kwfrrb562c-boop"
+     }
+    ],
+    "closed": [
+     {
+      "number": 474,
+      "title": "Bug #14 – Visibomb Gun completely non-functional",
+      "author": "kwfrrb562c-boop"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "b7f7922e0bc6f6ca3c3cfc08b3f5741fa684b78c",
+       "title": "chore(us): carry 6ea1aaa9's L01_00391F98.c to the version map",
+       "author": "llesieur99",
+       "date": "2026-11-29T19:19:45Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 1,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 7191000,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16398,
+      "total": 16592
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7191000,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16398,
+      "total": 16592
+     }
+    }
+   },
+   "contributors": [
+    "llesieur99"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 201,
+      "title": "Match 13 NTSC-U menu functions",
+      "author": "cadelass",
+      "untrustedBody": "Adds 13 exact NTSC-U matches in one commit.\n\n- Resident menu: `func_0048A170`\n- Level 00 Multiplayer Menu: `func_L00_004F89B0`, `func_L00_004FBC20`, `func_L00_00506128`, `func_L00_00507498`, `func_L00_00507CE0`, `func_L00_00546E70`, `func_L00_00726AA8`, `func_L00_00739F70`, `func_L00_00762138`, `func_L00_00779DD0`, `func_L00_0077C5C8`, `func_L00_0077C668`\n\nAll 13 final sources compiled and matched the current NTSC-U catalogue. The relocation checker verified 58 references with zero mismatches or unresolved references. Both progress checks passed.\n\nThe legacy overlay table truncates `func_L00_00546E70` and `func_L00_00779DD0`. The current catalogue and retail ELF were used for those two comparisons. A full build and a PAL binary comparison are pending. The PAL report does not count these additions."
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "cadelass"
+   ]
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 403,
+      "title": "List bolt-multiplier",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #401, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #401"
+     },
+     {
+      "number": 404,
+      "title": "List ryno-ammo-drops",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #402, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #402"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 401,
+      "title": "Submit: Bolt Multiplier",
+      "author": "glawks"
+     },
+     {
+      "number": 402,
+      "title": "Submit: RYNO Ammo Drops",
+      "author": "glawks"
+     },
+     {
+      "number": 405,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     }
+    ],
+    "closed": [
+     {
+      "number": 405,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  }
+ ]
+}
