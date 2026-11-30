@@ -26,6 +26,7 @@ import {
   PLATFORM_LABEL,
   TRUST_LABEL,
   ago,
+  readmeCut,
   renderedAt,
   apiFits,
   dependents,
@@ -347,6 +348,14 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
             <section id="about" className="m-in scroll-mt-6" style={{ "--i": 5 } as CSSProperties}>
               <H2>Read me</H2>
               {mod.readme?.trim() ? <Markdown base={where.page} anchors>{mod.readme}</Markdown> : <p className="text-soft">{mod.description}</p>}
+              {readmeCut(mod.readme ?? "") && (
+                <p className="mt-6 rounded-lg border-l-2 border-amber bg-amber/10 px-4 py-3 text-soft">
+                  This text is too long for the list, so it stops here.{" "}
+                  <a href={where.text} className="text-amber" rel="nofollow ugc noopener">
+                    Read all of it on GitHub
+                  </a>
+                </p>
+              )}
             </section>
 
             <section id="relationships" className="m-in scroll-mt-6" style={{ "--i": 6 } as CSSProperties}>

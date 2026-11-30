@@ -235,14 +235,20 @@ const safeReadmeFile = (f?: string) => (f && /\.md$/.test(f) && !f.startsWith("/
 /**
  * Where a mod's texts live in its repository, at the release shown (`ref`, its tag; HEAD when there is none).
  * `folder` is the mod's folder, what the changelogs' relative links are read against. `page` is the folder of
- * the file the page text came from (the index's readmeFile), what that text's links are read against. `readme`
- * is the mod's README.md on GitHub, given only when the page text is another file.
+ * the file the page text came from (the index's readmeFile), what that text's links are read against. `text`
+ * is that file on GitHub. `readme` is the mod's README.md on GitHub, given only when the page text is another file.
  */
-export function repoLinks(mod: Pick<Mod, "repo" | "path" | "readmeFile">, ref?: string): { folder: string; page: string; readme?: string } {
+export function repoLinks(mod: Pick<Mod, "repo" | "path" | "readmeFile">, ref?: string): { folder: string; page: string; text: string; readme?: string } {
   const folder = `${mod.repo.replace(/\/$/, "")}/blob/${ref || "HEAD"}/${mod.path ? `${mod.path.replace(/^\/|\/$/g, "")}/` : ""}`;
   const file = safeReadmeFile(mod.readmeFile);
-  return { folder, page: folder + file.slice(0, file.lastIndexOf("/") + 1), ...(file !== "README.md" && { readme: `${folder}README.md` }) };
+  return { folder, page: folder + file.slice(0, file.lastIndexOf("/") + 1), text: folder + file, ...(file !== "README.md" && { readme: `${folder}README.md` }) };
 }
+
+/** The index keeps at most this many bytes of a readme (openrac-mods tools/build_index.py, MAX_TEXT) and drops the rest. */
+export const README_LIMIT = 64 * 1024;
+
+/** Whether the index cut this readme at its limit. A cut can drop up to 3 bytes of a split character. */
+export const readmeCut = (text: string) => new TextEncoder().encode(text).length >= README_LIMIT - 3;
 
 // ---------- media ----------
 
@@ -275,7 +281,7 @@ export const GAME_LABEL: Record<string, string> = {
   rac5: "Size Matters",
   rac6: "Secret Agent Clank",
 };
-export const DISC_LABEL: Record<string, string> = { pal: "PAL", ntsc: "NTSC-U", "ntsc-j": "NTSC-J" };
+export const DISC_LABEL: Record<string, string> = { pal: "PAL", ntsc: "NTSC-U", ntsc2: "NTSC-U v2.00", "ntsc-j": "NTSC-J" };
 export const PLATFORM_LABEL: Record<string, string> = {
   any: "Any system",
   "linux-x86_64": "Linux",
