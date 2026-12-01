@@ -55,7 +55,7 @@ export const isWithdrawn = (revoked: Revoked[], id: string) => revoked.some((r) 
 /** Shown in the lists: not withdrawn, and not held for review (its newest version waits for a person to look at it). */
 export const isShown = (m: Mod, revoked: Revoked[]) => !isWithdrawn(revoked, m.id) && !m.held;
 
-/** The labels of how much OpenRAC checked a mod, with their icon and meaning. Not checked is the one in coral. */
+/** The labels of how much OpenRAC checked a mod, with their icon and meaning. Not checked is the one with a filled amber label. */
 export const TRUST_LABEL: Record<Trust, { icon: string; text: string; hint: string }> = {
   openrac: { icon: "◆", text: "OpenRAC", hint: "Made in OpenRAC's own repository. Its code is reviewed." },
   verified: { icon: "✔", text: "Verified", hint: "We looked at this mod when it was added. Updates are checked by a machine only." },

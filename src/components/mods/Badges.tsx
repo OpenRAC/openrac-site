@@ -68,9 +68,26 @@ export function DiscBadges({ games }: { games: Record<string, string[]> }) {
   );
 }
 
+const ICON_PATH: Record<Trust, string> = {
+  openrac: "M8 1.5L14.5 8 8 14.5 1.5 8z",
+  verified: "M3 8.5l3.2 3.2L13 4.8",
+  trusted: "M8 1.5l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.3 4.1 13.5l.8-4.4-3.2-3 4.4-.6z",
+  unchecked: "M8 3.5v5.5M8 11.6v.9",
+};
+
+/** The label's icon as a drawn shape, so it sits on the text's middle line whatever the font does. */
+function TrustIcon({ trust }: { trust: Trust }) {
+  const line = trust === "verified" || trust === "unchecked";
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 flex-none text-amber" fill={line ? "none" : "currentColor"} stroke={line ? "currentColor" : "none"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d={ICON_PATH[trust]} />
+    </svg>
+  );
+}
+
 /**
  * How much OpenRAC checked the mod: an amber icon and plain words, its meaning in the tooltip. Not checked
- * is the one label in coral, on a faint coral fill (the only one with padding), so it stands out in a list.
+ * is the one label in amber, on a faint amber fill (the only one with padding), so it stands out in a list.
  * `edge`: the badge starts a line, so even Not checked's icon lines up with the text above.
  * `boxed`: a small framed tag of its own, for a line that explains the label beside or under it.
  */
@@ -81,17 +98,15 @@ export function TrustBadge({ trust, big = false, edge = false, boxed = false }: 
   return (
     <span
       title={t.hint}
-      className={`inline-flex flex-none items-center gap-1 whitespace-nowrap rounded py-0.5 font-medium leading-[1.4] ${big ? "text-[14px]" : "text-[13px]"} ${
+      className={`inline-flex flex-none items-center gap-1.5 whitespace-nowrap rounded py-0.5 font-medium leading-[1.4] ${big ? "text-[14px]" : "text-[13px]"} ${
         boxed
-          ? `rounded-md pl-1.5 pr-2 ring-1 ring-inset ${risk ? "bg-coral/15 font-semibold text-coral ring-coral/30" : "bg-white/[0.04] text-hi ring-white/10"}`
+          ? `rounded-md pl-1.5 pr-2 ring-1 ring-inset ${risk ? "bg-amber/15 font-semibold text-amber ring-amber/30" : "bg-white/[0.04] text-hi ring-white/10"}`
           : risk
-            ? `bg-coral/15 pl-1 pr-1.5 font-semibold text-coral ${edge ? "-ml-1" : ""}`
+            ? `bg-amber/15 pl-1 pr-1.5 font-semibold text-amber ${edge ? "-ml-1" : ""}`
             : "text-soft"
       }`}
     >
-      <b aria-hidden className={`w-3.5 text-center ${risk ? "font-bold text-coral" : "font-normal text-amber"}`}>
-        {t.icon}
-      </b>
+      <TrustIcon trust={trust} />
       {t.text}
     </span>
   );

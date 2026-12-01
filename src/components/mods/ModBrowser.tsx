@@ -351,7 +351,7 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
               toggle={() => toggleTrustRow(r.trusts)}
               label={r.label}
               n={countBy((m) => !!m.trust && r.trusts.includes(m.trust) && passCat(m) && passDisc(m))}
-              extra={r.risk ? <span aria-hidden className="size-1.5 flex-none rounded-full bg-coral" /> : undefined}
+              extra={r.risk ? <span aria-hidden className="size-1.5 flex-none rounded-full bg-amber" /> : undefined}
             />
           ))}
         </SideGroup>
