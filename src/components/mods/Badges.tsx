@@ -88,10 +88,9 @@ function TrustIcon({ trust }: { trust: Trust }) {
 /**
  * How much OpenRAC checked the mod: an amber icon and plain words, its meaning in the tooltip. Not checked
  * is the one label in amber, on a faint amber fill (the only one with padding), so it stands out in a list.
- * `edge`: the badge starts a line, so even Not checked's icon lines up with the text above.
  * `boxed`: a small framed tag of its own, for a line that explains the label beside or under it.
  */
-export function TrustBadge({ trust, big = false, edge = false, boxed = false }: { trust?: Trust; big?: boolean; edge?: boolean; boxed?: boolean }) {
+export function TrustBadge({ trust, big = false, boxed = false }: { trust?: Trust; big?: boolean; boxed?: boolean }) {
   if (!trust) return null;
   const t = TRUST_LABEL[trust];
   const risk = trust === "unchecked";
@@ -102,7 +101,7 @@ export function TrustBadge({ trust, big = false, edge = false, boxed = false }: 
         boxed
           ? `rounded-md pl-1.5 pr-2 ring-1 ring-inset ${risk ? "bg-amber/15 font-semibold text-amber ring-amber/30" : "bg-white/[0.04] text-hi ring-white/10"}`
           : risk
-            ? `bg-amber/15 pl-1 pr-1.5 font-semibold text-amber ${edge ? "-ml-1" : ""}`
+            ? "bg-amber/15 px-1.5 font-semibold text-amber"
             : "text-soft"
       }`}
     >

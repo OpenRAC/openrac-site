@@ -115,7 +115,7 @@ function ModRow({ mod, now, query, picked, onPick, i }: { mod: SlimMod; now: num
         </p>
         {/* Below the widest layout the label and kind sit under the line. */}
         <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 xl:hidden">
-          <TrustBadge trust={mod.trust} edge />
+          <TrustBadge trust={mod.trust} />
           <Kind mod={mod} />
           {mod.works !== "release" && <span className="text-[13px] text-amber">{mod.works === "dev" ? "Dev build only" : "Needs a newer launcher"}</span>}
           <span className="text-[13px] tabular-nums text-dim sm:hidden">
@@ -124,7 +124,7 @@ function ModRow({ mod, now, query, picked, onPick, i }: { mod: SlimMod; now: num
         </p>
       </div>
       <span className="max-xl:hidden">
-        <TrustBadge trust={mod.trust} edge />
+        <TrustBadge trust={mod.trust} />
       </span>
       <span className="grid max-xl:hidden">
         <Kind mod={mod} />
