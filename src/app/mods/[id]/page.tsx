@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition, type CSSProperties, type ReactNode } from "react";
+import { Fragment, ViewTransition, type CSSProperties, type ReactNode } from "react";
 import { GithubIcon } from "@/components/ui/icons";
 import Boundary from "@/components/ui/Boundary";
 import Markdown from "@/components/ui/Markdown";
@@ -20,17 +20,20 @@ import { withDetails } from "@/lib/mods/details";
 import { getDiscussion } from "@/lib/mods/discussion";
 import { CONTENT_RULES } from "@/lib/mods/links";
 import {
-  DISC_LABEL,
   GAME_LABEL,
   IMPACT_LABEL,
   PLATFORM_LABEL,
   TRUST_LABEL,
-  ago,
+  agoLong,
+  discList,
+  discNames,
+  formatDate,
+  formatNumber,
+  gameLabel,
   readmeCut,
   renderedAt,
   apiFits,
   dependents,
-  formatCount,
   isRevoked,
   isWithdrawn,
   latest,
@@ -189,6 +192,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
     .map((g) => ({ id: g, n: shownMods.filter((m) => m.games[g]).length }))
     .sort((a, b) => b.n - a.n);
   const kind = mod.type === "native" ? "⚠ Runs code" : mod.type === "script" ? "⚙ Script" : mod.type === "pack" ? "▤ Modpack" : "◫ Data pack";
+  const discs = discNames(mod.games); // each kept whole on one line: no break inside "NTSC-U"
   const row = (k: string, x: ReactNode) =>
     x ? (
       <div key={k} className="grid grid-cols-[96px_minmax(0,1fr)] gap-x-4 border-t border-line py-2.5 first:border-0">
@@ -205,7 +209,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
       <SideGroup title="Games">
         {perGame.map((g) => (
           <Link key={g.id} href={g.id === perGame[0]?.id ? "/mods" : `/mods?game=${g.id}`} className={sideItem(gameIds.includes(g.id))}>
-            {GAME_LABEL[g.id] ?? g.id}
+            {gameLabel(g.id)}
             <Count n={g.n} />
           </Link>
         ))}
@@ -385,8 +389,8 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
                           <span className="font-semibold tabular-nums text-hi">{ver.version}</span>
                           {ver.prerelease && <span className="rounded bg-amber/10 px-2 text-[12px] text-amber">Pre-release</span>}
                           {gone && <span className="rounded bg-ink-deep px-2 text-[12px] text-dim">Withdrawn</span>}
-                          <span className="text-[13px] text-dim">{new Date(ver.released).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
-                          <span className="text-[13px] text-dim">{Object.values(ver.games).flat().map((d) => DISC_LABEL[d] ?? d).join(", ")}</span>
+                          <span className="text-[13px] text-dim">{formatDate(ver.released)}</span>
+                          <span className="text-[13px] text-dim">{discList(ver.games)}</span>
                           {ver.size > 0 && <span className="text-[13px] tabular-nums text-dim">{formatSize(ver.size)}</span>}
                           <span className="text-[13px] text-dim">{ver.api ? `interface ${ver.api}` : ""}</span>
                           <span className="ml-auto"><Fold /></span>
@@ -439,7 +443,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
                           {c.avatar && <Image src={c.avatar} alt="" width={22} height={22} className="size-[22px] rounded-full" />}
                           <span className="text-hi">{c.author}</span>
                           <a href={c.url} className="text-dim no-underline hover:underline" rel="nofollow ugc noopener">
-                            {new Date(c.created).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                            {formatDate(c.created)}
                           </a>
                         </p>
                         <Markdown base={discussionUrl}>{c.body}</Markdown>
@@ -463,10 +467,10 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
               <H2>Details</H2>
               <dl className="text-[14.5px]">
                 {row("Version", v?.version)}
-                {row("Updated", ago(mod.updated, now))}
-                {row("Downloads", <span title={mod.downloads.toLocaleString("en-US")}>{formatCount(mod.downloads)}</span>)}
-                {row("Game", gameIds.map((g) => GAME_LABEL[g] ?? g).join(", "))}
-                {row("Discs", [...new Set(Object.values(mod.games).flat())].map((d) => DISC_LABEL[d] ?? d).join(", "))}
+                {row("Updated", <time dateTime={mod.updated} title={formatDate(mod.updated)}>{agoLong(mod.updated, now)}</time>)}
+                {row("Downloads", formatNumber(mod.downloads))}
+                {row(gameIds.length > 1 ? "Games" : "Game", gameIds.map(gameLabel).join(", "))}
+                {row("Discs", discs.length > 0 && discs.map((d, i) => <Fragment key={d}>{i > 0 && ", "}<span className="whitespace-nowrap">{d}</span></Fragment>))}
                 {row("Systems", Object.keys(v?.platforms ?? {}).map((p) => PLATFORM_LABEL[p] ?? p).join(", ") || (mod.type === "pack" ? "Any" : null))}
                 {row("Size", v?.size ? formatSize(v.size) : null)}
                 {row("License", mod.license ?? "Not stated")}

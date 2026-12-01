@@ -1,4 +1,4 @@
-import { DISC_LABEL, IMPACT_LABEL, TRUST_LABEL, TYPE_LABEL, type Works } from "@/lib/mods/logic";
+import { discLabel, IMPACT_LABEL, TRUST_LABEL, TYPE_LABEL, type Works } from "@/lib/mods/logic";
 import type { Impact, ModType, Trust } from "@/lib/mods/types";
 
 // min-w-0 and a truncating label: in a one-line row (a mod card) a long badge shortens with "…" instead of spilling out.
@@ -61,7 +61,7 @@ export function DiscBadges({ games }: { games: Record<string, string[]> }) {
         .filter((d, i, all) => all.indexOf(d) === i)
         .map((d) => (
           <span key={d} className={`${pill} bg-ink-deep text-soft`}>
-            {DISC_LABEL[d] ?? d}
+            {discLabel(d)}
           </span>
         ))}
     </>

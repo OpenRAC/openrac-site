@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ago, CHECKED, DISC_LABEL, formatCount, GAME_LABEL, gameOf, SORTS, sortMods, TRUSTS, type Sort } from "@/lib/mods/logic";
+import { ago, CHECKED, discLabel, formatCount, formatNumber, gameLabel, gameOf, SORTS, sortMods, TRUSTS, type Sort } from "@/lib/mods/logic";
 import { closest, prepare, search } from "@/lib/mods/search";
 import type { SlimMod } from "@/lib/mods/slim";
 import type { Trust } from "@/lib/mods/types";
@@ -130,7 +130,7 @@ function ModRow({ mod, now, query, picked, onPick, i }: { mod: SlimMod; now: num
         <Kind mod={mod} />
         {mod.works !== "release" && <span className="pl-5 text-[12.5px] text-amber">{mod.works === "dev" ? "Dev build only" : "Needs a newer launcher"}</span>}
       </span>
-      <span className="grid text-right text-[14px] tabular-nums text-soft max-xl:hidden" title={`${mod.downloads.toLocaleString("en-US")} downloads`}>
+      <span className="grid text-right text-[14px] tabular-nums text-soft max-xl:hidden" title={`${formatNumber(mod.downloads)} downloads`}>
         {formatCount(mod.downloads)}
         <small className="text-[12.5px] text-dim">{ago(mod.updated, now)}</small>
       </span>
@@ -187,7 +187,7 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
     return [...n].sort((a, b) => b[1] - a[1]).map(([id, count]) => ({ id, count }));
   }, [mods, dev]);
   const game = games.some((g) => g.id === params.get("game")) ? params.get("game")! : (games[0]?.id ?? "rac1");
-  const gameName = GAME_LABEL[game] ?? game;
+  const gameName = gameLabel(game);
 
   const [allPicked, setPicked] = usePicked();
   // Picks of mods no longer listed are dropped from view (and from the next save).
@@ -360,7 +360,7 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
       {discs.length > 1 && (
         <SideGroup title="Disc">
           {discs.map((d) => (
-            <CheckRow key={d} on={discOn.has(d)} toggle={() => toggleDisc(d)} label={DISC_LABEL[d] ?? d} n={countBy((m) => m.games[game]?.includes(d) && passCat(m) && passTrust(m))} />
+            <CheckRow key={d} on={discOn.has(d)} toggle={() => toggleDisc(d)} label={discLabel(d)} n={countBy((m) => m.games[game]?.includes(d) && passCat(m) && passTrust(m))} />
           ))}
         </SideGroup>
       )}
@@ -421,7 +421,7 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
                   onClick={() => setParams({ game: g.id === games[0].id ? null : g.id, disc: null, cat: null })}
                   className={`game-tab relative flex min-h-11 flex-none items-center gap-2 whitespace-nowrap text-[15px] font-medium transition-colors ${game === g.id ? "text-hi" : "text-dim hover:text-soft"}`}
                 >
-                  {GAME_LABEL[g.id] ?? g.id}
+                  {gameLabel(g.id)}
                   <span className={`text-[13px] font-normal tabular-nums ${game === g.id ? "text-amber" : "text-dim"}`}>{g.count}</span>
                 </button>
               ))}

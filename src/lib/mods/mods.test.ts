@@ -6,6 +6,12 @@ import { checkIndex, httpsUrl, indexUrls, loadCatalog, merge, withRetry, type Fe
 import {
   gameOf,
   ago,
+  agoLong,
+  discLabel,
+  discList,
+  formatDate,
+  formatNumber,
+  gameLabel,
   apiFits,
   changeSet,
   compareSemver,
@@ -160,6 +166,25 @@ test("words", () => {
   assert.equal(ago("2026-10-28T00:00:00Z", NOW), "3d ago");
   assert.equal(ago("2026-09-20T00:00:00Z", NOW), "5w ago");
   assert.equal(ago("2026-07-01T00:00:00Z", NOW), "4mo ago");
+});
+
+test("details words: sentence case dates, named discs and games, full numbers", () => {
+  assert.equal(agoLong("2026-10-31T00:00:00Z", NOW), "Today");
+  assert.equal(agoLong("2026-10-30T00:00:00Z", NOW), "Yesterday");
+  assert.equal(agoLong("2026-10-28T00:00:00Z", NOW), "3 days ago");
+  assert.equal(agoLong("2026-10-21T00:00:00Z", NOW), "10 days ago");
+  assert.equal(agoLong("2026-09-20T00:00:00Z", NOW), "5 weeks ago");
+  assert.equal(agoLong("2026-07-01T00:00:00Z", NOW), "4 months ago");
+  assert.equal(agoLong("2024-07-01T00:00:00Z", NOW), "2 years ago");
+  // Every disc id OpenRAC has (games/*/game.json) gets a name.
+  for (const [id, name] of Object.entries({ pal: "PAL", pal1: "PAL v1.00", ntsc: "NTSC-U", ntsc2: "NTSC-U v2.00", jp: "NTSC-J" })) assert.equal(discLabel(id), name);
+  assert.equal(discLabel("kr"), "KR"); // unknown: never a lower-case code
+  assert.equal(discList({ rac1: ["pal", "ntsc"], rac2: ["ntsc", "pal", "ntsc2"] }), "PAL, NTSC-U, NTSC-U v2.00");
+  assert.equal(gameLabel("rac2"), "Going Commando");
+  assert.equal(gameLabel("rac9"), "rac9");
+  assert.equal(formatNumber(242), "242");
+  assert.equal(formatNumber(1234567), "1,234,567");
+  assert.equal(formatDate("2026-11-30T23:30:00Z"), "30 Nov 2026");
 });
 
 test("search: name first, tags, typo forgiven, AND across words", () => {

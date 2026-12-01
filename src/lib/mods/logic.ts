@@ -281,7 +281,15 @@ export const GAME_LABEL: Record<string, string> = {
   rac5: "Size Matters",
   rac6: "Secret Agent Clank",
 };
-export const DISC_LABEL: Record<string, string> = { pal: "PAL", ntsc: "NTSC-U", ntsc2: "NTSC-U v2.00", "ntsc-j": "NTSC-J" };
+/** Disc ids as OpenRAC names them (games/<game>/game.json in OpenRAC/OpenRAC), the same words the launcher shows. */
+export const DISC_LABEL: Record<string, string> = {
+  pal: "PAL",
+  pal1: "PAL v1.00",
+  ntsc: "NTSC-U",
+  ntsc2: "NTSC-U v2.00",
+  jp: "NTSC-J",
+  "ntsc-j": "NTSC-J",
+};
 export const PLATFORM_LABEL: Record<string, string> = {
   any: "Any system",
   "linux-x86_64": "Linux",
@@ -300,7 +308,37 @@ export function formatCount(n: number): string {
   return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
 }
 
-/** "today", "3d ago", "5w ago", "4mo ago", "2y ago". */
+/** A game's name: "rac2" -> "Going Commando". An unknown id shows as it is. */
+export const gameLabel = (id: string) => GAME_LABEL[id] ?? id;
+
+/** A disc's name: "ntsc2" -> "NTSC-U v2.00". An unknown id shows in capitals, never as a raw lower-case code. */
+export const discLabel = (id: string) => DISC_LABEL[id] ?? id.toUpperCase();
+
+/** All discs of a mod's games, each named once: ["PAL", "NTSC-U", "NTSC-U v2.00"]. */
+export const discNames = (games: Record<string, string[]>) => [...new Set(Object.values(games).flat().map(discLabel))];
+
+/** The same as one line: "PAL, NTSC-U, NTSC-U v2.00". */
+export const discList = (games: Record<string, string[]>) => discNames(games).join(", ");
+
+/** 1234567 -> "1,234,567". */
+export const formatNumber = (n: number) => n.toLocaleString("en-US");
+
+/** "30 Nov 2026". */
+export const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** "Today", "Yesterday", "3 days ago", "2 weeks ago", "4 months ago", "2 years ago": for a value on its own line. */
+export function agoLong(iso: string, now: number): string {
+  const d = Math.floor((now - Date.parse(iso)) / DAY);
+  const n = (k: number, unit: string) => `${k} ${unit}${k === 1 ? "" : "s"} ago`;
+  if (d < 1) return "Today";
+  if (d < 2) return "Yesterday";
+  if (d < 14) return n(d, "day");
+  if (d < 60) return n(Math.floor(d / 7), "week");
+  if (d < 730) return n(Math.floor(d / 30), "month");
+  return n(Math.floor(d / 365), "year");
+}
+
+/** "today", "3d ago", "5w ago", "4mo ago", "2y ago": short, for inside a line of text. */
 export function ago(iso: string, now: number): string {
   const d = Math.floor((now - Date.parse(iso)) / DAY);
   if (d < 1) return "today";
