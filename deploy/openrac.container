@@ -31,8 +31,9 @@ Environment=SITE_URL=https://openrac.dev
 # Without the app, GITHUB_TOKEN=... in the env file works too. Create the file first (the unit does not
 # start if it is missing), then uncomment what you use:
 #EnvironmentFile=%h/.config/openrac/openrac.env
-#Secret=openrac-github-app,type=mount,target=/run/secrets/github-app.pem,mode=0400,uid=1000
-#Environment=GITHUB_APP_PRIVATE_KEY_FILE=/run/secrets/github-app.pem
+# The key goes outside /run: with ReadOnly=true, crun 1.31 (podman 6.2) cannot mount a secret under /run.
+#Secret=openrac-github-app,type=mount,target=/secrets/github-app.pem,mode=0400,uid=1000
+#Environment=GITHUB_APP_PRIVATE_KEY_FILE=/secrets/github-app.pem
 
 # Card backdrops: a folder on this machine with rac1-bg.webp, rac1us-bg.webp, gc-bg.webp, uya-bg.webp, deadlocked-bg.webp, going-mobile-bg.webp, size-matters-bg.webp and sac-bg.webp.
 # Drop files in (or replace them); no rebuild or restart is needed. They are not in the

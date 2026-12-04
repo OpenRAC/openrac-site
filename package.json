@@ -39,6 +39,18 @@
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.5"
     },
-    "playwright-core": "$@playwright/test"
+    "playwright-core": "$@playwright/test",
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    }
+  },
+  "allowScripts": {
+    "unrs-resolver": false
   }
 }

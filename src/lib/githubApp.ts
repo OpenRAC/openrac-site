@@ -58,12 +58,21 @@ function log(code: string, extra: Record<string, unknown>) {
 
 type Fetcher = typeof fetch;
 
+/**
+ * Plain fetch, not the one Next.js wraps. During a static render Next turns a `no-store` fetch into a
+ * "this page is dynamic" error instead of sending it, so the token request would fail on every
+ * prerender and leave the page on GITHUB_TOKEN. The token is our own sign-in, not page data: it never
+ * belongs in Next's cache or in its static/dynamic decision.
+ */
+const plainFetch: Fetcher = (input, init) =>
+  ((globalThis.fetch as Fetcher & { _nextOriginalFetch?: Fetcher })._nextOriginalFetch ?? globalThis.fetch)(input, init);
+
 let cached: { token: string; until: number } | null = null;
 let inflight: Promise<string | undefined> | null = null;
 let failedUntil = 0;
 
 /** The installation token, made or reused; undefined when the app is not set up or GitHub refused it (retried after a minute). */
-export async function appToken(config = appConfig(), doFetch: Fetcher = fetch, now = Date.now()): Promise<string | undefined> {
+export async function appToken(config = appConfig(), doFetch: Fetcher = plainFetch, now = Date.now()): Promise<string | undefined> {
   if (!config) return undefined;
   if (cached && now < cached.until) return cached.token;
   if (now < failedUntil) return undefined;
