@@ -192,8 +192,9 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
     .map((g) => ({ id: g, n: shownMods.filter((m) => m.games[g]).length }))
     .sort((a, b) => b.n - a.n);
   const kind = mod.type === "native" ? "⚠ Runs code" : mod.type === "script" ? "⚙ Script" : mod.type === "pack" ? "▤ Modpack" : "◫ Data pack";
-  // A modpack only lists other mods: no label, download or code of its own.
+  // A modpack only lists other mods: it runs no code of its own.
   const pack = mod.type === "pack";
+  const packMods = pack ? (v?.requires ?? []).flatMap((r) => byId.get(r.id) ?? []) : [];
   const discs = discNames(mod.games); // each kept whole on one line: no break inside "NTSC-U"
   const row = (k: string, x: ReactNode) =>
     x ? (
@@ -274,7 +275,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
               <span>
                 by <span className="text-hi">{mod.author}</span>
               </span>
-              {!pack && <TrustBadge trust={mod.trust} big />}
+              <TrustBadge trust={mod.trust} big />
               <span className="whitespace-nowrap">
                 <b aria-hidden className={`font-normal ${mod.type === "native" ? "text-amber" : "text-dim"}`}>{kind.slice(0, 1)}</b>
                 {kind.slice(1)}
@@ -333,10 +334,16 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
                 <H2>Safety</H2>
                 <dl className="text-[14.5px]">
                   {[
-                    pack
-                      ? ["Label", "A modpack has no label of its own. Each mod in it keeps its own label: check them under Requires."]
-                      : ["Label", mod.trust ? <span className="grid justify-items-start gap-1.5"><TrustBadge trust={mod.trust} boxed /><span>{TRUST_LABEL[mod.trust].hint}</span></span> : "Not stated by this list"],
-                    ["Runs", pack ? "What its mods run: each mod's page says" : mod.type === "native" ? "Code on your computer, outside the game's sandbox" : mod.type === "script" ? "Scripts in the game's sandbox: they can only change the game" : "Nothing: it only adds files"],
+                    ["Label", mod.trust ? <span className="grid justify-items-start gap-1.5"><TrustBadge trust={mod.trust} boxed /><span>{pack ? "The pack's own list. Each mod in it has its own label, below." : TRUST_LABEL[mod.trust].hint}</span></span> : "Not stated by this list"],
+                    ["Runs", pack ? "What each of its mods runs, below" : mod.type === "native" ? "Code on your computer, outside the game's sandbox" : mod.type === "script" ? "Scripts in the game's sandbox: they can only change the game" : "Nothing: it only adds files"],
+                    ...packMods.map((m) => [
+                      m.name,
+                      <span key={m.id} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        {m.trust ? <TrustBadge trust={m.trust} boxed /> : <span>No label</span>}
+                        <span>{m.type === "native" ? "⚠ Runs code" : m.type === "script" ? "⚙ Script" : "◫ Data pack"}</span>
+                        <Link href={`/mods/${m.id}`} prefetch={false} className="text-amber">Its safety</Link>
+                      </span>,
+                    ]),
                     ["Built", v?.built === "ci" ? <>Built by CI from tag <code className="rounded bg-ink-deep px-1.5 py-0.5 text-[13px] text-gold">{v.tag}</code></> : v?.built === "hand" ? "Uploaded by its author, not built by CI" : null],
                     ["Can reach", v?.scan ? (v.scan.labels.length ? <span className="flex flex-wrap gap-1.5">{v.scan.labels.map((l) => <span key={l} className="rounded bg-ink-deep px-2 py-0.5 text-[13px] text-soft">{l}</span>)}</span> : "Nothing outside the game") : null],
                     [v ? `New in ${v.version}` : "New", v?.scan ? (v.scan.new.length ? v.scan.new.join(", ") : "Nothing new it can reach") : null],
@@ -472,7 +479,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
               <dl className="text-[14.5px]">
                 {row("Version", v?.version)}
                 {row("Updated", <time dateTime={mod.updated} title={formatDate(mod.updated)}>{agoLong(mod.updated, now)}</time>)}
-                {row("Downloads", !pack && formatNumber(mod.downloads))}
+                {row("Downloads", formatNumber(mod.downloads))}
                 {row(gameIds.length > 1 ? "Games" : "Game", gameIds.map(gameLabel).join(", "))}
                 {row("Discs", discs.length > 0 && discs.map((d, i) => <Fragment key={d}>{i > 0 && ", "}<span className="whitespace-nowrap">{d}</span></Fragment>))}
                 {row("Systems", Object.keys(v?.platforms ?? {}).map((p) => PLATFORM_LABEL[p] ?? p).join(", ") || (mod.type === "pack" ? "Any" : null))}
