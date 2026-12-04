@@ -6,6 +6,12 @@ import { checkIndex, httpsUrl, indexUrls, loadCatalog, merge, withRetry, type Fe
 import {
   gameOf,
   ago,
+  agoLong,
+  discLabel,
+  discList,
+  formatDate,
+  formatNumber,
+  gameLabel,
   apiFits,
   changeSet,
   compareSemver,
@@ -17,6 +23,8 @@ import {
   latest,
   meets,
   newestFitting,
+  readmeCut,
+  README_LIMIT,
   repoLinks,
   sortMods,
   trendingScore,
@@ -126,19 +134,27 @@ test("repository links: the page text's links read next to its file, changelogs'
   const repo = "https://github.com/a/b";
   const at = "https://github.com/a/b/blob/m-v1.0.0/mods/m/";
   // No readmeFile (an older index, a modpack) or README.md: as before, everything in the mod's folder, no extra link.
-  assert.deepEqual(repoLinks({ repo, path: "mods/m" }, "m-v1.0.0"), { folder: at, page: at });
-  assert.deepEqual(repoLinks({ repo, path: "/mods/m/", readmeFile: "README.md" }, "m-v1.0.0"), { folder: at, page: at });
-  assert.deepEqual(repoLinks({ repo: `${repo}/`, path: "" }), { folder: "https://github.com/a/b/blob/HEAD/", page: "https://github.com/a/b/blob/HEAD/" });
+  assert.deepEqual(repoLinks({ repo, path: "mods/m" }, "m-v1.0.0"), { folder: at, page: at, text: `${at}README.md` });
+  assert.deepEqual(repoLinks({ repo, path: "/mods/m/", readmeFile: "README.md" }, "m-v1.0.0"), { folder: at, page: at, text: `${at}README.md` });
+  assert.deepEqual(repoLinks({ repo: `${repo}/`, path: "" }), { folder: "https://github.com/a/b/blob/HEAD/", page: "https://github.com/a/b/blob/HEAD/", text: "https://github.com/a/b/blob/HEAD/README.md" });
   // Another file: its own folder for the text, and the README.md linked.
-  assert.deepEqual(repoLinks({ repo, path: "mods/m", readmeFile: "HUB.md" }, "m-v1.0.0"), { folder: at, page: at, readme: `${at}README.md` });
-  assert.deepEqual(repoLinks({ repo, path: "mods/m", readmeFile: "docs/players/HUB.md" }, "m-v1.0.0"), { folder: at, page: `${at}docs/players/`, readme: `${at}README.md` });
-  assert.deepEqual(repoLinks({ repo, path: "", readmeFile: "docs/HUB.md" }, ""), { folder: "https://github.com/a/b/blob/HEAD/", page: "https://github.com/a/b/blob/HEAD/docs/", readme: "https://github.com/a/b/blob/HEAD/README.md" });
+  assert.deepEqual(repoLinks({ repo, path: "mods/m", readmeFile: "HUB.md" }, "m-v1.0.0"), { folder: at, page: at, text: `${at}HUB.md`, readme: `${at}README.md` });
+  assert.deepEqual(repoLinks({ repo, path: "mods/m", readmeFile: "docs/players/HUB.md" }, "m-v1.0.0"), { folder: at, page: `${at}docs/players/`, text: `${at}docs/players/HUB.md`, readme: `${at}README.md` });
+  assert.deepEqual(repoLinks({ repo, path: "", readmeFile: "docs/HUB.md" }, ""), { folder: "https://github.com/a/b/blob/HEAD/", page: "https://github.com/a/b/blob/HEAD/docs/", text: "https://github.com/a/b/blob/HEAD/docs/HUB.md", readme: "https://github.com/a/b/blob/HEAD/README.md" });
   // A name the index build would refuse (another index can send anything) counts as README.md.
   for (const readmeFile of ["../x.md", "docs/../../x.md", "/HUB.md", "HUB.txt", "https://x/HUB.md", "a\\b.md", ""]) {
-    assert.deepEqual(repoLinks({ repo, path: "mods/m", readmeFile }, "m-v1.0.0"), { folder: at, page: at }, readmeFile);
+    assert.deepEqual(repoLinks({ repo, path: "mods/m", readmeFile }, "m-v1.0.0"), { folder: at, page: at, text: `${at}README.md` }, readmeFile);
   }
   // The shared fixture records README.md for every mod but the pack.
   for (const m of fixture.mods) assert.equal(m.readmeFile, m.type === "pack" ? undefined : "README.md", m.id);
+});
+
+test("a readme the index cut at its limit is told apart", () => {
+  assert.equal(readmeCut("short"), false);
+  assert.equal(readmeCut("a".repeat(README_LIMIT)), true);
+  // The cut can drop a split character's first bytes: "é" is 2 bytes, so this one ends a byte short.
+  assert.equal(readmeCut("a".repeat(README_LIMIT - 3) + "é"), true);
+  assert.equal(readmeCut("a".repeat(README_LIMIT - 4)), false);
 });
 
 test("words", () => {
@@ -150,6 +166,25 @@ test("words", () => {
   assert.equal(ago("2026-10-28T00:00:00Z", NOW), "3d ago");
   assert.equal(ago("2026-09-20T00:00:00Z", NOW), "5w ago");
   assert.equal(ago("2026-07-01T00:00:00Z", NOW), "4mo ago");
+});
+
+test("details words: sentence case dates, named discs and games, full numbers", () => {
+  assert.equal(agoLong("2026-10-31T00:00:00Z", NOW), "Today");
+  assert.equal(agoLong("2026-10-30T00:00:00Z", NOW), "Yesterday");
+  assert.equal(agoLong("2026-10-28T00:00:00Z", NOW), "3 days ago");
+  assert.equal(agoLong("2026-10-21T00:00:00Z", NOW), "10 days ago");
+  assert.equal(agoLong("2026-09-20T00:00:00Z", NOW), "5 weeks ago");
+  assert.equal(agoLong("2026-07-01T00:00:00Z", NOW), "4 months ago");
+  assert.equal(agoLong("2024-07-01T00:00:00Z", NOW), "2 years ago");
+  // Every disc id OpenRAC has (games/*/game.json) gets a name.
+  for (const [id, name] of Object.entries({ pal: "PAL", pal1: "PAL v1.00", ntsc: "NTSC-U", ntsc2: "NTSC-U v2.00", jp: "NTSC-J" })) assert.equal(discLabel(id), name);
+  assert.equal(discLabel("kr"), "KR"); // unknown: never a lower-case code
+  assert.equal(discList({ rac1: ["pal", "ntsc"], rac2: ["ntsc", "pal", "ntsc2"] }), "PAL, NTSC-U, NTSC-U v2.00");
+  assert.equal(gameLabel("rac2"), "Going Commando");
+  assert.equal(gameLabel("rac9"), "rac9");
+  assert.equal(formatNumber(242), "242");
+  assert.equal(formatNumber(1234567), "1,234,567");
+  assert.equal(formatDate("2026-11-30T23:30:00Z"), "30 Nov 2026");
 });
 
 test("search: name first, tags, typo forgiven, AND across words", () => {

@@ -235,14 +235,20 @@ const safeReadmeFile = (f?: string) => (f && /\.md$/.test(f) && !f.startsWith("/
 /**
  * Where a mod's texts live in its repository, at the release shown (`ref`, its tag; HEAD when there is none).
  * `folder` is the mod's folder, what the changelogs' relative links are read against. `page` is the folder of
- * the file the page text came from (the index's readmeFile), what that text's links are read against. `readme`
- * is the mod's README.md on GitHub, given only when the page text is another file.
+ * the file the page text came from (the index's readmeFile), what that text's links are read against. `text`
+ * is that file on GitHub. `readme` is the mod's README.md on GitHub, given only when the page text is another file.
  */
-export function repoLinks(mod: Pick<Mod, "repo" | "path" | "readmeFile">, ref?: string): { folder: string; page: string; readme?: string } {
+export function repoLinks(mod: Pick<Mod, "repo" | "path" | "readmeFile">, ref?: string): { folder: string; page: string; text: string; readme?: string } {
   const folder = `${mod.repo.replace(/\/$/, "")}/blob/${ref || "HEAD"}/${mod.path ? `${mod.path.replace(/^\/|\/$/g, "")}/` : ""}`;
   const file = safeReadmeFile(mod.readmeFile);
-  return { folder, page: folder + file.slice(0, file.lastIndexOf("/") + 1), ...(file !== "README.md" && { readme: `${folder}README.md` }) };
+  return { folder, page: folder + file.slice(0, file.lastIndexOf("/") + 1), text: folder + file, ...(file !== "README.md" && { readme: `${folder}README.md` }) };
 }
+
+/** The index keeps at most this many bytes of a readme (openrac-mods tools/build_index.py, MAX_TEXT) and drops the rest. */
+export const README_LIMIT = 64 * 1024;
+
+/** Whether the index cut this readme at its limit. A cut can drop up to 3 bytes of a split character. */
+export const readmeCut = (text: string) => new TextEncoder().encode(text).length >= README_LIMIT - 3;
 
 // ---------- media ----------
 
@@ -275,7 +281,15 @@ export const GAME_LABEL: Record<string, string> = {
   rac5: "Size Matters",
   rac6: "Secret Agent Clank",
 };
-export const DISC_LABEL: Record<string, string> = { pal: "PAL", ntsc: "NTSC-U", "ntsc-j": "NTSC-J" };
+/** Disc ids as OpenRAC names them (games/<game>/game.json in OpenRAC/OpenRAC), the same words the launcher shows. */
+export const DISC_LABEL: Record<string, string> = {
+  pal: "PAL",
+  pal1: "PAL v1.00",
+  ntsc: "NTSC-U",
+  ntsc2: "NTSC-U v2.00",
+  jp: "NTSC-J",
+  "ntsc-j": "NTSC-J",
+};
 export const PLATFORM_LABEL: Record<string, string> = {
   any: "Any system",
   "linux-x86_64": "Linux",
@@ -294,7 +308,37 @@ export function formatCount(n: number): string {
   return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
 }
 
-/** "today", "3d ago", "5w ago", "4mo ago", "2y ago". */
+/** A game's name: "rac2" -> "Going Commando". An unknown id shows as it is. */
+export const gameLabel = (id: string) => GAME_LABEL[id] ?? id;
+
+/** A disc's name: "ntsc2" -> "NTSC-U v2.00". An unknown id shows in capitals, never as a raw lower-case code. */
+export const discLabel = (id: string) => DISC_LABEL[id] ?? id.toUpperCase();
+
+/** All discs of a mod's games, each named once: ["PAL", "NTSC-U", "NTSC-U v2.00"]. */
+export const discNames = (games: Record<string, string[]>) => [...new Set(Object.values(games).flat().map(discLabel))];
+
+/** The same as one line: "PAL, NTSC-U, NTSC-U v2.00". */
+export const discList = (games: Record<string, string[]>) => discNames(games).join(", ");
+
+/** 1234567 -> "1,234,567". */
+export const formatNumber = (n: number) => n.toLocaleString("en-US");
+
+/** "30 Nov 2026". */
+export const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** "Today", "Yesterday", "3 days ago", "2 weeks ago", "4 months ago", "2 years ago": for a value on its own line. */
+export function agoLong(iso: string, now: number): string {
+  const d = Math.floor((now - Date.parse(iso)) / DAY);
+  const n = (k: number, unit: string) => `${k} ${unit}${k === 1 ? "" : "s"} ago`;
+  if (d < 1) return "Today";
+  if (d < 2) return "Yesterday";
+  if (d < 14) return n(d, "day");
+  if (d < 60) return n(Math.floor(d / 7), "week");
+  if (d < 730) return n(Math.floor(d / 30), "month");
+  return n(Math.floor(d / 365), "year");
+}
+
+/** "today", "3d ago", "5w ago", "4mo ago", "2y ago": short, for inside a line of text. */
 export function ago(iso: string, now: number): string {
   const d = Math.floor((now - Date.parse(iso)) / DAY);
   if (d < 1) return "today";

@@ -5,7 +5,7 @@ import { TypeBadge } from "@/components/mods/Badges";
 import InstallButton from "@/components/mods/InstallButton";
 import ModImage from "@/components/mods/ModImage";
 import { getModCatalog } from "@/lib/mods";
-import { DISC_LABEL, GAME_LABEL, gameOf, isRevoked, parseSetup } from "@/lib/mods/logic";
+import { discLabel, gameLabel, gameOf, isRevoked, parseSetup } from "@/lib/mods/logic";
 import { slim } from "@/lib/mods/slim";
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ export default async function SetupPage(props: PageProps<"/mods/set">) {
       <Section
         id="set"
         title="A shared mod setup"
-        sub={`${entries.length ? `${entries.length} mod${entries.length === 1 ? "" : "s"} at exact versions` : "This link lists no mods"}${game ? ` for ${GAME_LABEL[game] ?? game}${disc ? ` (${DISC_LABEL[disc] ?? disc})` : ""}` : ""}. Install them all to play with the same set.`}
+        sub={`${entries.length ? `${entries.length} mod${entries.length === 1 ? "" : "s"} at exact versions` : "This link lists no mods"}${game ? ` for ${gameLabel(game)}${disc ? ` (${discLabel(disc)})` : ""}` : ""}. Install them all to play with the same set.`}
       >
         {rows.length > 0 && (
           <ul className="mb-6 grid grid-cols-[minmax(0,1fr)] gap-2.5">
