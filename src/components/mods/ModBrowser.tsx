@@ -119,7 +119,7 @@ function ModRow({ mod, now, query, picked, onPick, i }: { mod: SlimMod; now: num
           <Kind mod={mod} />
           {mod.works !== "release" && <span className="text-[13px] text-amber">{mod.works === "dev" ? "Dev build only" : "Needs a newer launcher"}</span>}
           <span className="text-[13px] tabular-nums text-dim sm:hidden">
-            {formatCount(mod.downloads)} · {ago(mod.updated, now)}
+            {mod.type === "pack" ? ago(mod.updated, now) : `${formatCount(mod.downloads)} · ${ago(mod.updated, now)}`}
           </span>
         </p>
       </div>
@@ -130,8 +130,9 @@ function ModRow({ mod, now, query, picked, onPick, i }: { mod: SlimMod; now: num
         <Kind mod={mod} />
         {mod.works !== "release" && <span className="pl-5 text-[12.5px] text-amber">{mod.works === "dev" ? "Dev build only" : "Needs a newer launcher"}</span>}
       </span>
-      <span className="grid text-right text-[14px] tabular-nums text-soft max-xl:hidden" title={`${formatNumber(mod.downloads)} downloads`}>
-        {formatCount(mod.downloads)}
+      {/* A modpack has no download of its own (its mods are downloaded): only when it changed. */}
+      <span className="grid text-right text-[14px] tabular-nums text-soft max-xl:hidden" title={mod.type === "pack" ? undefined : `${formatNumber(mod.downloads)} downloads`}>
+        {mod.type !== "pack" && formatCount(mod.downloads)}
         <small className="text-[12.5px] text-dim">{ago(mod.updated, now)}</small>
       </span>
       <span className="relative z-10 justify-self-end max-sm:col-start-3 max-sm:row-start-1">
@@ -167,7 +168,11 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
   // With labels in the list, a mod from an index that gives none counts as not checked: it stays
   // listed and the label filter treats it like any other.
   const labelled = useMemo(() => listed.some((m) => m.trust), [listed]);
-  const mods = useMemo(() => (labelled ? listed.map((m) => (m.trust ? m : { ...m, trust: "unchecked" as const })) : listed), [listed, labelled]);
+  // A modpack has no label of its own: it only lists other mods, and each of them keeps its own.
+  const mods = useMemo(
+    () => listed.map((m) => (m.type === "pack" ? { ...m, trust: undefined } : labelled && !m.trust ? { ...m, trust: "unchecked" as const } : m)),
+    [listed, labelled],
+  );
   const router = useRouter();
   const params = useSearchParams();
 
@@ -242,7 +247,7 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
 
   // Each filter, so a group's counts can leave its own filter out (as a shop's sidebar does).
   const passCat = (m: SlimMod) => (!cat ? true : cat === "packs" ? m.type === "pack" : m.tags.includes(cat));
-  const passTrust = (m: SlimMod) => !labelled || (!!m.trust && trustOn.has(m.trust));
+  const passTrust = (m: SlimMod) => !labelled || m.type === "pack" || (!!m.trust && trustOn.has(m.trust));
   const passDisc = (m: SlimMod) => !discOn.size || m.games[game]?.some((d) => discOn.has(d));
   const passDev = (m: SlimMod) => dev || m.works === "release";
 
