@@ -51,7 +51,7 @@ export default function ModsIntro({ onCheckedOnly, reopen = false, onClose }: { 
         {TRUSTS.map((t, i) => (
           <li key={t} style={{ "--i": i + 1 } as CSSProperties} className="m-in grid items-center gap-x-6 gap-y-1 border-t border-line py-3 text-[14px] text-soft first:border-0 min-[480px]:grid-cols-[140px_1fr]">
             <span className="justify-self-start">
-              <TrustBadge trust={t} big edge />
+              <TrustBadge trust={t} big />
             </span>
             <span>{TRUST_LABEL[t].hint}</span>
           </li>
