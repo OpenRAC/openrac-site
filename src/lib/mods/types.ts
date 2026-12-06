@@ -3,7 +3,7 @@
  * launcher read. Fields not listed here are ignored, so a newer index still loads.
  */
 
-export type ModType = "script" | "native" | "data" | "pack";
+export type ModType = "script" | "native" | "data" | "pack" | "map";
 /** How much OpenRAC checked a mod: its own repository, looked at when added, a trusted author, or none. */
 export type Trust = "openrac" | "verified" | "trusted" | "unchecked";
 export type Impact = "cosmetic" | "gameplay" | "speedrun-safe" | "touches-saves" | "online";
@@ -58,6 +58,8 @@ export interface ModVersion {
   size: number;
   files: string[];
   platforms: Record<string, PlatformFile>;
+  /** A map's files (`.openrac-map`), one per disc; `mapId` names the map inside. */
+  maps?: Record<string, PlatformFile & { mapId?: string }>;
   /** What the scan of a native version's files found it can reach; `new` is what the version before could not. */
   scan?: { labels: string[]; new: string[] };
   /** The newest native version only: `ci` when the mod's own CI built it from its tag, else `hand`. */
