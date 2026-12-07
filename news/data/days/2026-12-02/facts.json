@@ -1,0 +1,565 @@
+{
+ "format": 1,
+ "date": "2026-12-02",
+ "totals": {
+  "commits": 23,
+  "pullRequestsMerged": 15,
+  "pullRequestsOpened": 19,
+  "contributors": 9
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "3987ef0f12ac4a970cbe0100421d812b3d80cfa1",
+       "title": "fix(port): build mod_loader_test with Clang on Windows (#1066)",
+       "author": "nickyyOO",
+       "date": "2026-12-02T09:44:07Z"
+      },
+      {
+       "sha": "35bb22c0ccbd85eba09925810d209dbfc71d311c",
+       "title": "fix(rac3): install the mods' play table before the mods load (#1064)",
+       "author": "TheBoso",
+       "date": "2026-12-02T08:31:22Z"
+      },
+      {
+       "sha": "7b15df8e991ce698723e49f79d2469938628d567",
+       "title": "fix(tools): check for Python 3.10+ in openrac.py and extractor.py (#1062)",
+       "author": "Brass-Ebort",
+       "date": "2026-12-02T08:29:30Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 3,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 1062,
+      "title": "fix(tools): check for Python 3.10+ in openrac.py and extractor.py",
+      "author": "Brass-Ebort",
+      "untrustedBody": "### Summary\n\nAdds a Python 3.10+ version check at the top of `tools/openrac.py` and `tools/extractor.py` (before importing `openrac_common`) so running them under an older interpreter (such as macOS's system `/usr/bin/python3` 3.9) prints a plain one-line error message and exits with status 1 instead of crashing with a `TypeError` traceback on PEP 604 union annotations (follow-up noted in `docs/restructure/PROGRESS.md`).\n\n### Changes\n\n- `tools/openrac.py`: check `sys.version_info < (3, 10)` before importing `openrac_common`.\n- `tools/extractor.py`: check `sys.version_info < (3, 10)` before importing `openrac_common`.\n- `tools/test_openrac.py` and `tools/test_extractor.py`: add subprocess tests verifying exit code 1, message wording, and absence of a traceback when `sys.version_info` is 3.9.\n\n### Verified\n\n- `cd tools && python -m unittest test_openrac test_dup_check` -> 20 tests, OK\n- `cd tools && python -m unittest -k test_rejects_python_older_than_3_10 test_openrac test_extractor` ->",
+      "mergedAt": "2026-12-02T08:39:45Z"
+     },
+     {
+      "number": 1064,
+      "title": "fix(rac3): install the mods' play table before the mods load",
+      "author": "TheBoso",
+      "untrustedBody": "## What broke\n\nIn Up Your Arsenal (rac3-pal), mods never got a play interface. The overlay phase was always 0, `openrac_api.on_overlay` callbacks never ran, and every other play call failed.\n\n## Cause\n\nThe mods load before the game's crt0 runs (`main.cpp`, `load_mods`) and keep the play table they find at that point. rac3-pal installed its table (`openrac_game_play_host`) only from crt0 (`entry.c`, `func_0013ADA8` → `rac3_install_play`), so at load time there was none.\n\n## Fix\n\nThe same fix Going Commando already uses: a constructor in `port/game/rac3-pal/host/entry.c` installs the table before the mods load. The link keeps that file because the entry point is named there. `play.c` splits the install into two parts:\n\n- `rac3_install_play_host`: sets the save folder, the world family and the table. The constructor calls it, and crt0 calls it again (same values).\n- `rac3_install_play`: still called from crt0 only. It chains the frame hook (`play_frame`), once.\n\n## Evidence\n\nTested in-gam",
+      "mergedAt": "2026-12-02T09:40:46Z"
+     },
+     {
+      "number": 1066,
+      "title": "fix: build mod_loader_test with Clang on Windows",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: mod_loader_test did not compile with Clang on Windows. A callback returned fs::path::c_str(), which is wchar_t there.\n\nAfter: The callback returns the c_str() of a std::string. The test compiles on all platforms.\n\nHow: Test-only change in port/tests/mod_loader_test.cpp.\n\nTested: mod_loader passes on Linux Clang (headless). Not tested: Windows Clang.",
+      "mergedAt": "2026-12-02T09:53:28Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 1066,
+      "title": "fix: build mod_loader_test with Clang on Windows",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: mod_loader_test did not compile with Clang on Windows. A callback returned fs::path::c_str(), which is wchar_t there.\n\nAfter: The callback returns the c_str() of a std::string. The test compiles on all platforms.\n\nHow: Test-only change in port/tests/mod_loader_test.cpp.\n\nTested: mod_loader passes on Linux Clang (headless). Not tested: Windows Clang.",
+      "mergedAt": "2026-12-02T09:53:28Z"
+     },
+     {
+      "number": 1067,
+      "title": "fix(tools): fall back to clang-format --lines when git-clang-format is missing",
+      "author": "Brass-Ebort",
+      "untrustedBody": "### Summary\n\nWhen `git-clang-format` is not available (such as with Xcode's `clang-format` on macOS), `check_conventions.py --touched` previously printed `git-clang-format not found, skipped` and returned no findings (follow-up noted in `docs/restructure/PROGRESS.md`).\n\nThis adds a fallback that parses added/modified line ranges from `git diff -U0` and runs `clang-format --dry-run -Werror --lines=start:end` on each touched file. When `git-clang-format` is present, behavior is unchanged.\n\n### Changes\n\n- `port/tools/conventions/check_conventions.py`: add `changed_line_ranges` and `touched_line_findings_via_lines` and call the fallback when `git-clang-format` is missing.\n- `port/tools/conventions/test_check_conventions.py`: add unit tests for modified/added hunks, pure deletion hunks, and the `--lines` fallback invocation.\n\n### Verified\n\n- `python -m unittest discover -s port/tools/conventions -v` -> 42 tests, OK\n- `cd tools && python -m unittest test_dup_check` -> 6 tests, OK",
+      "mergedAt": "2026-12-03T09:16:22Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "Brass-Ebort",
+    "nickyyOO",
+    "TheBoso"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "bbb9a29230a82b1a860d80ff9b07e82861cdd088",
+       "title": "Merge branch 'pr-merge' into match-wave-1",
+       "author": "Lynder063",
+       "date": "2026-12-02T21:07:58Z"
+      },
+      {
+       "sha": "a1c7dc8f728c71903c58c05fadaf4ecb36fcfdd1",
+       "title": "docs(nonmatching): notes and best drafts from rounds 11-12",
+       "author": "Lynder063",
+       "date": "2026-12-02T21:07:42Z"
+      },
+      {
+       "sha": "6b6fd88649e3d9df23abc799ca474baf76a2b499",
+       "title": "feat(levels): match func_L01_002FA1F8, func_L01_00305F00, func_L01_003365C0, func_L14_00362D30, func_L04_00356690",
+       "author": "Lynder063",
+       "date": "2026-12-02T21:07:36Z"
+      },
+      {
+       "sha": "dc233436a5019da4988d273ae30893e3360ee1d7",
+       "title": "docs(nonmatching): round 12 drafts (func_L01_003AC000 9, func_L01_004BB4E0 59, func_L16_003E7350 125, func_L01_0033B7C0 170, func_L01_00364180 154, func_L01_004D0E90 380, func_L01_0038EB80 492)",
+       "author": "Lynder063",
+       "date": "2026-12-02T20:50:34Z"
+      },
+      {
+       "sha": "a9f7ae3363b20ec34b5a191e49a2df9dfe14fca0",
+       "title": "chore(progress): carry func_L01_00495088 and func_L17_003C6DA0 to NTSC-U; update reports",
+       "author": "Lynder063",
+       "date": "2026-12-02T20:50:34Z"
+      },
+      {
+       "sha": "237ed5f91d825be0a722e158549f369faf6193b5",
+       "title": "docs(nonmatching): func_L11_003C7B60 308 -> 5, func_L01_004E1638 558 -> 114",
+       "author": "Lynder063",
+       "date": "2026-12-02T19:50:26Z"
+      },
+      {
+       "sha": "98e76dd135d6fdef18b8266d593178d463527966",
+       "title": "docs(nonmatching): func_L01_0031E968 572 -> 21",
+       "author": "Lynder063",
+       "date": "2026-12-02T18:15:53Z"
+      },
+      {
+       "sha": "fdff68df1f4cc26dafc7e0d50cada10de7edc8ed",
+       "title": "docs(nonmatching): round 11 drafts for func_L01_00304C48 (31), func_L01_00341910, func_L10_003B5B48",
+       "author": "Lynder063",
+       "date": "2026-12-02T18:15:40Z"
+      },
+      {
+       "sha": "94d9268994bf7e97f8cb02a803edad38f8958995",
+       "title": "feat(levels): match func_L17_003C6DA0, func_L01_0035F480, func_L01_00495088, func_L19_003ABBD8, func_L19_00307548",
+       "author": "Lynder063",
+       "date": "2026-12-02T18:15:40Z"
+      },
+      {
+       "sha": "1dce170e76199c4d9294ce9b587289a3ccb195ec",
+       "title": "chore(progress): update reports",
+       "author": "Lynder063",
+       "date": "2026-12-02T15:55:28Z"
+      },
+      {
+       "sha": "7bf12bc6efeb27568e8b58e8a3f892df978cf1fe",
+       "title": "Merge remote-tracking branch 'origin/master' into match-wave-1",
+       "author": "Lynder063",
+       "date": "2026-12-02T15:47:35Z"
+      },
+      {
+       "sha": "be52460710af2f0304ee2a22fbc668064c67a678",
+       "title": "docs(nonmatching): round 10 drafts for func_L23_003099D0, func_L01_00457F20, func_L01_0042B4F8",
+       "author": "Lynder063",
+       "date": "2026-12-02T15:47:34Z"
+      },
+      {
+       "sha": "1b6df4fe691da2522a8a62424d26c65b876935cd",
+       "title": "feat(levels): match func_L01_00369E28",
+       "author": "Lynder063",
+       "date": "2026-12-02T15:47:33Z"
+      },
+      {
+       "sha": "601ff5a05ca1ca4bb6323a551a3ae4e8b413a3d3",
+       "title": "docs(nonmatching): round 9 drafts for the next four largest functions",
+       "author": "Lynder063",
+       "date": "2026-12-02T12:52:36Z"
+      },
+      {
+       "sha": "ef1890a79530639b58976d23c956bcd6ade4b611",
+       "title": "docs(nonmatching): func_L01_0037F948 876 -> 55",
+       "author": "Lynder063",
+       "date": "2026-12-02T11:25:56Z"
+      },
+      {
+       "sha": "32e2f757e99ff4dee97c100a0422175a9d7136d5",
+       "title": "docs(nonmatching): notes and improved drafts from rounds w3-w8; compiler rules in LESSONS",
+       "author": "Lynder063",
+       "date": "2026-12-02T11:14:07Z"
+      },
+      {
+       "sha": "3875a7e9dc5f76a01a65737cabf9dd02d56239e0",
+       "title": "Merge remote-tracking branch 'origin/master' into match-wave-1",
+       "author": "Lynder063",
+       "date": "2026-12-02T11:04:20Z"
+      },
+      {
+       "sha": "cbe3b9e952f0991eae6e441c03c80ea005f124ca",
+       "title": "feat(levels): match func_L01_00370A48",
+       "author": "Lynder063",
+       "date": "2026-12-02T10:43:00Z"
+      },
+      {
+       "sha": "d4c0f54efbb207e0d9fb3fdb6c9ee5669e68cc28",
+       "title": "fix(tools): sched_explain.py works on level functions",
+       "author": "Lynder063",
+       "date": "2026-12-02T09:06:50Z"
+      },
+      {
+       "sha": "9a1559e57ca6fb377b099fcbb7f91243d8c10ec5",
+       "title": "feat(levels): match func_L01_003A70A8, func_L07_003B3C78, func_L05_00359C78",
+       "author": "Lynder063",
+       "date": "2026-12-02T09:06:50Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 20,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 170,
+      "title": "docs(names): add descriptive names for 7 level utility functions",
+      "author": "Brass-Ebort",
+      "untrustedBody": "## Functions\n\nDescriptive names added to `config/names.tsv` (and regenerated in `include/names.h`) from direct readings of already-matched C files (no C source or build files modified):\n\n- `func_L01_0041A518` -> `is_vidcomic_level` (`src/levels/shared/L01_0041A4C0.c`)\n- `func_L01_0041A678` -> `help_seen_table` (`src/levels/shared/L01_0041A4C0.c`)\n- `func_L01_0041A6E0` -> `help_reset` (`src/levels/shared/L01_0041A4C0.c`)\n- `func_L01_00448D88` -> `colour_swap_channels` (`src/levels/shared/L01_00448CC0.c`)\n- `func_L01_00448E10` -> `mat3_normalize_columns` (`src/levels/shared/L01_00448CC0.c`)\n- `func_L01_00448EC0` -> `vec_local_axis_offset` (`src/levels/shared/L01_00448CC0.c`)\n- `func_L01_00448F30` -> `vec_remove_axis_component` (`src/levels/shared/L01_00448CC0.c`)\n\n## Checks\n\n- [x] Non-match documentation/naming PR (`config/names.tsv` + regenerated `include/names.h` only)\n- [x] `python tools/names.py header` (`include/names.h: 1199 names`) and `python tools/names.py check` (`1778 rows, OK",
+      "mergedAt": "2026-12-02T13:24:15Z"
+     },
+     {
+      "number": 177,
+      "title": "Carry six additional NTSC-U level matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries C for six NTSC-U level functions across 193 placements. Three functions use the same source as PAL after adding the small-data size declarations. This also removes the three superseded version-map exceptions.\n\nAll 54 NTSC-U images match byte for byte. The audit preserves 167152 placements listed in the upstream ledger. Three level 39 entries fall back to assembly with the local toolchain. The same three results and binding diagnostic were reproduced on the exact upstream base, whose level 39 image also matched byte for byte. The repository check, generated names check and unit suite (302 tests, 2 skipped) passed. The NTSC-U report lists 393 unfinished functions.\n\nAll 102 affected PAL placements match the disc. The PAL build has also verified 15 complete level images, including level 01 after the upstream declaration fix.",
+      "mergedAt": "2026-12-02T00:01:56Z"
+     },
+     {
+      "number": 178,
+      "title": "docs: record native GCC match for the boot timer",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nDocument the compiler-dependent match for the existing C draft of `func_00125BE8`. The boot source, compiler selection, and progress totals are unchanged.\n\n## Validation\n\n- At `b222912b`, the native `sdk991111` compiler used by [RAC5's open-source compiler recipe](https://github.com/OpenRAC/rac5-sm-decomp/blob/master/tools/compiler/build_gnu_ee.sh) matches the 112-byte function on PAL and NTSC-U with `@ee29 -O2 -G0` and the repository assembler.\n- `tools/try_in_context.py` reports `MATCH` for the PAL function in its canonical translation unit, which compiles with the existing neighbouring code.\n- An isolated full PAL boot build used the native compiler only for `src/boot_elf/core/125BE8.c` and matched the configured retail SHA-1.\n- The supported Windows compiler still differs by eight instruction words in the same file context. The draft remains under `nonmatching/`.",
+      "mergedAt": "2026-12-02T06:28:42Z"
+     },
+     {
+      "number": 179,
+      "title": "fix(tools): report PAL level builds as they finish",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nReport a PAL level's result as soon as its parallel build finishes. A failed level's log path is visible while slower levels are still compiling.\n\n## Validation\n\n- The regression test holds the first level open until the second level's failure is reported. It verifies the output order, the final match count and exit status 1.\n- The test fails on `master` and passes with this change.\n- `python tests/check_repository.py` passed.",
+      "mergedAt": "2026-12-02T06:28:48Z"
+     },
+     {
+      "number": 180,
+      "title": "fix(tools): decode R5900 VU0 memory instructions",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\n`tools/check.py` displays R5900 VU0 loads and stores as `lqc2` and `sqc2`. Capstone's generic MIPS64 decoder was interpreting these opcodes as Octeon bit-test branches.\n\n## Validation\n\n- Assembled two synthetic instructions with the PS2 assembler and verified their encodings with its disassembler.\n- Confirmed the regression test fails on the old decoder and passes with this change.\n- Rechecked a PAL draft with two swapped VU0 stores. Both lines now display `sqc2`, with the same two-word mismatch verdict.\n- Ran the repository checks, Python compilation checks, and the full unit suite (303 tests, 2 skipped).",
+      "mergedAt": "2026-12-02T06:29:39Z"
+     },
+     {
+      "number": 181,
+      "title": "Document the verified Sony 2.96 setup on WSL",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nDocument the SDK path for Sony's native i386 2.96 tools on WSL 2. A local `cpp0` wrapper changed into an older checkout, where relative include paths resolved against stale headers. Passing the SDK's `ee/gcc` directory to `--ee296` made the compiler use the current checkout's headers.\n\n## Validation\n\n- Rebuilt PAL level 39 from `b222912b` with the SDK's native `cpp0` and `cc1`, Wibo for the Windows tools, and the repository's patched `ee-as`.\n- `tools/build_levels.py` reported `1 of 1 levels match`. Recomputed the overlay SHA-1 as `f89056e67decc861592e06814b4a4afffbc5decb`.\n- `git diff --check` passed.",
+      "mergedAt": "2026-12-02T06:29:44Z"
+     },
+     {
+      "number": 182,
+      "title": "Allow a dedicated runner for Sony ee-gcc 2.9",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nAdd `UYA_EE29_RUNNER` to select a launcher for the Windows Sony 2.9 compiler. On Linux, `UYA_EE29_RUNNER=wine` lets the normal build use Wine for that compiler and Wibo for the linker and other Windows tools. The compile and function-check cache keys track the launcher selection.\n\n## Validation\n\n- The runner and cache regression fails on `b222912b` and passes on this branch. The local suite ran 303 tests with two skips, and `tests/check_repository.py` passed.\n- A rebuild of PAL level 39 with the normal Wibo setup matched the configured overlay SHA-1 `f89056e67decc861592e06814b4a4afffbc5decb`.\n- A separate level 39 validation build used `UYA_EE29_RUNNER=wine` and the existing `SHA1_Update` draft from #169. The full overlay matched the same SHA-1, and `tools/check.py` confirmed all 1,476 bytes in the linked text object.\n- PAL `i5bootn` also matched its configured SHA-1 with `UYA_EE29_RUNNER=wine`.",
+      "mergedAt": "2026-12-02T06:29:50Z"
+     },
+     {
+      "number": 183,
+      "title": "Match SHA1_Update in level 39 on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "Promote the 1,476-byte OpenSSL `SHA1_Update` implementation in level 39. This uses the source published by gelatinous-bullion in #169 verbatim and includes the OpenSSL and SSLeay license notices.\n\nThe level 39 build now selects Wine for the Windows Sony 2.9 compiler on Linux, WSL, and macOS. Other Windows tools continue to use the configured runner. A custom Wine launcher can be set through `UYA_EE29_RUNNER`.\n\nValidation on Ubuntu WSL:\n\n- PAL level 39 matches at the linked object, raw level, and disc-stored level.\n- NTSC-U level 39 matches at the C object, linked ELF, and disc-stored level. The linked manifest and build table both record the new C placement.\n- PAL frontbin, boot ELF, and i5bootn reproduced their reference binaries.\n- The unit suite, repository checks, version map check, and staged diff check passed.\n\nProgress gains one source-matched function per edition, reaching 16,426 of 16,592 on PAL and 16,197 of 16,589 on NTSC-U.",
+      "mergedAt": "2026-12-02T06:56:12Z"
+     },
+     {
+      "number": 185,
+      "title": "docs(names): name 116 level functions from their matched C",
+      "author": "AsrielFBI",
+      "untrustedBody": "Names only: no matches and no change to `src/`. Every name is a row in `config/names.tsv` (and its generated `include/names.h` line), tier `descriptive`, source `matched C`, read in the function's matched C, its callees' names and its call sites. Each row's evidence says what the function takes and does and ends with the file it was read in (docs/contributing/names.md, which this PR extends with the `matched C` source).\n\n## Functions\n\n### a5a4f9e docs(names): name six moby state helpers from their matched C (6)\n\n- `func_L01_00445130`: `moby_change_state`\n- `func_L01_00445170`: `moby_set_substate`\n- `func_L01_00445188`: `moby_set_phase`\n- `func_L01_004561B8`: `moby_state_entered`\n- `func_L01_004561E0`: `moby_substate_entered`\n- `func_L01_00456208`: `moby_phase_entered`\n\n### 5a2d855 docs(names): name 110 more level functions from their matched C (110)\n\n- `func_L36_00384358`: `aim_cone_target_search`\n- `func_L01_004485E0`: `angle_sub_directed`\n- `func_L01_00447878`: `ballistic_launch_vz`\n",
+      "mergedAt": "2026-12-02T13:23:55Z"
+     },
+     {
+      "number": 186,
+      "title": "feat(levels): match func_L03_00411220 and func_L39_0066ACA8",
+      "author": "gelatinous-bullion",
+      "untrustedBody": "## Functions\n\n- `func_L03_00411220` (Starship Phoenix's HUD text-box selector): plain C\n- `func_L39_0066ACA8` (the multiplayer menu's colour setter, levels 39 to 53): plain C\n\n## Summary\n\n- **`func_L03_00411220`** comes from the wave 13 near miss (4 words). The case 2 loop indexes the `$gp` tables directly, `(&D_L03_001D6C68)[i]` and `(&D_L03_001D6C78)[i]`, in place of two pointer locals, so the strength-reduced givs start as symbol loads and keep retail's order. An `s32 *r = &D_L03_001D6C38` for the threshold read (also the else arm's `b = r`) lengthens `e`'s life by one insn and breaks a global-alloc priority tie (`(int)(floor_log2(refs)*refs/live*10000)`, 220 against 220) the way retail has it. The commit message has the numbers.\n- **`func_L39_0066ACA8`** is the w3b near-miss draft unchanged: on this master it compiles to retail's bytes in its file at all 15 places. The diff of `src/levels/shared/L39_0066A690.c` is large because the file was CRLF and this change converts it to LF, a",
+      "mergedAt": "2026-12-02T13:23:31Z"
+     },
+     {
+      "number": 188,
+      "title": "docs(names): name 214 level 39 DNAS functions from OpenSSL's source",
+      "author": "AsrielFBI",
+      "untrustedBody": "## Functions\r\n\r\nNo matches: names only (`config/names.tsv`, `include/names.h`, `docs/contributing/names.md`).\r\n\r\n228 level 39 functions of the DNAS library get names from the public source of the libraries it links.\r\n\r\n**OpenSSL (217 rows, first and second commits).** Each function gets the name of the OpenSSL 0.9.x function its matched C already says it is, in 0.9.6's spelling, checked against the 0.9.6 source (0.9.4 for the three SHA-1 functions, which 0.9.6 builds from `md32_common.h`):\r\n\r\n- 41 `recovered`: the function code their `ERR_put_error` call passes names them in 0.9.6's `*_F_*` defines (e.g. `ssl23_connect`, `ssl3_get_record`, `d2i_X509`, `PEM_read_bio`).\r\n- 174 `descriptive`: identified by the code alone (structure, callees, constants), no error call or one whose code DNAS numbers differently from 0.9.6. Includes `CRYPTO_malloc`, `MD5_Init` and `RC2_set_key` from the third commit.\r\n- 2 `candidate`: `ssl3_enc` (also a struct field in `src/`) and `SHA1_Update` (back to a dr",
+      "mergedAt": "2026-12-02T21:04:46Z"
+     },
+     {
+      "number": 189,
+      "title": "docs(names): name 143 widely called level functions from their matched C",
+      "author": "AsrielFBI",
+      "untrustedBody": "## Functions\n\nNo matches: names only (`config/names.tsv`, `include/names.h`).\n\n143 level functions get descriptive names, source `matched C`. They come from the 240 most called level functions that had no name (73 in level 1's shared code, 54 in level 39, the rest in levels 2, 3, 4, 5, 7, 30 and 40). Each row's evidence says what the function takes, does and returns, names its callees and callers by their rows, and ends with \"Read in FILE.c\". The groups:\n\n- **GUI elements** (`gui_element_*`, `gui_slot_*`, `gui_screen_*`, `gui_text_*`): the calls that set an element's position, rotation, size, sprite, text, colour, flags, visibility and shadow by element id, through the manager at `D_L01_001E15E0`.\n- **Multiplayer menu** (`mp_menu_*`, `mp_game_settings_*`, `mp_player_*`): menu slots, title and footers, items, highlight, message box and text input in level 39.\n- **Hero**: helpers such as `hero_remove_up_component`, `hero_rotate_by_angles` and `hero_was_in_state_within`, the waist, chest ",
+      "mergedAt": "2026-12-02T21:04:51Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 178,
+      "title": "docs: record native GCC match for the boot timer",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nDocument the compiler-dependent match for the existing C draft of `func_00125BE8`. The boot source, compiler selection, and progress totals are unchanged.\n\n## Validation\n\n- At `b222912b`, the native `sdk991111` compiler used by [RAC5's open-source compiler recipe](https://github.com/OpenRAC/rac5-sm-decomp/blob/master/tools/compiler/build_gnu_ee.sh) matches the 112-byte function on PAL and NTSC-U with `@ee29 -O2 -G0` and the repository assembler.\n- `tools/try_in_context.py` reports `MATCH` for the PAL function in its canonical translation unit, which compiles with the existing neighbouring code.\n- An isolated full PAL boot build used the native compiler only for `src/boot_elf/core/125BE8.c` and matched the configured retail SHA-1.\n- The supported Windows compiler still differs by eight instruction words in the same file context. The draft remains under `nonmatching/`.",
+      "mergedAt": "2026-12-02T06:28:42Z"
+     },
+     {
+      "number": 179,
+      "title": "fix(tools): report PAL level builds as they finish",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nReport a PAL level's result as soon as its parallel build finishes. A failed level's log path is visible while slower levels are still compiling.\n\n## Validation\n\n- The regression test holds the first level open until the second level's failure is reported. It verifies the output order, the final match count and exit status 1.\n- The test fails on `master` and passes with this change.\n- `python tests/check_repository.py` passed.",
+      "mergedAt": "2026-12-02T06:28:48Z"
+     },
+     {
+      "number": 180,
+      "title": "fix(tools): decode R5900 VU0 memory instructions",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\n`tools/check.py` displays R5900 VU0 loads and stores as `lqc2` and `sqc2`. Capstone's generic MIPS64 decoder was interpreting these opcodes as Octeon bit-test branches.\n\n## Validation\n\n- Assembled two synthetic instructions with the PS2 assembler and verified their encodings with its disassembler.\n- Confirmed the regression test fails on the old decoder and passes with this change.\n- Rechecked a PAL draft with two swapped VU0 stores. Both lines now display `sqc2`, with the same two-word mismatch verdict.\n- Ran the repository checks, Python compilation checks, and the full unit suite (303 tests, 2 skipped).",
+      "mergedAt": "2026-12-02T06:29:39Z"
+     },
+     {
+      "number": 181,
+      "title": "Document the verified Sony 2.96 setup on WSL",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nDocument the SDK path for Sony's native i386 2.96 tools on WSL 2. A local `cpp0` wrapper changed into an older checkout, where relative include paths resolved against stale headers. Passing the SDK's `ee/gcc` directory to `--ee296` made the compiler use the current checkout's headers.\n\n## Validation\n\n- Rebuilt PAL level 39 from `b222912b` with the SDK's native `cpp0` and `cc1`, Wibo for the Windows tools, and the repository's patched `ee-as`.\n- `tools/build_levels.py` reported `1 of 1 levels match`. Recomputed the overlay SHA-1 as `f89056e67decc861592e06814b4a4afffbc5decb`.\n- `git diff --check` passed.",
+      "mergedAt": "2026-12-02T06:29:44Z"
+     },
+     {
+      "number": 182,
+      "title": "Allow a dedicated runner for Sony ee-gcc 2.9",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nAdd `UYA_EE29_RUNNER` to select a launcher for the Windows Sony 2.9 compiler. On Linux, `UYA_EE29_RUNNER=wine` lets the normal build use Wine for that compiler and Wibo for the linker and other Windows tools. The compile and function-check cache keys track the launcher selection.\n\n## Validation\n\n- The runner and cache regression fails on `b222912b` and passes on this branch. The local suite ran 303 tests with two skips, and `tests/check_repository.py` passed.\n- A rebuild of PAL level 39 with the normal Wibo setup matched the configured overlay SHA-1 `f89056e67decc861592e06814b4a4afffbc5decb`.\n- A separate level 39 validation build used `UYA_EE29_RUNNER=wine` and the existing `SHA1_Update` draft from #169. The full overlay matched the same SHA-1, and `tools/check.py` confirmed all 1,476 bytes in the linked text object.\n- PAL `i5bootn` also matched its configured SHA-1 with `UYA_EE29_RUNNER=wine`.",
+      "mergedAt": "2026-12-02T06:29:50Z"
+     },
+     {
+      "number": 183,
+      "title": "Match SHA1_Update in level 39 on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "Promote the 1,476-byte OpenSSL `SHA1_Update` implementation in level 39. This uses the source published by gelatinous-bullion in #169 verbatim and includes the OpenSSL and SSLeay license notices.\n\nThe level 39 build now selects Wine for the Windows Sony 2.9 compiler on Linux, WSL, and macOS. Other Windows tools continue to use the configured runner. A custom Wine launcher can be set through `UYA_EE29_RUNNER`.\n\nValidation on Ubuntu WSL:\n\n- PAL level 39 matches at the linked object, raw level, and disc-stored level.\n- NTSC-U level 39 matches at the C object, linked ELF, and disc-stored level. The linked manifest and build table both record the new C placement.\n- PAL frontbin, boot ELF, and i5bootn reproduced their reference binaries.\n- The unit suite, repository checks, version map check, and staged diff check passed.\n\nProgress gains one source-matched function per edition, reaching 16,426 of 16,592 on PAL and 16,197 of 16,589 on NTSC-U.",
+      "mergedAt": "2026-12-02T06:56:12Z"
+     },
+     {
+      "number": 184,
+      "title": "Return SHA1_Update to nonmatching",
+      "author": "llesieur99",
+      "untrustedBody": "Restore the assembly-backed `SHA1_Update` in level 39 and remove the Wine requirement introduced by #183. Preserve the OpenSSL C draft and its license in the repository. The nonmatching index now links to [Veradictus's comment on #169](https://github.com/OpenRAC/rac3-decomp/pull/169#issuecomment-7244844207) and records the Wibo verification.\n\nWith [Wibo #153](https://github.com/decompals/wibo/pull/153) at `3162fbf8` and its optional model enabled, the isolated function matched in PAL and NTSC-U on both 32-bit and 64-bit builds. The complete PAL build still produced 20 different words in the function on both architectures. The complete NTSC-U link matched both original hashes after recompiling the function with 64-bit Wibo and reusing the verified objects for the other functions.\n\nThe PAL and NTSC-U reports now reflect the assembly-backed placement. Revisit the C promotion when the supported Wibo build reproduces the complete level in both editions.\n\nValidation of this draft PR on Ubunt",
+      "mergedAt": "2026-12-04T15:14:59Z"
+     },
+     {
+      "number": 185,
+      "title": "docs(names): name 116 level functions from their matched C",
+      "author": "AsrielFBI",
+      "untrustedBody": "Names only: no matches and no change to `src/`. Every name is a row in `config/names.tsv` (and its generated `include/names.h` line), tier `descriptive`, source `matched C`, read in the function's matched C, its callees' names and its call sites. Each row's evidence says what the function takes and does and ends with the file it was read in (docs/contributing/names.md, which this PR extends with the `matched C` source).\n\n## Functions\n\n### a5a4f9e docs(names): name six moby state helpers from their matched C (6)\n\n- `func_L01_00445130`: `moby_change_state`\n- `func_L01_00445170`: `moby_set_substate`\n- `func_L01_00445188`: `moby_set_phase`\n- `func_L01_004561B8`: `moby_state_entered`\n- `func_L01_004561E0`: `moby_substate_entered`\n- `func_L01_00456208`: `moby_phase_entered`\n\n### 5a2d855 docs(names): name 110 more level functions from their matched C (110)\n\n- `func_L36_00384358`: `aim_cone_target_search`\n- `func_L01_004485E0`: `angle_sub_directed`\n- `func_L01_00447878`: `ballistic_launch_vz`\n",
+      "mergedAt": "2026-12-02T13:23:55Z"
+     },
+     {
+      "number": 186,
+      "title": "feat(levels): match func_L03_00411220 and func_L39_0066ACA8",
+      "author": "gelatinous-bullion",
+      "untrustedBody": "## Functions\n\n- `func_L03_00411220` (Starship Phoenix's HUD text-box selector): plain C\n- `func_L39_0066ACA8` (the multiplayer menu's colour setter, levels 39 to 53): plain C\n\n## Summary\n\n- **`func_L03_00411220`** comes from the wave 13 near miss (4 words). The case 2 loop indexes the `$gp` tables directly, `(&D_L03_001D6C68)[i]` and `(&D_L03_001D6C78)[i]`, in place of two pointer locals, so the strength-reduced givs start as symbol loads and keep retail's order. An `s32 *r = &D_L03_001D6C38` for the threshold read (also the else arm's `b = r`) lengthens `e`'s life by one insn and breaks a global-alloc priority tie (`(int)(floor_log2(refs)*refs/live*10000)`, 220 against 220) the way retail has it. The commit message has the numbers.\n- **`func_L39_0066ACA8`** is the w3b near-miss draft unchanged: on this master it compiles to retail's bytes in its file at all 15 places. The diff of `src/levels/shared/L39_0066A690.c` is large because the file was CRLF and this change converts it to LF, a",
+      "mergedAt": "2026-12-02T13:23:31Z"
+     },
+     {
+      "number": 187,
+      "title": "feat(ntsc-u): match 67 story and core functions",
+      "author": "ImBaedin",
+      "untrustedBody": "## Summary\n\n- Match 67 NTSC-U-specific functions using the existing PAL C as a starting point. The new C covers 60 level functions, four boot executable functions, and three front-end functions.\n- Recover the NTSC-U timers, vector operations, and call targets from the retail instructions. For example, the Holo Shield's standing state uses a 900-frame NTSC-U timeout, and the Rift Inducer reads its position directly from the object before subtracting particle positions.\n- Save eleven near matches in `nonmatching/levels/` and document each remaining instruction difference. Those routines continue to build from assembly.\n\n## Matching details\n\nThe new native files use the existing per-file compiler settings in `config/us/text_parts.txt`, with the observed division padding and front-end return-address store recorded in their configuration tables. The C uses the project's existing VU0 helpers where retail uses the corresponding instructions. The boot function `func_U_00381280` accesses the EE",
+      "mergedAt": "2026-12-03T03:18:58Z"
+     },
+     {
+      "number": 188,
+      "title": "docs(names): name 214 level 39 DNAS functions from OpenSSL's source",
+      "author": "AsrielFBI",
+      "untrustedBody": "## Functions\r\n\r\nNo matches: names only (`config/names.tsv`, `include/names.h`, `docs/contributing/names.md`).\r\n\r\n228 level 39 functions of the DNAS library get names from the public source of the libraries it links.\r\n\r\n**OpenSSL (217 rows, first and second commits).** Each function gets the name of the OpenSSL 0.9.x function its matched C already says it is, in 0.9.6's spelling, checked against the 0.9.6 source (0.9.4 for the three SHA-1 functions, which 0.9.6 builds from `md32_common.h`):\r\n\r\n- 41 `recovered`: the function code their `ERR_put_error` call passes names them in 0.9.6's `*_F_*` defines (e.g. `ssl23_connect`, `ssl3_get_record`, `d2i_X509`, `PEM_read_bio`).\r\n- 174 `descriptive`: identified by the code alone (structure, callees, constants), no error call or one whose code DNAS numbers differently from 0.9.6. Includes `CRYPTO_malloc`, `MD5_Init` and `RC2_set_key` from the third commit.\r\n- 2 `candidate`: `ssl3_enc` (also a struct field in `src/`) and `SHA1_Update` (back to a dr",
+      "mergedAt": "2026-12-02T21:04:46Z"
+     },
+     {
+      "number": 189,
+      "title": "docs(names): name 143 widely called level functions from their matched C",
+      "author": "AsrielFBI",
+      "untrustedBody": "## Functions\n\nNo matches: names only (`config/names.tsv`, `include/names.h`).\n\n143 level functions get descriptive names, source `matched C`. They come from the 240 most called level functions that had no name (73 in level 1's shared code, 54 in level 39, the rest in levels 2, 3, 4, 5, 7, 30 and 40). Each row's evidence says what the function takes, does and returns, names its callees and callers by their rows, and ends with \"Read in FILE.c\". The groups:\n\n- **GUI elements** (`gui_element_*`, `gui_slot_*`, `gui_screen_*`, `gui_text_*`): the calls that set an element's position, rotation, size, sprite, text, colour, flags, visibility and shadow by element id, through the manager at `D_L01_001E15E0`.\n- **Multiplayer menu** (`mp_menu_*`, `mp_game_settings_*`, `mp_player_*`): menu slots, title and footers, items, highlight, message box and text input in level 39.\n- **Hero**: helpers such as `hero_remove_up_component`, `hero_rotate_by_angles` and `hero_was_in_state_within`, the waist, chest ",
+      "mergedAt": "2026-12-02T21:04:51Z"
+     },
+     {
+      "number": 190,
+      "title": "feat(levels): match func_L01_003A9978",
+      "author": "gelatinous-bullion",
+      "untrustedBody": "## Functions\n\n- `func_L01_003A9978` (a level 01 effect object's update: counter, size fade, a trace from its vars record, two particles per frame; shared by 8 levels): C with one **volatile VU0 asm** block, flagged here for review\n\n## Summary\n\n- Comes from the wave 14 near miss (1 diff, the `$s3`/`$s4` swap of `obj` and its vars pointer `p`).\n- Case 0's position sum is written as one `__asm__ __volatile__` block holding the two `lqc2` loads (two `\"=j\"` outputs), followed by the separate j-form `vadd.xyz` and `sqc2`:\n  ```c\n  __asm__ __volatile__(\"lqc2 %0, %2\\n\\tlqc2 %1, %3\" : \"=j\"(qa), \"=j\"(qb) : \"m\"(*(vu0_v4 *)(p + 0x10)), \"m\"(*(vu0_v4 *)p));\n  __asm__(\"vadd.xyz %0, %1, %2\" : \"=j\"(qr) : \"j\"(qa), \"j\"(qb));\n  __asm__(\"sqc2 %1, %0\" : \"=m\"(pos) : \"j\"(qr));\n  ```\n- Why it matches: ee-gcc's flow pass counts an asm's inputs once per output, so a two-output asm gives `p` 24 references instead of 22. Global allocation then ranks `p` above `obj` (priority 3028 against 2787) and puts it in `$s3`",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 191,
+      "title": "feat(levels): match func_L23_003B9B88, func_L23_003BA670 and func_L01_00390358",
+      "author": "AsrielFBI",
+      "untrustedBody": "## Functions\r\n\r\n- `func_L23_003B9B88` (2140 bytes, level 23): plain C with two file-local VU0 helpers. Case 3's add and copy are `vec_add_copy_003B9B88`, of the same form as the matched `vec_add_copy` helpers (`func_L01_00446BF0`, `func_L05_0035B1A0`) but loading a before b, so pos is one local quantity that takes vf1 before the sum takes vf2 and the stores come out in retail's order. The subtract reads tmp through a TImode struct, as `func_L01_003E7AB0`'s `vu0_s` does.\r\n- `func_L23_003BA670` (2132 bytes, level 23, the twin): the same two helpers. It needs its div.s padding row, `func_L23_003BA670 0 2` in `config/levels/divs_nops.txt`, as `func_L23_003B9B88` has. It reuses the file's declarations of `D_L23_001FB440` / `D_L23_001E1A40` and declares `func_L23_003BAEC8` (defined later in the file with its own type) without a prototype.\r\n- `func_L01_00390358` (1768 bytes, 34 places): plain C; the fix is the loop body's declaration order (info, hero, the `D_001425C0` pointer, stats, k600). ",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 192,
+      "title": "fix(tools): fix Windows resource leaks, cross-drive paths, and batch worker support",
+      "author": "Brass-Ebort",
+      "untrustedBody": "### Summary\n\nRunning `python -m unittest discover -s tests` on Windows currently fails with 1 failure and 18 errors (file-descriptor leaks blocking temporary directory cleanup, `os.path.relpath` crossing drive letters, path-separator mismatches, and POSIX-only `select`/`os.killpg` calls in `tools/check_batch.py`).\n\nThis fixes those issues on Windows while keeping POSIX behavior unchanged.\n\n### Changes\n\n- `tools/check_batch.py`: on Windows, use `CREATE_NEW_PROCESS_GROUP`, read worker stdout lines through a daemon reader thread + `queue.Queue` for timeout support, and terminate worker process trees with `taskkill /F /T` when `os.killpg` is unavailable. POSIX keeps `start_new_session=True`, `select.select`, and `os.killpg`.\n- `tests/test_check_batch.py`: add `.cmd` stand-in helpers, Windows temp-dir path masking, and a `ctypes` `OpenProcess` check in `alive()` on Windows.\n- `tools/fcheck.py`: close ELF file handles via `with open(...)` (fixes `WinError 32` on temp cleanup and leaked file ",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 193,
+      "title": "feat(levels): match func_L10_003B5B48",
+      "author": "Brass-Ebort",
+      "untrustedBody": "## Summary\n- Matches `func_L10_003B5B48` (2,432 bytes, `10_zeldrin_starport`), completing all remaining C functions in `src/levels/10_zeldrin_starport/L10_003B5B48.c` (and the last remaining level-specific `INCLUDE_ASM` in Zeldrin Starport).\n- Adds `-mvu0-use-vf0-vf2` to `src/levels/10_zeldrin_starport/L10_003B5B48.c` in `config/levels/text_parts.txt` (all 6 C functions in the translation unit match under this flag, so no file split is needed).\n- Adds `func_L10_003B5B48 0 0 2` to `config/levels/divs_nops.txt`.\n- Removes `nonmatching/levels/func_L10_003B5B48.c` and its entry in `nonmatching/README.md`.\n\n## Verification\n- Verified all 6 C functions in `src/levels/10_zeldrin_starport/L10_003B5B48.c` (`func_L10_003B5B48`, `func_L10_003B64C8`, `func_L10_003B85A0`, `func_L10_003B8A80`, `func_L10_003B8ED0`, `func_L10_003B8F50`) return `MATCH` with `tools/check.py --target level_10 --flags=-mvu0-use-vf0-vf2`.\n- Note: working on native Windows (PAL only), so `tools/build_levels.py` (which uses ",
+      "mergedAt": "2026-12-03T03:17:24Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 7230576,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16425,
+      "total": 16592
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7257972,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16438,
+      "total": 16592
+     }
+    }
+   },
+   "contributors": [
+    "AsrielFBI",
+    "Brass-Ebort",
+    "gelatinous-bullion",
+    "ImBaedin",
+    "llesieur99",
+    "Lynder063"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 207,
+      "title": "Match 171 functions",
+      "author": "Adam1400",
+      "untrustedBody": "Matches 171 functions for SCUS_974.65, each in a file of its own; 160 of them match SCES_532.85 too.\n\nFunctions:\n\n- `func_01F0B7E4` (`src/net/01F0B7E4.c`)\n- `func_L15_004D7308` (`src/overlays/shared/L15_004D7308.c`)\n- `func_L01_00585828` (`src/overlays/shared/L01_00585828.c`)\n- `func_L01_00490168` (`src/overlays/shared/L01_00490168.c`)\n- `func_L00_00709E20` (`src/overlays/l00_multiplayer_menu/L00_00709E20.c`)\n- `func_0014DFF0` (`src/core/0014DFF0.c`)\n- `func_00406A68` (`src/game/00406A68.c`)\n- `func_004C5BE8` (`src/game/004C5BE8.c`)\n- `func_L01_0052CE98` (`src/overlays/shared/L01_0052CE98.c`)\n- `func_L00_005470C8` (`src/overlays/l00_multiplayer_menu/L00_005470C8.c`)\n- `func_L00_00709C18` (`src/overlays/l00_multiplayer_menu/L00_00709C18.c`)\n- `func_004DA740` (`src/game/004DA740.c`)\n- `func_L01_00456190` (`src/overlays/shared/L01_00456190.c`)\n- `func_L00_00515AA0` (`src/overlays/l00_multiplayer_menu/L00_00515AA0.c`)\n- `func_004AD448` (`src/game/004AD448.c`)\n- `func_004C2750` (`src/game/0",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "Adam1400"
+   ]
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  }
+ ]
+}

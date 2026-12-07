@@ -1,0 +1,413 @@
+{
+ "format": 1,
+ "date": "2026-12-01",
+ "totals": {
+  "commits": 7,
+  "pullRequestsMerged": 9,
+  "pullRequestsOpened": 17,
+  "contributors": 9
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "f08a35371b9f404bd161c5c7c7d4ccb9d4847c6e",
+       "title": "feat(rac2): improve enhanced lighting in space arenas (#1065)",
+       "author": "pezzadev",
+       "date": "2026-12-01T23:19:20Z"
+      },
+      {
+       "sha": "eb5fc535277a68ef63fef29847ea306073eba1d4",
+       "title": "feat(port): improve dense GI coverage and tune Oozla lighting (#1061)",
+       "author": "pezzadev",
+       "date": "2026-12-01T07:35:12Z"
+      },
+      {
+       "sha": "84bae829ff34000f5d47d09bce3e26aac8487111",
+       "title": "feat(port): expose enhanced lighting controls (#1060)",
+       "author": "pezzadev",
+       "date": "2026-12-01T00:06:50Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 3,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 1060,
+      "title": "feat(port): expose enhanced lighting controls",
+      "author": "pezzadev",
+      "untrustedBody": "## Changes\n\n- Add a saved linear RGB override for the main directional light and a session-only probe coverage toggle in Enhanced Developer Settings.\n- Use directional lighting and probe GI on Going Commando terrain with a verified bake. This avoids applying its original vertex lighting and dynamic point lights in enhanced mode.\n- Stabilize shading for nearly tangent mesh normals. This fixes the speckled lighting seen on the blue panel in Going Commando.\n\n## Verification\n\n- Strict changed-line conventions, port layering and PAL/NTSC host-hook parity.\n- Windows build with the packaged Vulkan shaders. Focused CTest run covered settings, foliage, probes, early lighting, sun shadows and Vulkan shaders, including synthetic Going Commando PAL and NTSC terrain cases.\n- Verified the blue panel in Going Commando NTSC-U with enhanced lighting, baked probes and sun shadows. PAL gameplay and local Linux, macOS, and Android runtime verification were unavailable. Desktop OpenGL and OpenGL ES tests s",
+      "mergedAt": "2026-12-01T00:24:26Z"
+     },
+     {
+      "number": 1061,
+      "title": "feat(port): improve dense GI coverage and tune Oozla lighting",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Add editable shaft hints to the offline bake preview. Fit grids from endpoints and spacing, and save changes to the level profile with protection against conflicting edits.\n- Extend automatic dense grids around visible surfaces within their blend bands. Rank competing grids by valid probe support and refresh reflection and adaptive bake caches when the selection policy changes.\n- Set the enhanced directional light and cloud shadow defaults for Oozla through the shared Going Commando profile.\n\n## Verification\n\n- Passed the Windows CPU probe, Vulkan probe, baker CLI and native pipeline tests.\n- Verified fitting and concurrent profile saves in Edge, plus the bundled offline preview.\n- Compared 31 level 0 probe, reflection and registry files byte-for-byte before and after the refactor.\n- Loaded level 0 with the packaged Vulkan shaders and verified Oozla’s new direction in NTSC-U gameplay.",
+      "mergedAt": "2026-12-01T07:52:43Z"
+     },
+     {
+      "number": 1065,
+      "title": "feat(rac2): improve enhanced lighting in space arenas",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Use level-wide main and fill directional lights for enhanced space arenas, with ship hero shadows and per-level controls for light colour, intensity, and shadow distance.\n- Restore smooth tie normals and add an opt-in back-face-first draw for translucent meshes.\n- Give space ice a shared textured Glass Lit material. Its texture, transmission, and reflection controls update live in Material Studio and in the world.\n- Bake one level-wide reflection capture for Wupash Nebula. Existing exports track shipped defaults while preserving authored origins, and launcher cache checks detect missing reflection assets.\n\n## Verification\n\n- Windows Vulkan probe and material tests, plus Material Studio preview tests in Vulkan, desktop OpenGL, and OpenGL ES.\n- Native bake pipeline, extractor profiles and tie normals, launcher core, C++ conventions, and dependency layering.\n- PAL and NTSC host-hook parity tests passed. Wupash was played locally on NTSC-U. PAL gameplay and on-device Android ",
+      "mergedAt": "2026-12-01T23:39:54Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 1061,
+      "title": "feat(port): improve dense GI coverage and tune Oozla lighting",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Add editable shaft hints to the offline bake preview. Fit grids from endpoints and spacing, and save changes to the level profile with protection against conflicting edits.\n- Extend automatic dense grids around visible surfaces within their blend bands. Rank competing grids by valid probe support and refresh reflection and adaptive bake caches when the selection policy changes.\n- Set the enhanced directional light and cloud shadow defaults for Oozla through the shared Going Commando profile.\n\n## Verification\n\n- Passed the Windows CPU probe, Vulkan probe, baker CLI and native pipeline tests.\n- Verified fitting and concurrent profile saves in Edge, plus the bundled offline preview.\n- Compared 31 level 0 probe, reflection and registry files byte-for-byte before and after the refactor.\n- Loaded level 0 with the packaged Vulkan shaders and verified Oozla’s new direction in NTSC-U gameplay.",
+      "mergedAt": "2026-12-01T07:52:43Z"
+     },
+     {
+      "number": 1062,
+      "title": "fix(tools): check for Python 3.10+ in openrac.py and extractor.py",
+      "author": "Brass-Ebort",
+      "untrustedBody": "### Summary\n\nAdds a Python 3.10+ version check at the top of `tools/openrac.py` and `tools/extractor.py` (before importing `openrac_common`) so running them under an older interpreter (such as macOS's system `/usr/bin/python3` 3.9) prints a plain one-line error message and exits with status 1 instead of crashing with a `TypeError` traceback on PEP 604 union annotations (follow-up noted in `docs/restructure/PROGRESS.md`).\n\n### Changes\n\n- `tools/openrac.py`: check `sys.version_info < (3, 10)` before importing `openrac_common`.\n- `tools/extractor.py`: check `sys.version_info < (3, 10)` before importing `openrac_common`.\n- `tools/test_openrac.py` and `tools/test_extractor.py`: add subprocess tests verifying exit code 1, message wording, and absence of a traceback when `sys.version_info` is 3.9.\n\n### Verified\n\n- `cd tools && python -m unittest test_openrac test_dup_check` -> 20 tests, OK\n- `cd tools && python -m unittest -k test_rejects_python_older_than_3_10 test_openrac test_extractor` ->",
+      "mergedAt": "2026-12-02T08:39:45Z"
+     },
+     {
+      "number": 1064,
+      "title": "fix(rac3): install the mods' play table before the mods load",
+      "author": "TheBoso",
+      "untrustedBody": "## What broke\n\nIn Up Your Arsenal (rac3-pal), mods never got a play interface. The overlay phase was always 0, `openrac_api.on_overlay` callbacks never ran, and every other play call failed.\n\n## Cause\n\nThe mods load before the game's crt0 runs (`main.cpp`, `load_mods`) and keep the play table they find at that point. rac3-pal installed its table (`openrac_game_play_host`) only from crt0 (`entry.c`, `func_0013ADA8` → `rac3_install_play`), so at load time there was none.\n\n## Fix\n\nThe same fix Going Commando already uses: a constructor in `port/game/rac3-pal/host/entry.c` installs the table before the mods load. The link keeps that file because the entry point is named there. `play.c` splits the install into two parts:\n\n- `rac3_install_play_host`: sets the save folder, the world family and the table. The constructor calls it, and crt0 calls it again (same values).\n- `rac3_install_play`: still called from crt0 only. It chains the frame hook (`play_frame`), once.\n\n## Evidence\n\nTested in-gam",
+      "mergedAt": "2026-12-02T09:40:46Z"
+     },
+     {
+      "number": 1065,
+      "title": "feat(rac2): improve enhanced lighting in space arenas",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Use level-wide main and fill directional lights for enhanced space arenas, with ship hero shadows and per-level controls for light colour, intensity, and shadow distance.\n- Restore smooth tie normals and add an opt-in back-face-first draw for translucent meshes.\n- Give space ice a shared textured Glass Lit material. Its texture, transmission, and reflection controls update live in Material Studio and in the world.\n- Bake one level-wide reflection capture for Wupash Nebula. Existing exports track shipped defaults while preserving authored origins, and launcher cache checks detect missing reflection assets.\n\n## Verification\n\n- Windows Vulkan probe and material tests, plus Material Studio preview tests in Vulkan, desktop OpenGL, and OpenGL ES.\n- Native bake pipeline, extractor profiles and tie normals, launcher core, C++ conventions, and dependency layering.\n- PAL and NTSC host-hook parity tests passed. Wupash was played locally on NTSC-U. PAL gameplay and on-device Android ",
+      "mergedAt": "2026-12-01T23:39:54Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "Brass-Ebort",
+    "pezzadev",
+    "TheBoso"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "83ff5716e106c949ff625b7c517000c3d4fc0342",
+       "title": "Merge remote-tracking branch 'origin/master' into match-wave-1",
+       "author": "Lynder063",
+       "date": "2026-12-01T22:59:16Z"
+      },
+      {
+       "sha": "22ba118bafa258769346ce324114143f70e5aea4",
+       "title": "Merge remote-tracking branch 'origin/master' into match-wave-1",
+       "author": "Lynder063",
+       "date": "2026-12-01T22:56:13Z"
+      },
+      {
+       "sha": "b7cc149a358043aafef72807275992a47eef3a1c",
+       "title": "Merge remote-tracking branch 'origin/master' into match-wave-1",
+       "author": "Lynder063",
+       "date": "2026-12-01T18:24:47Z"
+      },
+      {
+       "sha": "513d08fa249fd1d0c3df4a23c0615eb0dbb26153",
+       "title": "feat(levels): match 20 functions; notes on the near misses",
+       "author": "Lynder063",
+       "date": "2026-12-01T16:59:04Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 4,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 171,
+      "title": "Carry 194 regional C functions to NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Changes\n\n- Carry 194 additional NTSC-U catalogue functions from C across 5,023 placements. Shared functions count once across their levels.\n- Port existing PAL bodies with regional timer constants, layout offsets, and symbol bindings. Keep a single shared source wherever both releases compile from the same C.\n- Correct three existing NTSC-U source files by updating their call targets. Split two level catalogue groups whose regional references differ and record the relocation evidence.\n- Regenerate the version map, linked C coverage ledger, and progress reports.\n\n## Verification\n\n- `tools/carry_us.sh` reproduced all 54 NTSC-U programs with C linked. An independent audit compared every loaded section with the retail dump and verified the source symbol at all 5,023 new placements.\n- The affected shared PAL functions matched at every intended placement, and all three PAL core programs rebuilt successfully.\n- The repository checks passed. The unit suite ran 302 tests with two optional fi",
+      "mergedAt": "2026-12-01T10:47:28Z"
+     },
+     {
+      "number": 172,
+      "title": "Carry 119 more NTSC-U level functions",
+      "author": "llesieur99",
+      "untrustedBody": "## Changes\n\n- Add 119 newly linked NTSC-U C functions across 2,850 placements. Shared functions count once across their levels.\n- Adapt existing PAL sources for the NTSC-U timing and constants. Keep shared C for functions that match both discs and apply caller-scoped data names where the regional addresses differ.\n- Complete 4 additional functions that were previously linked from C in only some levels.\n\n## Verification\n\n- `tools/carry_us.sh` reproduced all 54 NTSC-U programs. The independent audit verified the expected C symbol and the retail section bytes at every new placement. Together with PR #171, the two changes add 313 completely new matches.\n- Shared source edits that affect PAL were checked against the PAL builds at the affected placements.\n- Repository checks passed. The unit suite ran 302 tests with two optional fixture tests skipped.\n- The two unchanged level 39 functions documented in PR #171 still use the existing assembly fallback with this local compiler setup. Their re",
+      "mergedAt": "2026-12-01T11:46:04Z"
+     },
+     {
+      "number": 173,
+      "title": "Complete 22 NTSC-U level function matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries 17 previously unlinked NTSC-U level functions and completes all placements of 5 previously partial functions. The independent audit confirms 477 placements of the selected C sources and preserves every previously linked placement.\n\n- Reuse existing C with NTSC-U constants, caller-scoped symbol bindings and the documented assembler metadata that already applies to the PAL sources.\n- Split two catalogue groups whose solo and multiplayer struct offsets differ. Each variant links the existing PAL source that matches its overlays.\n- Record the proven PAL and NTSC-U field offset for `func_L39_006787B0` and its regional counterpart. Each region keeps its matching C.\n- Let the linker remove a compiler alignment word when the next function occupies that word. The ELF helper checks the function symbol, section size and relocations before changing the copy's header.\n\nAll 54 NTSC-U images match byte for byte. The final carry reused objects whose compilation inputs and map projections were ",
+      "mergedAt": "2026-12-01T17:26:34Z"
+     },
+     {
+      "number": 174,
+      "title": "Carry nine more NTSC-U level function matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries nine previously unlinked NTSC-U level functions across 140 placements. Seven use NTSC-U sources adapted from existing project C.\n\n- Correct the shared source of `func_L01_003DBD8` and remove its stale NTSC-U carry exception.\n- Promote the shared rendering function `func_L01_00342848` to C using an existing project implementation and the original compiler and assembler settings.\n\nEach shared change matches at all PAL and NTSC-U placements. The official NTSC-U build reproduced all 54 images byte for byte. The independent audit preserved all previously linked placements. The repository verifier, generated names check and unit suite (302 with 2 skips) passed. The NTSC-U report lists 434 unfinished functions after this change.",
+      "mergedAt": "2026-12-01T18:08:07Z"
+     },
+     {
+      "number": 175,
+      "title": "Carry ten NTSC-U regional level function matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries C for 10 NTSC-U level entries across 237 placements. These sources adapt the existing PAL implementations using the NTSC-U timing expressions, constants and symbol bindings checked against the regional disc.\n\nThe catalogue records the distinct colour parameter for level 07 at `func_L07_003D5F10`. Both variants link their own checked C. The 10 linked entries cover 9 previously unfinished entries because this catalogue group splits into two. The division-padding test covers the native alias used when the PAL name already exists.\n\nAll 54 NTSC-U images match byte for byte. The independent audit preserved every previously linked placement. The repository verifier, generated names check and unit suite (302 with 2 skips) passed. The NTSC-U report lists 425 unfinished functions.",
+      "mergedAt": "2026-12-01T19:05:52Z"
+     },
+     {
+      "number": 176,
+      "title": "Carry twenty NTSC-U level timing matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries C for 20 NTSC-U level entries across 556 placements. These sources adapt the existing PAL implementations using the NTSC-U timing expressions, constants and symbol bindings checked against the regional disc.\n\nAll 54 NTSC-U images match byte for byte. The independent audit preserved every previously linked placement. The repository verifier, generated names check and unit suite (302 with 2 skips) passed. The NTSC-U report lists 405 unfinished functions.",
+      "mergedAt": "2026-12-01T21:07:56Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 171,
+      "title": "Carry 194 regional C functions to NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Changes\n\n- Carry 194 additional NTSC-U catalogue functions from C across 5,023 placements. Shared functions count once across their levels.\n- Port existing PAL bodies with regional timer constants, layout offsets, and symbol bindings. Keep a single shared source wherever both releases compile from the same C.\n- Correct three existing NTSC-U source files by updating their call targets. Split two level catalogue groups whose regional references differ and record the relocation evidence.\n- Regenerate the version map, linked C coverage ledger, and progress reports.\n\n## Verification\n\n- `tools/carry_us.sh` reproduced all 54 NTSC-U programs with C linked. An independent audit compared every loaded section with the retail dump and verified the source symbol at all 5,023 new placements.\n- The affected shared PAL functions matched at every intended placement, and all three PAL core programs rebuilt successfully.\n- The repository checks passed. The unit suite ran 302 tests with two optional fi",
+      "mergedAt": "2026-12-01T10:47:28Z"
+     },
+     {
+      "number": 172,
+      "title": "Carry 119 more NTSC-U level functions",
+      "author": "llesieur99",
+      "untrustedBody": "## Changes\n\n- Add 119 newly linked NTSC-U C functions across 2,850 placements. Shared functions count once across their levels.\n- Adapt existing PAL sources for the NTSC-U timing and constants. Keep shared C for functions that match both discs and apply caller-scoped data names where the regional addresses differ.\n- Complete 4 additional functions that were previously linked from C in only some levels.\n\n## Verification\n\n- `tools/carry_us.sh` reproduced all 54 NTSC-U programs. The independent audit verified the expected C symbol and the retail section bytes at every new placement. Together with PR #171, the two changes add 313 completely new matches.\n- Shared source edits that affect PAL were checked against the PAL builds at the affected placements.\n- Repository checks passed. The unit suite ran 302 tests with two optional fixture tests skipped.\n- The two unchanged level 39 functions documented in PR #171 still use the existing assembly fallback with this local compiler setup. Their re",
+      "mergedAt": "2026-12-01T11:46:04Z"
+     },
+     {
+      "number": 173,
+      "title": "Complete 22 NTSC-U level function matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries 17 previously unlinked NTSC-U level functions and completes all placements of 5 previously partial functions. The independent audit confirms 477 placements of the selected C sources and preserves every previously linked placement.\n\n- Reuse existing C with NTSC-U constants, caller-scoped symbol bindings and the documented assembler metadata that already applies to the PAL sources.\n- Split two catalogue groups whose solo and multiplayer struct offsets differ. Each variant links the existing PAL source that matches its overlays.\n- Record the proven PAL and NTSC-U field offset for `func_L39_006787B0` and its regional counterpart. Each region keeps its matching C.\n- Let the linker remove a compiler alignment word when the next function occupies that word. The ELF helper checks the function symbol, section size and relocations before changing the copy's header.\n\nAll 54 NTSC-U images match byte for byte. The final carry reused objects whose compilation inputs and map projections were ",
+      "mergedAt": "2026-12-01T17:26:34Z"
+     },
+     {
+      "number": 174,
+      "title": "Carry nine more NTSC-U level function matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries nine previously unlinked NTSC-U level functions across 140 placements. Seven use NTSC-U sources adapted from existing project C.\n\n- Correct the shared source of `func_L01_003DBD8` and remove its stale NTSC-U carry exception.\n- Promote the shared rendering function `func_L01_00342848` to C using an existing project implementation and the original compiler and assembler settings.\n\nEach shared change matches at all PAL and NTSC-U placements. The official NTSC-U build reproduced all 54 images byte for byte. The independent audit preserved all previously linked placements. The repository verifier, generated names check and unit suite (302 with 2 skips) passed. The NTSC-U report lists 434 unfinished functions after this change.",
+      "mergedAt": "2026-12-01T18:08:07Z"
+     },
+     {
+      "number": 175,
+      "title": "Carry ten NTSC-U regional level function matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries C for 10 NTSC-U level entries across 237 placements. These sources adapt the existing PAL implementations using the NTSC-U timing expressions, constants and symbol bindings checked against the regional disc.\n\nThe catalogue records the distinct colour parameter for level 07 at `func_L07_003D5F10`. Both variants link their own checked C. The 10 linked entries cover 9 previously unfinished entries because this catalogue group splits into two. The division-padding test covers the native alias used when the PAL name already exists.\n\nAll 54 NTSC-U images match byte for byte. The independent audit preserved every previously linked placement. The repository verifier, generated names check and unit suite (302 with 2 skips) passed. The NTSC-U report lists 425 unfinished functions.",
+      "mergedAt": "2026-12-01T19:05:52Z"
+     },
+     {
+      "number": 176,
+      "title": "Carry twenty NTSC-U level timing matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries C for 20 NTSC-U level entries across 556 placements. These sources adapt the existing PAL implementations using the NTSC-U timing expressions, constants and symbol bindings checked against the regional disc.\n\nAll 54 NTSC-U images match byte for byte. The independent audit preserved every previously linked placement. The repository verifier, generated names check and unit suite (302 with 2 skips) passed. The NTSC-U report lists 405 unfinished functions.",
+      "mergedAt": "2026-12-01T21:07:56Z"
+     },
+     {
+      "number": 177,
+      "title": "Carry six additional NTSC-U level matches",
+      "author": "llesieur99",
+      "untrustedBody": "Carries C for six NTSC-U level functions across 193 placements. Three functions use the same source as PAL after adding the small-data size declarations. This also removes the three superseded version-map exceptions.\n\nAll 54 NTSC-U images match byte for byte. The audit preserves 167152 placements listed in the upstream ledger. Three level 39 entries fall back to assembly with the local toolchain. The same three results and binding diagnostic were reproduced on the exact upstream base, whose level 39 image also matched byte for byte. The repository check, generated names check and unit suite (302 tests, 2 skipped) passed. The NTSC-U report lists 393 unfinished functions.\n\nAll 102 affected PAL placements match the disc. The PAL build has also verified 15 complete level images, including level 01 after the upstream declaration fix.",
+      "mergedAt": "2026-12-02T00:01:56Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 7196820,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16403,
+      "total": 16592
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7230576,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16425,
+      "total": 16592
+     }
+    }
+   },
+   "contributors": [
+    "llesieur99",
+    "Lynder063"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 202,
+      "title": "Add vu0.h helpers and match 7 NTSC-U functions",
+      "author": "cadelass",
+      "untrustedBody": "## Summary\n\nThis PR lets matched C use a small, reviewed set of inline-asm helpers, the\nsame rule rac3-decomp follows. It adds `include/vu0.h` with three helpers\n(`qzero`, `plzcw_asm`, `abs_asm`) and lands the 5 near misses from #189 that\nwere \"exact only with inline asm\".\n\nMatched C stays plain C. Inline asm is allowed in two cases only:\n\n1. **the vector-library helpers in `include/vu0.h`**: small macros for\n   instructions that retail proves were asm in the original. Each one is\n   defined once, with its evidence written next to it;\n2. **VU0 macro-mode/COP2 code** (`lqc2`, `sqc2`, `vadd*`, …), one asm block\n   per VU0 sequence.\n\nAsm whose only job is to steer the compiler (empty fences, scheduling\nbarriers, register pins) is still not allowed, and neither is `volatile`.\n\n## Why\n\nSome instructions in this game cannot come out of SN GCC 2.95.3 from C, in\nany wording:\n\n| Retail | What the compiler gives from C | Retail count (US, `asm/`) |\n|---|---|---|\n| `sq $zero, off($x)` (quadword z",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 203,
+      "title": "Match 30 functions (net, game, overlays, core)",
+      "author": "GarfTornion",
+      "untrustedBody": "30 functions matched in one branch: 18 network, 9 overlay, 2 game, 1 core. Every body is 200-420 bytes\nof retail code (9,092 bytes in all), and each was checked against the assembly's callees and globals\nbefore landing — the byte comparison masks `%hi`/`%lo` and `$gp` offsets, so a wrong symbol can pass it\nwhile a wrong global cannot.\n\nVerification on the tip of the branch:\n\n- `tools/build.sh`: 10,628 objects, no errors.\n- `tools/audit_matches.py`: 7,334 functions byte-identical to retail, +30 over the base commit; the 164\n  functions it already counted as non-matching are unchanged.\n- `tools/audit_relocs.py`: 28,862 relocations checked, 27 mismatches in 13 functions — the same list that\n  predates this branch, none of them here.\n- `tools/check_func.py`: MATCH on every function it was run against.\n- `config/us/map.tsv` 9,642 match rows (+30); `config/pal/map.tsv` 10,499; progress US 9,538 of 18,172\n  (52.49 %), PAL 9,873 of 18,136 (54.44 %); all four `--check` runs pass.\n\nThree bodies ",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 204,
+      "title": "Explain and reproduce ps2eeas's nops before div.s (opt-in @divpad)",
+      "author": "JeremyL71",
+      "untrustedBody": "Explains the nops retail has before `div.s` (the \"Not explained yet\" paragraph of `docs/build/toolchain.md`) and reproduces them for files that opt in with `/* cflags: @divpad */`. No existing file changes: with this branch's tools, all 9358 objects of a full build have the same `.text` as with main's tools.\n\n### What ps2eeas does\n\nMeasured on `Ps2EeAs.exe` 1.9.25 (SN 3.01 mirror), on an x86 machine, with `-Wdivbug-on`, which prints a warning for every pad:\n\n- It pads the divide-unit ops `div.s`, `sqrt.s`, `rsqrt.s`, `vdiv`, `vsqrt` and `vrsqrt`. It does not pad `div`, `divu`, `div1`, `mult`, `mul.s` or `madd.s`.\n- An op 0 or 1 instruction after a **label** (\"possible branch destination\", a function's entry included) or after the **delay slot of a B-type branch** (`b`, `beq`…, `bal`, `bc1*`, the likely forms; not `j`, `jr`, `jal`, `jalr`) gets 2 minus that distance nops. The kind of instructions in between does not matter.\n- There is no option to turn this on or off: the padding is alw",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 205,
+      "title": "Match 273 PAL-only functions (28 with @divpad, depends on #204)",
+      "author": "JeremyL71",
+      "untrustedBody": "273 PAL-only functions (SCES_532.85), all reserved in #112 (my comment there). Nineteen commits of C by family, then one commit with the regenerated maps and reports.\n\n**Depends on #204** (first commit here, `@divpad`): the functions marked `@divpad` (28) need it. Review that one first; once it is merged I will rebase this branch onto main.\n\n| Commit | Functions |\n|---|---|\n| Shared overlay (14) | `L00_005CABB0`, `L00_00601990`, `L00_00670E18`, `L00_006EFD70`, `L01_003CC778`, `L01_003D0960`, `L01_0043B970`, `L01_00441A08`, `L01_00473F98`, `L01_00654E98`, `L01_00658558`, `L02_004C73C0`, `L02_004CDEF8`, `L06_004C9A80` |\n| Menu (4) | `0054B140`, `L00_00713F30`, `L00_00757C28`, `L00_00776C80` |\n| Menu and shared overlay (11) | `0045CEE0`, `00465650`, `004BFCC8`, `004CBF90`, `004F9690`, `004FAB48`, `005120D8`, `L00_00670D68`, `L01_00442518`, `L01_00572AD8`, `L01_00653FD8` |\n| ps2eeas's nops before `div.s`, `@divpad` (4) | `00502B10`, `L00_006D57A0`, `L00_0077FA58`, `L01_004C3660` |\n| 20 mor",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 206,
+      "title": "Match 47 shared NTSC-U overlay functions in C",
+      "author": "cadelass",
+      "untrustedBody": "47 shared NTSC-U overlay functions reconstructed in C. The final source files are identical to the audited candidates previously included in OpenRAC/rac4-decomp#202. The US map and progress checks pass for this branch.\n\n## Functions by commit\n\n**617a33fa Match shared L01 overlay functions in C**\n\n`func_L01_003D7858`, `func_L01_00400FE8`, `func_L01_0043A5A8`, `func_L01_0043A9A0`, `func_L01_00453930`, `func_L01_0045C038`, `func_L01_004795E8`, `func_L01_00488860`, `func_L01_004AF358`, `func_L01_004BBDE0`, `func_L01_004C2700`, `func_L01_004C3DD0`, `func_L01_004C4928`, `func_L01_004CBBC8`, `func_L01_004D2FD8`, `func_L01_004DBC28`, `func_L01_004E3F60`, `func_L01_004E4358`, `func_L01_004ECC98`, `func_L01_00535298`, `func_L01_0055AAA8`, `func_L01_0056B840`, `func_L01_0056D7D8`, `func_L01_0056E8E0`, `func_L01_00594AE8`, `func_L01_005A1370`, `func_L01_005A2D10`, `func_L01_005A5440`, `func_L01_0064EE58`, `func_L01_0064F6C8`, `func_L01_006ACBE8`, `func_L01_006B5358`\n\n**4e3a09e0 Match shared L00, L",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "cadelass",
+    "GarfTornion",
+    "JeremyL71"
+   ]
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 413,
+      "title": "fix(rac2): randomize new games made at the title's memory card prompt (item-randomizer 2.6.19)",
+      "author": "mikedesigns101-cell",
+      "untrustedBody": "## What was wrong\n\nTwo bugs kept the item randomizer from doing anything visible in Going Commando.\n\n**1. New games were never randomized** (with the default **New games only**). The mod knew a new game by its clock (chunk 4) being zero at the first tick in a level. But a new game made at the title's memory card prompt is saved to the card **before** its first level, and that save stamps the clock (seen in game: the clock held the card's date and time at the first tick on Aranos). The log said \"this game was not started with the item randomizer\" and the game played as vanilla.\n\n**2. The vendor kept the game's own weapons.** The vendor sells what `g_inventoryOrder` (0x1A7B68 on NTSC-U, kept with the save) holds. At each level's load, `level_init_systems` → `level_grant_starting_items` adds to it every weapon whose table level is at most the level loaded, *before any tick*, from the table the level's program has just brought (the game's own). The mod wrote the seed's table at the first t"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "mikedesigns101-cell"
+   ]
+  }
+ ]
+}

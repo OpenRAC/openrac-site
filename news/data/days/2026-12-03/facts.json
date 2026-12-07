@@ -1,0 +1,676 @@
+{
+ "format": 1,
+ "date": "2026-12-03",
+ "totals": {
+  "commits": 27,
+  "pullRequestsMerged": 25,
+  "pullRequestsOpened": 12,
+  "contributors": 12
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "77eb8339821ed5ad9ee2fabf0d81b83b970126b4",
+       "title": "fix(tools): fall back to clang-format --lines when git-clang-format is missing (#1067)",
+       "author": "Brass-Ebort",
+       "date": "2026-12-03T09:04:17Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 1,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 1067,
+      "title": "fix(tools): fall back to clang-format --lines when git-clang-format is missing",
+      "author": "Brass-Ebort",
+      "untrustedBody": "### Summary\n\nWhen `git-clang-format` is not available (such as with Xcode's `clang-format` on macOS), `check_conventions.py --touched` previously printed `git-clang-format not found, skipped` and returned no findings (follow-up noted in `docs/restructure/PROGRESS.md`).\n\nThis adds a fallback that parses added/modified line ranges from `git diff -U0` and runs `clang-format --dry-run -Werror --lines=start:end` on each touched file. When `git-clang-format` is present, behavior is unchanged.\n\n### Changes\n\n- `port/tools/conventions/check_conventions.py`: add `changed_line_ranges` and `touched_line_findings_via_lines` and call the fallback when `git-clang-format` is missing.\n- `port/tools/conventions/test_check_conventions.py`: add unit tests for modified/added hunks, pure deletion hunks, and the `--lines` fallback invocation.\n\n### Verified\n\n- `python -m unittest discover -s port/tools/conventions -v` -> 42 tests, OK\n- `cd tools && python -m unittest test_dup_check` -> 6 tests, OK",
+      "mergedAt": "2026-12-03T09:16:22Z"
+     }
+    ],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "Brass-Ebort"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "8149f84e78e516e1187495e044479d5dafb5b0dd",
+       "title": "Match 19 NTSC-U campaign functions (#194)",
+       "author": "ImBaedin",
+       "date": "2026-12-03T23:01:34Z"
+      },
+      {
+       "sha": "a76bcf840c6d6903ed07fa80ba46f5205fddb59a",
+       "title": "Match the Marcadia effect func_L04_003E5940 (#196)",
+       "author": "Brass-Ebort",
+       "date": "2026-12-03T22:41:15Z"
+      },
+      {
+       "sha": "52b7481cd713b869224f0944a18acfd88008bd26",
+       "title": "Match the RY3NO V2 projectile constructor in 34 PAL and NTSC-U levels (#201)",
+       "author": "llesieur99",
+       "date": "2026-12-03T21:25:26Z"
+      },
+      {
+       "sha": "62bba6fb6b1998c7b850ff72740727e8f1ce296a",
+       "title": "Match the projectile trail and impact update on PAL and NTSC-U (#200)",
+       "author": "llesieur99",
+       "date": "2026-12-03T20:05:26Z"
+      },
+      {
+       "sha": "026f132d84eb383b7fd13b19a72826a120f8e37f",
+       "title": "Match multiplayer object selection in 15 PAL and 17 NTSC-U levels (#199)",
+       "author": "llesieur99",
+       "date": "2026-12-03T19:18:18Z"
+      },
+      {
+       "sha": "92114ae741e5617868efd309b49f31cd483c6316",
+       "title": "feat(levels): match the Starship Phoenix selection routine (#198)",
+       "author": "llesieur99",
+       "date": "2026-12-03T18:49:19Z"
+      },
+      {
+       "sha": "ab0090fd339ec7165958bb956b272a6da9e1f947",
+       "title": "feat(levels): match multiplayer scope drawing (#197)",
+       "author": "llesieur99",
+       "date": "2026-12-03T18:05:02Z"
+      },
+      {
+       "sha": "d66fd79203489f73636921ae12aec3fbad935f1d",
+       "title": "chore: carry batch 3 to NTSC-U, update progress reports",
+       "author": "Lynder063",
+       "date": "2026-12-03T08:32:26Z"
+      },
+      {
+       "sha": "c763ae44b8c972c9a4d1b77ea6ac6ffdfe128984",
+       "title": "docs(nonmatching): notes and best drafts from round 13",
+       "author": "Lynder063",
+       "date": "2026-12-03T07:53:59Z"
+      },
+      {
+       "sha": "f5eb6b2a751c68242e0b1075a29d0793215eb245",
+       "title": "feat(levels): match func_L01_0033C520, func_L30_00357570, func_L01_00360398, func_L02_0039C730, func_L01_00380CE0",
+       "author": "Lynder063",
+       "date": "2026-12-03T07:53:59Z"
+      },
+      {
+       "sha": "b693bd880812ea1fc9e83197de7de91a51f67bcf",
+       "title": "Merge pull request #187 follow-up: disambiguate level 01 data symbol",
+       "author": "Lynder063",
+       "date": "2026-12-03T03:18:55Z"
+      },
+      {
+       "sha": "5bb92da9eccffcbeb93e503a998ce5baebb6ab74",
+       "title": "chore: carry batch 2 and merged PRs to NTSC-U, update progress reports",
+       "author": "Lynder063",
+       "date": "2026-12-03T03:17:11Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 12,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 187,
+      "title": "feat(ntsc-u): match 67 story and core functions",
+      "author": "ImBaedin",
+      "untrustedBody": "## Summary\n\n- Match 67 NTSC-U-specific functions using the existing PAL C as a starting point. The new C covers 60 level functions, four boot executable functions, and three front-end functions.\n- Recover the NTSC-U timers, vector operations, and call targets from the retail instructions. For example, the Holo Shield's standing state uses a 900-frame NTSC-U timeout, and the Rift Inducer reads its position directly from the object before subtracting particle positions.\n- Save eleven near matches in `nonmatching/levels/` and document each remaining instruction difference. Those routines continue to build from assembly.\n\n## Matching details\n\nThe new native files use the existing per-file compiler settings in `config/us/text_parts.txt`, with the observed division padding and front-end return-address store recorded in their configuration tables. The C uses the project's existing VU0 helpers where retail uses the corresponding instructions. The boot function `func_U_00381280` accesses the EE",
+      "mergedAt": "2026-12-03T03:18:58Z"
+     },
+     {
+      "number": 190,
+      "title": "feat(levels): match func_L01_003A9978",
+      "author": "gelatinous-bullion",
+      "untrustedBody": "## Functions\n\n- `func_L01_003A9978` (a level 01 effect object's update: counter, size fade, a trace from its vars record, two particles per frame; shared by 8 levels): C with one **volatile VU0 asm** block, flagged here for review\n\n## Summary\n\n- Comes from the wave 14 near miss (1 diff, the `$s3`/`$s4` swap of `obj` and its vars pointer `p`).\n- Case 0's position sum is written as one `__asm__ __volatile__` block holding the two `lqc2` loads (two `\"=j\"` outputs), followed by the separate j-form `vadd.xyz` and `sqc2`:\n  ```c\n  __asm__ __volatile__(\"lqc2 %0, %2\\n\\tlqc2 %1, %3\" : \"=j\"(qa), \"=j\"(qb) : \"m\"(*(vu0_v4 *)(p + 0x10)), \"m\"(*(vu0_v4 *)p));\n  __asm__(\"vadd.xyz %0, %1, %2\" : \"=j\"(qr) : \"j\"(qa), \"j\"(qb));\n  __asm__(\"sqc2 %1, %0\" : \"=m\"(pos) : \"j\"(qr));\n  ```\n- Why it matches: ee-gcc's flow pass counts an asm's inputs once per output, so a two-output asm gives `p` 24 references instead of 22. Global allocation then ranks `p` above `obj` (priority 3028 against 2787) and puts it in `$s3`",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 191,
+      "title": "feat(levels): match func_L23_003B9B88, func_L23_003BA670 and func_L01_00390358",
+      "author": "AsrielFBI",
+      "untrustedBody": "## Functions\r\n\r\n- `func_L23_003B9B88` (2140 bytes, level 23): plain C with two file-local VU0 helpers. Case 3's add and copy are `vec_add_copy_003B9B88`, of the same form as the matched `vec_add_copy` helpers (`func_L01_00446BF0`, `func_L05_0035B1A0`) but loading a before b, so pos is one local quantity that takes vf1 before the sum takes vf2 and the stores come out in retail's order. The subtract reads tmp through a TImode struct, as `func_L01_003E7AB0`'s `vu0_s` does.\r\n- `func_L23_003BA670` (2132 bytes, level 23, the twin): the same two helpers. It needs its div.s padding row, `func_L23_003BA670 0 2` in `config/levels/divs_nops.txt`, as `func_L23_003B9B88` has. It reuses the file's declarations of `D_L23_001FB440` / `D_L23_001E1A40` and declares `func_L23_003BAEC8` (defined later in the file with its own type) without a prototype.\r\n- `func_L01_00390358` (1768 bytes, 34 places): plain C; the fix is the loop body's declaration order (info, hero, the `D_001425C0` pointer, stats, k600). ",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 192,
+      "title": "fix(tools): fix Windows resource leaks, cross-drive paths, and batch worker support",
+      "author": "Brass-Ebort",
+      "untrustedBody": "### Summary\n\nRunning `python -m unittest discover -s tests` on Windows currently fails with 1 failure and 18 errors (file-descriptor leaks blocking temporary directory cleanup, `os.path.relpath` crossing drive letters, path-separator mismatches, and POSIX-only `select`/`os.killpg` calls in `tools/check_batch.py`).\n\nThis fixes those issues on Windows while keeping POSIX behavior unchanged.\n\n### Changes\n\n- `tools/check_batch.py`: on Windows, use `CREATE_NEW_PROCESS_GROUP`, read worker stdout lines through a daemon reader thread + `queue.Queue` for timeout support, and terminate worker process trees with `taskkill /F /T` when `os.killpg` is unavailable. POSIX keeps `start_new_session=True`, `select.select`, and `os.killpg`.\n- `tests/test_check_batch.py`: add `.cmd` stand-in helpers, Windows temp-dir path masking, and a `ctypes` `OpenProcess` check in `alive()` on Windows.\n- `tools/fcheck.py`: close ELF file handles via `with open(...)` (fixes `WinError 32` on temp cleanup and leaked file ",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 193,
+      "title": "feat(levels): match func_L10_003B5B48",
+      "author": "Brass-Ebort",
+      "untrustedBody": "## Summary\n- Matches `func_L10_003B5B48` (2,432 bytes, `10_zeldrin_starport`), completing all remaining C functions in `src/levels/10_zeldrin_starport/L10_003B5B48.c` (and the last remaining level-specific `INCLUDE_ASM` in Zeldrin Starport).\n- Adds `-mvu0-use-vf0-vf2` to `src/levels/10_zeldrin_starport/L10_003B5B48.c` in `config/levels/text_parts.txt` (all 6 C functions in the translation unit match under this flag, so no file split is needed).\n- Adds `func_L10_003B5B48 0 0 2` to `config/levels/divs_nops.txt`.\n- Removes `nonmatching/levels/func_L10_003B5B48.c` and its entry in `nonmatching/README.md`.\n\n## Verification\n- Verified all 6 C functions in `src/levels/10_zeldrin_starport/L10_003B5B48.c` (`func_L10_003B5B48`, `func_L10_003B64C8`, `func_L10_003B85A0`, `func_L10_003B8A80`, `func_L10_003B8ED0`, `func_L10_003B8F50`) return `MATCH` with `tools/check.py --target level_10 --flags=-mvu0-use-vf0-vf2`.\n- Note: working on native Windows (PAL only), so `tools/build_levels.py` (which uses ",
+      "mergedAt": "2026-12-03T03:17:24Z"
+     },
+     {
+      "number": 194,
+      "title": "feat(ntsc-u): match 19 campaign level functions",
+      "author": "ImBaedin",
+      "untrustedBody": "## Summary\n\n- Match 19 NTSC-U campaign level functions in C under their existing file flags. The ports recover regional frame counts, movement constants, and call targets.\n- Verify that all 425 retail placements of these functions link from C.\n- Preserve the Daxx spawner draft in `nonmatching/`. Six instruction words still differ in its function body, so it continues to build from assembly.\n- Refresh the build ledger and progress report. Running the carry with Wine also restored 882 C placements for 882 existing level 39 functions. This accounts for the large ledger diff. The existing functions use the source already on `master`.\n\n## Matches\n\n<details>\n<summary>19 NTSC-U functions</summary>\n\n- `func_L01_002FA220`\n- `func_L01_00301A90`\n- `func_L01_0033E828`\n- `func_L01_0036FA78` (Disc Blade Gun update)\n- `func_L01_0038A7B8` (Eruptor blast update)\n- `func_L01_0038EF90` (Infecto-Bomb burst)\n- `func_L01_0039C798`\n- `func_L01_003A5928` (N60 Storm update)\n- `func_L01_003A81F0` (Mecha-Tyhrran",
+      "mergedAt": "2026-12-03T23:01:34Z"
+     },
+     {
+      "number": 196,
+      "title": "feat(levels): match func_L04_003E5940",
+      "author": "Brass-Ebort",
+      "untrustedBody": "## Summary\n- Match `func_L04_003E5940` (`04_marcadia`, 1,092 bytes) in `src/levels/04_marcadia/L04_003E51D0.c` — completing the last remaining `INCLUDE_ASM` function in `04_marcadia`.\n- Remove `nonmatching/levels/func_L04_003E5940.c` and its entry in `nonmatching/README.md`.\n\n## Key Matching Changes\n- Use a GCC 2.95 compound literal for `off = (UV_3E5940){ ... }` so `t.y` (`$f1`) and `t.x` (`$f0`) match retail load/div/store order.\n- Scope `p0`/`p1` inside the `k` loop to match the stack frame layout (`0xe0`/`0xf0`/`0x100($sp)`).\n- Use `j` instead of reusing `i` in the `q.col` fill loop to match the `i`-loop register allocation, `switch (k)`, and double `self[0x21]` loop tail.\n\n## Verification\n- Verified `tools/check.py src/levels/04_marcadia/L04_003E51D0.c` — all 8/8 functions in `L04_003E51D0.c` (`func_L04_003E51D0`, `func_L04_003E5250`, `func_L04_003E5788`, `func_L04_003E5898`, `func_L04_003E5940`, `func_L04_003E5D88`, `func_L04_003E5E78`, `func_L04_003E5FB8`) return `MATCH` on PAL ",
+      "mergedAt": "2026-12-03T22:41:16Z"
+     },
+     {
+      "number": 197,
+      "title": "feat(levels): match multiplayer scope drawing",
+      "author": "llesieur99",
+      "untrustedBody": "Promote the 1,236-byte multiplayer scope overlay, `func_L39_0054FE80` on PAL and `func_L39_0054F558` on NTSC-U. The C forwards the vector and four floats supplied by the matched caller. Eleven level-data names use the caller suffix to distinguish them from a native NTSC-U file's data.\n\n- All 15 affected PAL binaries match the original ELF bytes and disc overlay hashes. Frontbin, boot ELF and i5bootn also match.\n- The full NTSC-U carry reproduced all 54 programs. All 17 expected level manifests include the new C. Comparing the object indices on the branch and its unmodified base adds one function. The previously indexed objects and 64 whole-file objects were byte-identical.\n- The unit suite ran 307 tests with two skips. The version map, repository checks and both GitHub checks passed.",
+      "mergedAt": "2026-12-03T18:05:03Z"
+     },
+     {
+      "number": 198,
+      "title": "feat(levels): match the Starship Phoenix selection routine",
+      "author": "llesieur99",
+      "untrustedBody": "Promote the existing 1,736-byte C draft for PAL `func_L03_003B0810` and NTSC-U `func_L03_003AEE48`. The scope is level 03 of Starship Phoenix.\n\nPs2EeAs emits six switch destinations, then pads the standalone read-only section from 24 to 32 bytes. A separately referenced level global begins at byte 24. The assembly filter records the actual end of the compiler-emitted entries using a local label. The linker uses a copy with that extent when all entries relocate to the object's own code, the tail is zero alignment padding, and the following level-global address agrees. This preserves the original object, its instructions, and its relocations.\n\n- The complete PAL and NTSC-U level 03 binaries match both original hashes. The NTSC-U link manifest includes the C object.\n- The three PAL core programs reproduced their original binaries.\n- The unit suite ran 310 tests with two skips. Three regression tests cover the end marker, placement checks and ELF section copy. The repository and version ma",
+      "mergedAt": "2026-12-03T18:49:20Z"
+     },
+     {
+      "number": 199,
+      "title": "Match multiplayer object selection in 15 PAL and 17 NTSC-U levels",
+      "author": "llesieur99",
+      "untrustedBody": "## Match\n\nReconstruct the multiplayer object-selection routine `func_L39_005BAFA8` (NTSC-U `func_L39_005B8FF0`, 2,472 bytes). Its campaign counterpart, `func_L01_004501E8`, provided the structure for scoring candidates and returning the best eligible object. The multiplayer routine uses its own object pool, globals, and helpers. Its definition and the existing C caller now agree on the vector, angle, count, and output arguments.\n\nThe owning source uses the VU0 intrinsics and the Sony assembler. The quadword return-address save and the four division padding counts (2, 0, 2, 1) agree across the 15 PAL placements.\n\n## Verification\n\n- All 15 affected PAL level ELFs are byte-identical to their originals. Each also reproduces the recorded disc overlay SHA-1. The three PAL core programs match their reference SHA-1s.\n- All 54 NTSC-U programs match their reference ELF and disc SHA-1s. Comparing the full builds before and after this change verifies that the function was added to the C manifest a",
+      "mergedAt": "2026-12-03T19:18:19Z"
+     },
+     {
+      "number": 200,
+      "title": "Match the projectile trail and impact update on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Match\n\nReconstruct the projectile trail and impact update, `func_L01_003B7CB8` on PAL and `func_L01_003B64B8` on NTSC-U. It predicts a position, emits the trail effect, tests for a collision, and chooses the impact effect. It uses the collision record and radius-first assembly-helper call found in the already matched projectile update `func_L01_003036D8` and its US counterpart.\n\nEach edition gains one 1,232-byte function present in 12 levels. NTSC-U differs from PAL at eight instruction words. The differences encode five constants: rotation increment, frame duration, two particle lifetimes, and impact velocity. Its native source uses the US addresses and reference values.\n\n## Verification\n\n- All 13 affected PAL programs are byte-identical to their reference ELFs and reproduce their disc overlay SHA-1s. The new function is present in the compiled translation-unit object and final ELF at all 12 expected addresses. All 31 placements of the three pre-existing functions in the file retai",
+      "mergedAt": "2026-12-03T20:05:26Z"
+     },
+     {
+      "number": 201,
+      "title": "Match the RY3NO V2 projectile constructor in 34 PAL and NTSC-U levels",
+      "author": "llesieur99",
+      "untrustedBody": "## Match\n\nReconstruct the RY3NO V2 projectile constructor, `func_L01_003DCAA0` on PAL and `func_L01_003DAEA8` on NTSC-U. Each edition contains the function in the same 34 levels. The camera position and orientation use the same five-vector layout as the matched projectile in `func_L01_00383FB8`. The weapon level and shot speed come from the existing `WeaponRow` type.\n\nThe PAL constructor is 1,616 bytes. It converts two randomly chosen lifetimes to 50 Hz. The 1,576-byte US constructor stores the lifetimes directly and uses its 60 Hz duration and speed constants.\n\n## Regional mapping\n\nA four-byte linker remnant on PAL separates the constructor from the next matched function. The version map now accepts an explicitly documented pair in that situation when its position between matched neighbours agrees in **every** placement after excluding unpaired linker remnants. The regression test includes an unmatched real function and a contradictory ordering in a second level.\n\nThe NTSC-U data symb",
+      "mergedAt": "2026-12-03T21:25:27Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 194,
+      "title": "feat(ntsc-u): match 19 campaign level functions",
+      "author": "ImBaedin",
+      "untrustedBody": "## Summary\n\n- Match 19 NTSC-U campaign level functions in C under their existing file flags. The ports recover regional frame counts, movement constants, and call targets.\n- Verify that all 425 retail placements of these functions link from C.\n- Preserve the Daxx spawner draft in `nonmatching/`. Six instruction words still differ in its function body, so it continues to build from assembly.\n- Refresh the build ledger and progress report. Running the carry with Wine also restored 882 C placements for 882 existing level 39 functions. This accounts for the large ledger diff. The existing functions use the source already on `master`.\n\n## Matches\n\n<details>\n<summary>19 NTSC-U functions</summary>\n\n- `func_L01_002FA220`\n- `func_L01_00301A90`\n- `func_L01_0033E828`\n- `func_L01_0036FA78` (Disc Blade Gun update)\n- `func_L01_0038A7B8` (Eruptor blast update)\n- `func_L01_0038EF90` (Infecto-Bomb burst)\n- `func_L01_0039C798`\n- `func_L01_003A5928` (N60 Storm update)\n- `func_L01_003A81F0` (Mecha-Tyhrran",
+      "mergedAt": "2026-12-03T23:01:34Z"
+     },
+     {
+      "number": 195,
+      "title": "feat(levels): match func_L02_0039C730",
+      "author": "Brass-Ebort",
+      "untrustedBody": "## Summary\n- Matches `func_L02_0039C730` (1,508 bytes, `02_florana`), completing all remaining C functions in `src/levels/02_florana/L02_0039C730.c` (and the last remaining level-specific `INCLUDE_ASM` in Florana).\n- No `config/levels/text_parts.txt` or `config/levels/divs_nops.txt` changes needed.\n- Removes `nonmatching/levels/func_L02_0039C730.c` and its row in `nonmatching/README.md`.\n\n## Verification\n- Verified all 8 C functions in `src/levels/02_florana/L02_0039C730.c` (`func_L02_0039C730`, `func_L02_0039CD18`, `func_L02_0039CE20`, `func_L02_0039D160`, `func_L02_0039D200`, `func_L02_0039D680`, `func_L02_0039D7D0`, `func_L02_0039E208`) return `MATCH` with `tools/check.py --target level_02`.\n- Note: working on native Windows (PAL `SCES-524.56` only), so `tools/version_map.py --write` / `tools/progress.py --write` were not run locally. `Allow edits by maintainers` is enabled on this branch so you can carry to NTSC-U / update reports directly when merging."
+     },
+     {
+      "number": 196,
+      "title": "feat(levels): match func_L04_003E5940",
+      "author": "Brass-Ebort",
+      "untrustedBody": "## Summary\n- Match `func_L04_003E5940` (`04_marcadia`, 1,092 bytes) in `src/levels/04_marcadia/L04_003E51D0.c` — completing the last remaining `INCLUDE_ASM` function in `04_marcadia`.\n- Remove `nonmatching/levels/func_L04_003E5940.c` and its entry in `nonmatching/README.md`.\n\n## Key Matching Changes\n- Use a GCC 2.95 compound literal for `off = (UV_3E5940){ ... }` so `t.y` (`$f1`) and `t.x` (`$f0`) match retail load/div/store order.\n- Scope `p0`/`p1` inside the `k` loop to match the stack frame layout (`0xe0`/`0xf0`/`0x100($sp)`).\n- Use `j` instead of reusing `i` in the `q.col` fill loop to match the `i`-loop register allocation, `switch (k)`, and double `self[0x21]` loop tail.\n\n## Verification\n- Verified `tools/check.py src/levels/04_marcadia/L04_003E51D0.c` — all 8/8 functions in `L04_003E51D0.c` (`func_L04_003E51D0`, `func_L04_003E5250`, `func_L04_003E5788`, `func_L04_003E5898`, `func_L04_003E5940`, `func_L04_003E5D88`, `func_L04_003E5E78`, `func_L04_003E5FB8`) return `MATCH` on PAL ",
+      "mergedAt": "2026-12-03T22:41:16Z"
+     },
+     {
+      "number": 197,
+      "title": "feat(levels): match multiplayer scope drawing",
+      "author": "llesieur99",
+      "untrustedBody": "Promote the 1,236-byte multiplayer scope overlay, `func_L39_0054FE80` on PAL and `func_L39_0054F558` on NTSC-U. The C forwards the vector and four floats supplied by the matched caller. Eleven level-data names use the caller suffix to distinguish them from a native NTSC-U file's data.\n\n- All 15 affected PAL binaries match the original ELF bytes and disc overlay hashes. Frontbin, boot ELF and i5bootn also match.\n- The full NTSC-U carry reproduced all 54 programs. All 17 expected level manifests include the new C. Comparing the object indices on the branch and its unmodified base adds one function. The previously indexed objects and 64 whole-file objects were byte-identical.\n- The unit suite ran 307 tests with two skips. The version map, repository checks and both GitHub checks passed.",
+      "mergedAt": "2026-12-03T18:05:03Z"
+     },
+     {
+      "number": 198,
+      "title": "feat(levels): match the Starship Phoenix selection routine",
+      "author": "llesieur99",
+      "untrustedBody": "Promote the existing 1,736-byte C draft for PAL `func_L03_003B0810` and NTSC-U `func_L03_003AEE48`. The scope is level 03 of Starship Phoenix.\n\nPs2EeAs emits six switch destinations, then pads the standalone read-only section from 24 to 32 bytes. A separately referenced level global begins at byte 24. The assembly filter records the actual end of the compiler-emitted entries using a local label. The linker uses a copy with that extent when all entries relocate to the object's own code, the tail is zero alignment padding, and the following level-global address agrees. This preserves the original object, its instructions, and its relocations.\n\n- The complete PAL and NTSC-U level 03 binaries match both original hashes. The NTSC-U link manifest includes the C object.\n- The three PAL core programs reproduced their original binaries.\n- The unit suite ran 310 tests with two skips. Three regression tests cover the end marker, placement checks and ELF section copy. The repository and version ma",
+      "mergedAt": "2026-12-03T18:49:20Z"
+     },
+     {
+      "number": 199,
+      "title": "Match multiplayer object selection in 15 PAL and 17 NTSC-U levels",
+      "author": "llesieur99",
+      "untrustedBody": "## Match\n\nReconstruct the multiplayer object-selection routine `func_L39_005BAFA8` (NTSC-U `func_L39_005B8FF0`, 2,472 bytes). Its campaign counterpart, `func_L01_004501E8`, provided the structure for scoring candidates and returning the best eligible object. The multiplayer routine uses its own object pool, globals, and helpers. Its definition and the existing C caller now agree on the vector, angle, count, and output arguments.\n\nThe owning source uses the VU0 intrinsics and the Sony assembler. The quadword return-address save and the four division padding counts (2, 0, 2, 1) agree across the 15 PAL placements.\n\n## Verification\n\n- All 15 affected PAL level ELFs are byte-identical to their originals. Each also reproduces the recorded disc overlay SHA-1. The three PAL core programs match their reference SHA-1s.\n- All 54 NTSC-U programs match their reference ELF and disc SHA-1s. Comparing the full builds before and after this change verifies that the function was added to the C manifest a",
+      "mergedAt": "2026-12-03T19:18:19Z"
+     },
+     {
+      "number": 200,
+      "title": "Match the projectile trail and impact update on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Match\n\nReconstruct the projectile trail and impact update, `func_L01_003B7CB8` on PAL and `func_L01_003B64B8` on NTSC-U. It predicts a position, emits the trail effect, tests for a collision, and chooses the impact effect. It uses the collision record and radius-first assembly-helper call found in the already matched projectile update `func_L01_003036D8` and its US counterpart.\n\nEach edition gains one 1,232-byte function present in 12 levels. NTSC-U differs from PAL at eight instruction words. The differences encode five constants: rotation increment, frame duration, two particle lifetimes, and impact velocity. Its native source uses the US addresses and reference values.\n\n## Verification\n\n- All 13 affected PAL programs are byte-identical to their reference ELFs and reproduce their disc overlay SHA-1s. The new function is present in the compiled translation-unit object and final ELF at all 12 expected addresses. All 31 placements of the three pre-existing functions in the file retai",
+      "mergedAt": "2026-12-03T20:05:26Z"
+     },
+     {
+      "number": 201,
+      "title": "Match the RY3NO V2 projectile constructor in 34 PAL and NTSC-U levels",
+      "author": "llesieur99",
+      "untrustedBody": "## Match\n\nReconstruct the RY3NO V2 projectile constructor, `func_L01_003DCAA0` on PAL and `func_L01_003DAEA8` on NTSC-U. Each edition contains the function in the same 34 levels. The camera position and orientation use the same five-vector layout as the matched projectile in `func_L01_00383FB8`. The weapon level and shot speed come from the existing `WeaponRow` type.\n\nThe PAL constructor is 1,616 bytes. It converts two randomly chosen lifetimes to 50 Hz. The 1,576-byte US constructor stores the lifetimes directly and uses its 60 Hz duration and speed constants.\n\n## Regional mapping\n\nA four-byte linker remnant on PAL separates the constructor from the next matched function. The version map now accepts an explicitly documented pair in that situation when its position between matched neighbours agrees in **every** placement after excluding unpaired linker remnants. The regression test includes an unmatched real function and a contradictory ordering in a second level.\n\nThe NTSC-U data symb",
+      "mergedAt": "2026-12-03T21:25:27Z"
+     },
+     {
+      "number": 202,
+      "title": "feat(levels): match 19 PAL functions (batch 4) + #196",
+      "author": "Lynder063",
+      "untrustedBody": "## Summary\n19 PAL matches (one of the 20 in 7ee60bb7, func_L39_005BAFA8, was already matched on master by #199; master's version is kept) plus #196 (func_L04_003E5940), merged with current master.\n\nMatched: func_L40_004133A8, func_L01_003B7CB8, func_L01_003AA120, func_L01_00348E30, func_L04_00355740, func_L01_00303228, func_L01_0031E3B8, func_L39_0068FFD8, func_L39_0068E160, func_L01_0031E968, func_L39_005BB950, func_003EF698 (boot_elf), func_L12_003D73C0, func_L23_003099D0, func_L01_004BB4E0, func_L01_0033B7C0, func_L01_0037F948, func_L01_003DCAA0, func_L39_006A2F50.\n\nFile cuts (new files, 8-aligned starts): L01_003B7CB8.c, L01_00303658.c, L01_0031E3B8.c + L01_0031E788.c, L12_003D73C0.c, L23_003099D0.c, L01_004BB4E0.c, L39_006A2F50.c. Line changes: L39_0068DDC8.c (@ps2as), L01_0033B7C0.c (vu0 @ps2as). Rows: divs/sq_ra as in the diff.\n\nAlso: notes and best drafts for ~40 near misses (nonmatching/), LESSONS.md \"Vidcomic join blocks\" (not a toolchain difference).\n\n## Verified\n- Full PAL ",
+      "mergedAt": "2026-12-04T01:26:58Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 7257972,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16438,
+      "total": 16592
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7295076,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16459,
+      "total": 16592
+     }
+    }
+   },
+   "contributors": [
+    "AsrielFBI",
+    "Brass-Ebort",
+    "gelatinous-bullion",
+    "ImBaedin",
+    "llesieur99",
+    "Lynder063"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": [
+      {
+       "sha": "7f2a5e0c32f2162d9cd0aadd30b06aad32ddd5a0",
+       "title": "chore(progress): refresh integrated US and PAL maps",
+       "author": "llesieur99",
+       "date": "2026-12-03T23:18:49Z"
+      },
+      {
+       "sha": "808dfb99621579696600073ea5558df9f5b913da",
+       "title": "Merge pull request #204 from JeremyL71/tools/ps2eeas-div-padding",
+       "author": "llesieur99",
+       "date": "2026-12-03T22:36:26Z"
+      },
+      {
+       "sha": "831b63c6efcfa8c7cb69d474d8c092175c96f456",
+       "title": "Merge pull request #206 from cadelass/decomp/ntsc-u-shared-c",
+       "author": "llesieur99",
+       "date": "2026-12-03T22:32:45Z"
+      },
+      {
+       "sha": "c0b74a5549b1a6ec7a4feb9c4e89480fe6db31f2",
+       "title": "Merge pull request #207 from Adam1400/submit/rac4-20261201-171",
+       "author": "llesieur99",
+       "date": "2026-12-03T22:30:52Z"
+      },
+      {
+       "sha": "5fee7ea968452cc432b1f7eabd541aec7b420ad7",
+       "title": "Merge pull request #203 from GarfTornion/decomp/us-batch67",
+       "author": "llesieur99",
+       "date": "2026-12-03T22:28:44Z"
+      },
+      {
+       "sha": "699c53b6a18b4ca12266c2e73363e3dfbd4c1912",
+       "title": "Merge pull request #199 from GarfTornion/decomp/us-batch66",
+       "author": "llesieur99",
+       "date": "2026-12-03T22:28:21Z"
+      },
+      {
+       "sha": "8c99d05df4457c9a824a7322bf0067498751901e",
+       "title": "Merge pull request #197 from GarfTornion/decomp/us-batch65",
+       "author": "llesieur99",
+       "date": "2026-12-03T22:28:01Z"
+      },
+      {
+       "sha": "dc11ce5f54de62250db9595c2d694e4520f754f2",
+       "title": "Merge pull request #194 from farfeduc/decomp/menu-misc-2",
+       "author": "llesieur99",
+       "date": "2026-12-03T22:26:43Z"
+      },
+      {
+       "sha": "8ade3cf6e138fe54c341a1efec7cb41ffd661ec3",
+       "title": "Merge pull request #193 from Adam1400/submit/rac4-20261121-105",
+       "author": "llesieur99",
+       "date": "2026-12-03T22:26:11Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 9,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 193,
+      "title": "Match 105 functions",
+      "author": "Adam1400",
+      "untrustedBody": "Matches 105 functions for SCUS_974.65, each in a file of its own; 105 of them match SCES_532.85 too.\n\nFunctions:\n\n- `func_01ED3D48` (`src/net/01ED3D48.c`)\n- `func_L01_00572B30` (`src/overlays/shared/L01_00572B30.c`)\n- `func_01F03D08` (`src/net/01F03D08.c`)\n- `func_01EB6788` (`src/net/01EB6788.c`)\n- `func_01EBF148` (`src/net/01EBF148.c`)\n- `func_01ED2538` (`src/net/01ED2538.c`)\n- `func_01F0B5E0` (`src/net/01F0B5E0.c`)\n- `func_L00_0071B8E8` (`src/overlays/l00_multiplayer_menu/L00_0071B8E8.c`)\n- `func_L00_00548070` (`src/overlays/l00_multiplayer_menu/L00_00548070.c`)\n- `func_01EA8D80` (`src/net/01EA8D80.c`)\n- `func_01EA7BC8` (`src/net/01EA7BC8.c`)\n- `func_01EA75F8` (`src/net/01EA75F8.c`)\n- `func_01EB3CE0` (`src/net/01EB3CE0.c`)\n- `func_01ECCB50` (`src/net/01ECCB50.c`)\n- `func_01ED6718` (`src/net/01ED6718.c`)\n- `func_01EFD8CC` (`src/net/01EFD8CC.c`)\n- `func_01EFE120` (`src/net/01EFE120.c`)\n- `func_01EF00F8` (`src/net/01EF00F8.c`)\n- `func_01EA8270` (`src/net/01EA8270.c`)\n- `func_01EA7830` (",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 194,
+      "title": "Match 141 functions (12 resident menu, 129 shared level code)",
+      "author": "farfeduc",
+      "untrustedBody": "141 US functions: 12 of the resident menu `.text` and 129 of the shared level code (`src/overlays/shared/`). Full build, a check of every `.text` relocation of the 141 (500 relocations, 0 mismatches) and of the `switch` jump tables against retail pass. `match_map --check` and `progress --check` pass for US and PAL; the maps gain only these 141 rows each.\n\n**Commit f5b14e1c: resident menu (12)**\n- `func_003F9748`, `func_00439D28`, `func_00448788`, `func_00468A78`, `func_00469118`, `func_0047B7F8`, `func_004A0E20`, `func_004A15D0`, `func_00501850`, `func_0050C370`, `func_0050C8C8`, `func_005484C8`\n\n**Commit 622afaef: level 01 0x0045xxxx, level 00 0x006Axxxx (13)**\n- `func_L00_006A9220`, `func_L00_006A9588`, `func_L00_006A95F8`, `func_L01_0045A3A0`, `func_L01_0045A430`, `func_L01_0045B1E0`, `func_L01_0045B5F8`, `func_L01_0045BB30`, `func_L01_0045BEE0`, `func_L01_0045C138`, `func_L01_0045C1E0`, `func_L01_0045C2A8`, `func_L01_0045D538`\n\n**Commit 040caf85: level 01 0x004Cxxxx-0x0056xxxx (19)",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 197,
+      "title": "Match 41 functions (core, net, game, overlays)",
+      "author": "GarfTornion",
+      "untrustedBody": "Match 41 functions (core, net, game, overlays)\r\n\r\nByte-exact matches for 41 more functions, all verified through the\r\nproject's own pipeline (`tools/cc.sh` with each file's recorded\r\n`cflags`, `tools/try_func.py` for the candidate, `tools/audit_matches.py`\r\nand `tools/audit_relocs.py` on a full build).\r\n\r\n| area | functions |\r\n|---|---|\r\n| net | 18 |\r\n| overlays / l00_multiplayer_menu | 10 |\r\n| overlays / shared | 8 |\r\n| game | 3 |\r\n| core | 2 |\r\n\r\n## Verification (full build, 10,522 objects)\r\n\r\n- `tools/audit_matches.py` — **7,317 exact, 164 not exact**. The 164-name\r\n  failure set is the pre-existing one and contains none of these 41\r\n  functions.\r\n- `tools/audit_relocs.py` — **28,644 relocations checked in 7,315 exact\r\n  functions, 27 mismatches in 13 functions, 0 unresolved**. All 27\r\n  mismatches are pre-existing (GP-relative access and HI16/LO16 pairs in\r\n  other functions); none belongs to this branch.\r\n- `config/us/map.tsv` — 9,556 → **9,597** match rows; `config/pal/map.tsv`\r\n",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 199,
+      "title": "Match 38 functions (core, game, net, overlays)",
+      "author": "GarfTornion",
+      "untrustedBody": "Match 38 functions (core, game, net, overlays)\n\nByte-exact matches for 38 US functions, plus 20 near misses staged under\n`nonmatching/` with their verdicts. Every function was verified through the\nproject's own pipeline — `tools/cc.sh` with each file's recorded cflags,\n`tools/try_func.py` for the candidate, then `tools/audit_matches.py` and\n`tools/audit_relocs.py` on a full build.\n\n| area | matched | near misses staged |\n|---|---|---|\n| net | 20 | 8 |\n| overlays / shared | 7 | 5 |\n| overlays / l00_multiplayer_menu | 7 | 3 |\n| game | 2 | 2 |\n| core | 2 | 2 |\n\n## Verification (full build, 10,636 objects)\n\n- `tools/audit_matches.py` — **7,342 exact, 164 not exact**. The 164-name\n  failure set is the pre-existing one and contains none of these functions.\n- `tools/audit_relocs.py` — **28,887 relocations checked in 7,340 exact\n  functions, 27 mismatches in 13 functions, 0 unresolved**. All 27 mismatches\n  are pre-existing (GP-relative and HI16/LO16 pairs in other functions); none\n  belongs t",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 203,
+      "title": "Match 30 functions (net, game, overlays, core)",
+      "author": "GarfTornion",
+      "untrustedBody": "30 functions matched in one branch: 18 network, 9 overlay, 2 game, 1 core. Every body is 200-420 bytes\nof retail code (9,092 bytes in all), and each was checked against the assembly's callees and globals\nbefore landing — the byte comparison masks `%hi`/`%lo` and `$gp` offsets, so a wrong symbol can pass it\nwhile a wrong global cannot.\n\nVerification on the tip of the branch:\n\n- `tools/build.sh`: 10,628 objects, no errors.\n- `tools/audit_matches.py`: 7,334 functions byte-identical to retail, +30 over the base commit; the 164\n  functions it already counted as non-matching are unchanged.\n- `tools/audit_relocs.py`: 28,862 relocations checked, 27 mismatches in 13 functions — the same list that\n  predates this branch, none of them here.\n- `tools/check_func.py`: MATCH on every function it was run against.\n- `config/us/map.tsv` 9,642 match rows (+30); `config/pal/map.tsv` 10,499; progress US 9,538 of 18,172\n  (52.49 %), PAL 9,873 of 18,136 (54.44 %); all four `--check` runs pass.\n\nThree bodies ",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 204,
+      "title": "Explain and reproduce ps2eeas's nops before div.s (opt-in @divpad)",
+      "author": "JeremyL71",
+      "untrustedBody": "Explains the nops retail has before `div.s` (the \"Not explained yet\" paragraph of `docs/build/toolchain.md`) and reproduces them for files that opt in with `/* cflags: @divpad */`. No existing file changes: with this branch's tools, all 9358 objects of a full build have the same `.text` as with main's tools.\n\n### What ps2eeas does\n\nMeasured on `Ps2EeAs.exe` 1.9.25 (SN 3.01 mirror), on an x86 machine, with `-Wdivbug-on`, which prints a warning for every pad:\n\n- It pads the divide-unit ops `div.s`, `sqrt.s`, `rsqrt.s`, `vdiv`, `vsqrt` and `vrsqrt`. It does not pad `div`, `divu`, `div1`, `mult`, `mul.s` or `madd.s`.\n- An op 0 or 1 instruction after a **label** (\"possible branch destination\", a function's entry included) or after the **delay slot of a B-type branch** (`b`, `beq`…, `bal`, `bc1*`, the likely forms; not `j`, `jr`, `jal`, `jalr`) gets 2 minus that distance nops. The kind of instructions in between does not matter.\n- There is no option to turn this on or off: the padding is alw",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 206,
+      "title": "Match 47 shared NTSC-U overlay functions in C",
+      "author": "cadelass",
+      "untrustedBody": "47 shared NTSC-U overlay functions reconstructed in C. The final source files are identical to the audited candidates previously included in OpenRAC/rac4-decomp#202. The US map and progress checks pass for this branch.\n\n## Functions by commit\n\n**617a33fa Match shared L01 overlay functions in C**\n\n`func_L01_003D7858`, `func_L01_00400FE8`, `func_L01_0043A5A8`, `func_L01_0043A9A0`, `func_L01_00453930`, `func_L01_0045C038`, `func_L01_004795E8`, `func_L01_00488860`, `func_L01_004AF358`, `func_L01_004BBDE0`, `func_L01_004C2700`, `func_L01_004C3DD0`, `func_L01_004C4928`, `func_L01_004CBBC8`, `func_L01_004D2FD8`, `func_L01_004DBC28`, `func_L01_004E3F60`, `func_L01_004E4358`, `func_L01_004ECC98`, `func_L01_00535298`, `func_L01_0055AAA8`, `func_L01_0056B840`, `func_L01_0056D7D8`, `func_L01_0056E8E0`, `func_L01_00594AE8`, `func_L01_005A1370`, `func_L01_005A2D10`, `func_L01_005A5440`, `func_L01_0064EE58`, `func_L01_0064F6C8`, `func_L01_006ACBE8`, `func_L01_006B5358`\n\n**4e3a09e0 Match shared L00, L",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 207,
+      "title": "Match 171 functions",
+      "author": "Adam1400",
+      "untrustedBody": "Matches 171 functions for SCUS_974.65, each in a file of its own; 160 of them match SCES_532.85 too.\n\nFunctions:\n\n- `func_01F0B7E4` (`src/net/01F0B7E4.c`)\n- `func_L15_004D7308` (`src/overlays/shared/L15_004D7308.c`)\n- `func_L01_00585828` (`src/overlays/shared/L01_00585828.c`)\n- `func_L01_00490168` (`src/overlays/shared/L01_00490168.c`)\n- `func_L00_00709E20` (`src/overlays/l00_multiplayer_menu/L00_00709E20.c`)\n- `func_0014DFF0` (`src/core/0014DFF0.c`)\n- `func_00406A68` (`src/game/00406A68.c`)\n- `func_004C5BE8` (`src/game/004C5BE8.c`)\n- `func_L01_0052CE98` (`src/overlays/shared/L01_0052CE98.c`)\n- `func_L00_005470C8` (`src/overlays/l00_multiplayer_menu/L00_005470C8.c`)\n- `func_L00_00709C18` (`src/overlays/l00_multiplayer_menu/L00_00709C18.c`)\n- `func_004DA740` (`src/game/004DA740.c`)\n- `func_L01_00456190` (`src/overlays/shared/L01_00456190.c`)\n- `func_L00_00515AA0` (`src/overlays/l00_multiplayer_menu/L00_00515AA0.c`)\n- `func_004AD448` (`src/game/004AD448.c`)\n- `func_004C2750` (`src/game/0",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     }
+    ],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 1085780,
+      "total": 5781424
+     },
+     "functions": {
+      "done": 9511,
+      "total": 18172
+     }
+    },
+    "after": {
+     "code": {
+      "done": 1247744,
+      "total": 5781424
+     },
+     "functions": {
+      "done": 10067,
+      "total": 18172
+     }
+    }
+   },
+   "contributors": [
+    "Adam1400",
+    "cadelass",
+    "farfeduc",
+    "GarfTornion",
+    "JeremyL71",
+    "llesieur99"
+   ]
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "0add3379ead76c7f35086f30ccddd3a3cdc4f83b",
+       "title": "feat(index): List space-voyages (#418)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-12-03T22:09:34Z"
+      },
+      {
+       "sha": "74c1815938569d660e2c3bfac36adddfd6d7fac4",
+       "title": "chore(index): revoke rac2-dead-aim 0.3.0",
+       "author": "openrac-bot[bot]",
+       "date": "2026-12-03T22:08:45Z"
+      },
+      {
+       "sha": "7b1525630fff4797796ca6c785a960fb632716b7",
+       "title": "feat(index): List space-voyages (#417)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-12-03T21:58:28Z"
+      },
+      {
+       "sha": "9f67f091da5582680f019077819d0734dc6e464a",
+       "title": "feat(ammo-max): port native vendor HUD improvements from Vendor Buy All 0.2.2 (#415)",
+       "author": "glawks",
+       "date": "2026-12-03T20:21:40Z"
+      },
+      {
+       "sha": "d5e99c41e99f94f668dfc58c78cd7602e84efba6",
+       "title": "feat(index): List early-bolt-multiplier (#412)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-12-03T09:32:14Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 5,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 412,
+      "title": "List early-bolt-multiplier",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #411, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #411",
+      "mergedAt": "2026-12-03T09:32:14Z"
+     },
+     {
+      "number": 415,
+      "title": "feat(ammo-max): port native vendor HUD improvements from Vendor Buy All 0.2.2",
+      "author": "glawks",
+      "untrustedBody": "## Summary\n\nPorts the latest Vendor Buy All 0.2.2 improvements into Ammo Max, updating it to version 1.2.0.\n\n## Changes\n\n**RAC1**\n- Added a translucent vendor HUD panel.\n- Automatic device-aware button prompts for keyboard, Xbox and PlayStation.\n- Improved purchase confirmation displaying the total amount spent.\n\n**RAC2**\n- Redesigned the Buy All prompt to match the native Megacorp vendor interface.\n- Procedurally rendered bevelled borders with no external texture assets.\n- Retained native game fonts and button icons.\n- Added colour-coded purchase feedback.\n\n**General**\n- Removed redundant HUD placement and controller label settings.\n- Retained the shared HUD visibility toggle.\n- Preserved the original Ammo Max functionality, purchase calculations, sounds and Android touch controls.\n- Updated documentation and automated tests.\n\n## Compatibility\n\nAll existing RAC1 and RAC2 disc versions and platform targets remain supported.\n\nThe shared SDK has been updated from 1.34.0 to 1.42.0 to supp",
+      "mergedAt": "2026-12-03T20:21:41Z"
+     },
+     {
+      "number": 417,
+      "title": "List space-voyages",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #416, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #416",
+      "mergedAt": "2026-12-03T21:58:29Z"
+     },
+     {
+      "number": 418,
+      "title": "List space-voyages",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #416, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #416",
+      "mergedAt": "2026-12-03T22:09:34Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 415,
+      "title": "feat(ammo-max): port native vendor HUD improvements from Vendor Buy All 0.2.2",
+      "author": "glawks",
+      "untrustedBody": "## Summary\n\nPorts the latest Vendor Buy All 0.2.2 improvements into Ammo Max, updating it to version 1.2.0.\n\n## Changes\n\n**RAC1**\n- Added a translucent vendor HUD panel.\n- Automatic device-aware button prompts for keyboard, Xbox and PlayStation.\n- Improved purchase confirmation displaying the total amount spent.\n\n**RAC2**\n- Redesigned the Buy All prompt to match the native Megacorp vendor interface.\n- Procedurally rendered bevelled borders with no external texture assets.\n- Retained native game fonts and button icons.\n- Added colour-coded purchase feedback.\n\n**General**\n- Removed redundant HUD placement and controller label settings.\n- Retained the shared HUD visibility toggle.\n- Preserved the original Ammo Max functionality, purchase calculations, sounds and Android touch controls.\n- Updated documentation and automated tests.\n\n## Compatibility\n\nAll existing RAC1 and RAC2 disc versions and platform targets remain supported.\n\nThe shared SDK has been updated from 1.34.0 to 1.42.0 to supp",
+      "mergedAt": "2026-12-03T20:21:41Z"
+     },
+     {
+      "number": 417,
+      "title": "List space-voyages",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #416, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #416",
+      "mergedAt": "2026-12-03T21:58:29Z"
+     },
+     {
+      "number": 418,
+      "title": "List space-voyages",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #416, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #416",
+      "mergedAt": "2026-12-03T22:09:34Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 414,
+      "title": "Held: rac2-dead-aim 0.3.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 416,
+      "title": "Submit: Space Voyages",
+      "author": "noire342"
+     },
+     {
+      "number": 419,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     }
+    ],
+    "closed": [
+     {
+      "number": 411,
+      "title": "Submit: Early Bolt Multiplier",
+      "author": "glawks"
+     },
+     {
+      "number": 414,
+      "title": "Held: rac2-dead-aim 0.3.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 416,
+      "title": "Submit: Space Voyages",
+      "author": "noire342"
+     }
+    ]
+   },
+   "releases": [
+    {
+     "tag": "ammo-max-v1.2.0",
+     "name": "ammo-max-v1.2.0",
+     "publishedAt": "2026-12-03T20:56:07Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "glawks"
+   ]
+  }
+ ]
+}

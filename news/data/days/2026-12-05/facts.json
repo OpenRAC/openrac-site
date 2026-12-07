@@ -1,0 +1,676 @@
+{
+ "format": 1,
+ "date": "2026-12-05",
+ "totals": {
+  "commits": 20,
+  "pullRequestsMerged": 20,
+  "pullRequestsOpened": 27,
+  "contributors": 8
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "a423d454a011dffe549c7ed9da874794c1d0ce9d",
+       "title": "fix(textures): free level textures and keep PCSX2 pictures once (#1091)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T21:47:03Z"
+      },
+      {
+       "sha": "89bae50d553f1a06be0f5c11477c3134d6d8033e",
+       "title": "fix(menu): keep the picked tab in view and repeat LB/RB when held (#1089)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T20:07:24Z"
+      },
+      {
+       "sha": "a2458fcd2a0b84904efb8155edb6f6a5426f9825",
+       "title": "fix(kbm): list the turret hook points in the keyboard-mouse manifest (#1088)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T20:06:08Z"
+      },
+      {
+       "sha": "0375cf141bada18fc5276041dc672f72f8d33c40",
+       "title": "fix(rac2): Cutscenes in 16:9 no longer squashes the game after a cutscene (#1087)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T20:04:25Z"
+      },
+      {
+       "sha": "30d135106abec56ecec95f1ee5b5906139a93ea1",
+       "title": "feat(regress): check the renderer against a PS2 model of the game's display list (#1085)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T20:03:48Z"
+      },
+      {
+       "sha": "8ab04e36ba0eeb9981a2c558aed33d8c7a866396",
+       "title": "ci: hand every queue's caches on to develop, on every system (#1086)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T18:31:30Z"
+      },
+      {
+       "sha": "85750ce0b233a04f1bedf7038567d91c250f6789",
+       "title": "ci: raise installer job timeout to 3 hours (#1084)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T16:36:52Z"
+      },
+      {
+       "sha": "645422010db6d33fa651d41e68424c5befb0dd4a",
+       "title": "fix(tools): validate ISO 9660 directory record and name bounds (#1075)",
+       "author": "Brass-Ebort",
+       "date": "2026-12-05T14:12:13Z"
+      },
+      {
+       "sha": "5db59e3b4fc12040e0b2af6195dc0e64ba24b5ce",
+       "title": "fix(port): keep the glslang patch LF so it applies on Windows (#1083)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T13:57:37Z"
+      },
+      {
+       "sha": "18a246b38743b13f928bedee56ba0de76386a80e",
+       "title": "fix(port): keep the thorvg patch LF so it applies on Windows (#1082)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T13:27:19Z"
+      },
+      {
+       "sha": "17eae1e58abca4fb3e1bd492027f861018b8daf9",
+       "title": "fix(launcher): sharp game list discs after a tab slide (#1080)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T12:20:20Z"
+      },
+      {
+       "sha": "c3381fab6c317e0375bb12baa03e7223712bef5f",
+       "title": "fix: rac2 and rac1 bug batch (wide HUD, Barlow race, shield, audio, Android, AA default) (#1079)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T12:12:18Z"
+      },
+      {
+       "sha": "f2e8c0de5db53b0b035508fef3df40b7693412b5",
+       "title": "fix(port): back up the card before the game clears a player's save (#1078)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T11:57:09Z"
+      },
+      {
+       "sha": "84ab0f412a9394bf256c7353f9ffdbf16a2b4478",
+       "title": "fix(rac2): wear the loaded armour in the flights (#1077)",
+       "author": "nickyyOO",
+       "date": "2026-12-05T11:44:23Z"
+      },
+      {
+       "sha": "d358cf3207bcb30e52ef86db058c2921cde8b848",
+       "title": "docs: comments describe the behaviour, not the bug (#1076)",
+       "author": "Lynder063",
+       "date": "2026-12-05T11:06:44Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "698b472f00cbc83e87c97ee65ff024bb8e5b3a2c",
+       "title": "Merge pull request #1081 from OpenRAC/release/dev",
+       "author": "nickyyOO",
+       "date": "2026-12-05T17:29:02Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 16,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 1075,
+      "title": "fix(tools): validate ISO 9660 directory record and name bounds",
+      "author": "Brass-Ebort",
+      "untrustedBody": "### Summary\n\nTightens directory record bounds validation in `tools/openrac_common/iso9660.py` (follow-up noted in `docs/restructure/PROGRESS.md`): `iso9660.records()` now raises `IsoError` when a record's declared length is smaller than the 33-byte fixed header, extends past the end of the directory buffer, or declares a name length that runs past the end of the record.\n\n### Changes\n\n- `tools/openrac_common/iso9660.py`: validate `length < RECORD_NAME`, `at + length > len(data)`, and `RECORD_NAME + name_len > length` in `records()`.\n- `tools/test_openrac_common.py`: add three unit tests covering each malformed record case in `IsoTests`.\n\n### Verified\n\n- `cd tools && python -m unittest test_openrac_common.IsoTests test_openrac test_dup_check -v` -> 31 tests, OK",
+      "mergedAt": "2026-12-05T15:04:27Z"
+     },
+     {
+      "number": 1076,
+      "title": "docs: comments describe the behaviour, not the bug",
+      "author": "Lynder063",
+      "untrustedBody": "Adds point 4 to section 6.7 (Voice) of docs/CODING_CONVENTIONS.md: comments explain the general reason for the code, not the specific issue or fix that led to it. The History row of the banned-kinds table now also lists specific bug reports and fix history.",
+      "mergedAt": "2026-12-05T11:09:38Z"
+     },
+     {
+      "number": 1077,
+      "title": "fix(rac2): wear the loaded armour in the flights",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** In the flights between planets, Ratchet always wore his default suit. The Behind the Hero scenes play there, so a player in other armour (New Game+, for example) saw the wrong one.\n\n**After:** He wears the armour the game loaded, as on PS2.\n\n**How:** The flight levels (95 to 98) now get his other looks, like normal levels do (`hero_looks` in extractor/level.py). The rac2 export goes to 22, so old levels are read from the disc again.\n\n**Tested:** extractor tests (new one for the flight looks fails without the fix), launcher `cargo test actions`. Not tested: a real run in a flight. The container has no rac2 disc right now.",
+      "mergedAt": "2026-12-05T11:58:46Z"
+     },
+     {
+      "number": 1078,
+      "title": "fix(port): back up the card before the game clears a player's save",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** Going Commando's \"create a new save\" writes every slot blank, and the game deletes a save folder it takes for damaged. A player who says yes by mistake loses all saves.\n\n**After:** before the first such loss in a run, the port copies the game's folder to `.backup_<seconds>_before_the_game_cleared_a_save` on the card. The launcher's save manager lists and restores it. The game still does what it asked. Game logic is unchanged.\n\n**How:** `mc.c` keeps a player's save in memory when the game opens it to write. If the close leaves a blank slot, it writes the backup. Deletes of files in a folder with a player's save are backed up first. Shared code, so every game gets it.\n\n**Tested:** new `mc_backup` test (fails on develop, passes here), plus `mc_filter`, `mc_card` and `mc_shared_card`. Not tested: a real run with the disc (no Going Commando disc in the container).",
+      "mergedAt": "2026-12-05T12:15:41Z"
+     },
+     {
+      "number": 1079,
+      "title": "fix: rac2 and rac1 bug batch (wide HUD, Barlow race, shield, audio, Android, AA default)",
+      "author": "nickyyOO",
+      "untrustedBody": "A batch of small fixes from one bug list (rac2, rac1, port, Android). Each fix is its own commit.\n\n**Before**\n- Anti-aliasing was off by default, and Enhanced dropped it when a level had no probe data.\n- The frame counter was always in one corner. When its text length changed, it made a new texture (up to 2 ms on Adreno with Vulkan).\n- Game sound kept playing under the port's menu. On Android, sound did not come back after the app returned.\n- Android drawer: dragging over a row's name changed its value. Taps did not reach the moby picker with the overlay hidden.\n- rac2 Barlow race: the fire vanished at the left side of a wide picture, and a piece hung in the sky at the start. The hoverbike shield hid the bike behind an old picture. The results panel was stretched apart with HUD: Edges.\n- rac2: bolt totals past 9,999,999 were cut. The Electrolyzer board had black sides in a wide view, and its top line was off-centre.\n- A far fan woke with a jump in its spin (Active distance Match).\n- ra",
+      "mergedAt": "2026-12-05T12:30:02Z"
+     },
+     {
+      "number": 1080,
+      "title": "fix(launcher): sharp game list discs after a tab slide",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** on macOS, going from Mods to Games made the discs in the game list sharp during the slide, then softer after it. The list drew the 768 px print at 58-64 px and the webview shrank it two ways.\n\n**After:** the list uses 128 px copies, so the discs look the same during and after the slide. The Mods page no longer shows the \"Want to make your own?\" line.\n\n**How:** `disc_prints.py` writes `<game>-<region>-list.webp` (128 px, `--list` remakes only those). `Disc` picks them when `small`.\n\n**Tested:** `yarn verify`, `yarn test:android`, list shots in the Vite preview (Chromium). Not tested: a real macOS Tauri window.",
+      "mergedAt": "2026-12-05T12:30:02Z"
+     },
+     {
+      "number": 1081,
+      "title": "chore(release): dev build 2026-12-05",
+      "author": "github-actions[bot]",
+      "untrustedBody": "Develop at 5db59e3b4: 29 changes since master.\n\n## New\n\n- feat(launcher): redesign the game page band and saves area (#1073)\n- feat(port): log startup display mode (#1069)\n- feat(port): improve enhanced lighting for Going Commando (#1068)\n- feat(rac2): improve enhanced lighting in space arenas (#1065)\n- feat(port): improve dense GI coverage and tune Oozla lighting (#1061)\n- feat(port): expose enhanced lighting controls (#1060)\n- feat(rac2): expose Moby_BoldanClock_Update and Moby_ItemRewardTrigger_Update hooks (#918)\n- feat(launcher): short game names and plain setup texts (#1058)\n- feat(menu): move port hotkeys to a Hotkeys tab in Controls (#1057)\n\n## Fixes\n\n- fix(port): keep the glslang patch LF so it applies on Windows (#1083)\n- fix(port): keep the thorvg patch LF so it applies on Windows (#1082)\n- fix(launcher): sharp game list discs after a tab slide (#1080)\n- fix: rac2 and rac1 bug batch (wide HUD, Barlow race, shield, audio, Android, AA default) (#1079)\n- fix(port): back up the ",
+      "mergedAt": "2026-12-05T19:11:21Z"
+     },
+     {
+      "number": 1082,
+      "title": "fix(port): keep the thorvg patch LF so it applies on Windows",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** Windows CI failed at the thorvg patch step (`patch does not apply`). thorvg checks out its sources with LF on every system. Git on the Windows runner (core.autocrlf) checked out our patch with CRLF, so `git apply` did not match.\n\n**After:** the patch applies on Windows, Linux, macOS and Android.\n\n**How:** `port/cmake/.gitattributes` keeps `thorvg-display-none.patch` LF. Other patches are left as they are, since their upstreams have no LF rule.\n\n**Tested:** on Linux, a CRLF copy of the patch fails against thorvg v1.1.4 (same error as CI), and the patch from a `core.autocrlf=true` clone of this branch applies. Windows CI itself not run here.",
+      "mergedAt": "2026-12-05T13:40:10Z"
+     },
+     {
+      "number": 1083,
+      "title": "fix(port): keep the glslang patch LF so it applies on Windows",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** after the thorvg fix, Windows CI failed at the glslang patch step. Same cause: glslang checks out .cpp/.h with LF everywhere, but the Windows runner (core.autocrlf) gave our patch CRLF.\n\n**After:** the glslang patch applies on Windows too.\n\n**How:** add `glslang-operand-pool.patch` to `port/cmake/.gitattributes` as LF.\n\n**Tested:** on Linux, a CRLF copy fails against glslang vulkan-sdk-1.4.350.1, and the patch from a `core.autocrlf=true` clone of this branch applies. Windows CI not run here.",
+      "mergedAt": "2026-12-05T14:10:51Z"
+     },
+     {
+      "number": 1084,
+      "title": "ci: raise installer job timeout to 3 hours",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the installer jobs in launcher.yml stop after 2 hours. A cold compiler cache can take a build past that.\n\nAfter: the limit is 3 hours. GitHub runners allow up to 6.\n\nHow: timeout-minutes 120 to 180 on the installer job.\n\nTested: not run, YAML change only.",
+      "mergedAt": "2026-12-05T17:25:08Z"
+     },
+     {
+      "number": 1085,
+      "title": "feat(regress): check the renderer against a PS2 model of the game's display list",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\nRenderer bugs were found by eye or with PCSX2 side by side. Without drawing, a run still posed every moby for nothing.\n\n## After\n`regress.py run --oracle EVERY:FROM` writes every tick's display list and port shots. `regress.py oracle RUN` draws the same lists with the PS2 model in tools/interpreter (`openrac-gsref`) and prints, per shot, the pixels only one side drew, the pixels whose colour differs and the mean error on flat areas. Wide shots (16:9, 21:9) are checked in the middle, and HUD Edges parts are looked for across the shot. `regress.py native` checks the port's own 2D against the game's 2D packets.\n\n`inventory.py` lists each level's moby classes and liquid/death-floor surfaces from the game data, makes routes that look at each from three distances (liquids from above, skimming, under), and reports every item as pass, differs, speck or hole.\n\nFix: `sceGsSetDefLoadImage` sized T8H/T4HL/T4HH and Z images as 32-bit, so the GS took list data as pixels (Going Commando's m",
+      "mergedAt": "2026-12-05T20:21:20Z"
+     },
+     {
+      "number": 1086,
+      "title": "ci: hand every queue's caches on to develop, on every system",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** master's merge queue (dev release) saved no cache, and develop's queue handed on only Linux caches. Every game, Windows part and installer built cold (\"restored none\", installer_linux past 2 h with 22,656 misses). launcher.yml also saved big caches under the queue ref, which no run reads, and that pushed develop's caches out of the 10 GB (enhanced_vulkan went from 12 to 47 min).\n\n**After:** both queues hand their caches on to develop, on every system, so develop's queue, master's queue and tag builds start warm. This includes the installers' ccache, hostgen/CMake/ThinLTO, apt, Gradle and Cargo caches. Each cache family keeps one copy.\n\n**How:**\n- cache-out packs on every system and in both queues; cache_handoff saves each artifact on a runner of the same system.\n- checks.yml and launcher.yml in master's queue start cache_handoff on develop (workflow_dispatch) with their run id, also after a failure.\n- launcher.yml caches only restore; the job end saves or hands them on. The",
+      "mergedAt": "2026-12-05T19:39:20Z"
+     },
+     {
+      "number": 1087,
+      "title": "fix(rac2): Cutscenes in 16:9 no longer squashes the game after a cutscene",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** With Cutscenes in 16:9 on, the game and its menus looked squashed after a cutscene. The game builds its view only when the view changes, so the cutscene's 16:9 view stayed. Frames where the game did not rebuild it were widened again, so cutscenes were squashed too.\n\n**After:** Cutscenes stay wide on every frame. When the cutscene ends, or the setting goes off, the game's own view is built again.\n\n**How:** `cutscene_wide.c` remembers when the view was built wide. Each frame (`on_frame`) it marks the frame wide while the cutscene runs, and calls the game's `UpdateViewContext` with the 16:9 byte off once it ends. With the setting off nothing changes.\n\n**Tested:** rac2 NTSC hostgen and the changed files build, clang-format and the conventions check pass. Not run in a game: no rac2 disc in the container.",
+      "mergedAt": "2026-12-05T20:21:20Z"
+     },
+     {
+      "number": 1088,
+      "title": "fix(kbm): list the turret hook points in the keyboard-mouse manifest",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the built-in keyboard-mouse mod takes three rac1 turret hooks (cannon, mountable turret, Hoven turret). Its manifest listed only the follow camera hook. Each game start logged one warning per missing hook, and the launcher could not see these hooks when it checks for mods that share one.\n\n**After:** the manifest lists all four hooks. No warnings.\n\n**How:** added the three hook ids to `openrac-mod.json`.\n\n**Tested:** ctest `mod_manifest`, `keyboard_mouse_load`; launcher `cargo test` (one failure that is already on develop: `games/rac5/decomp` is not checked out in the container). Not tested on a device.",
+      "mergedAt": "2026-12-05T20:30:24Z"
+     },
+     {
+      "number": 1089,
+      "title": "fix(menu): keep the picked tab in view and repeat LB/RB when held",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** In the Android drawer, LB/RB changed the section, but the section row did not always scroll to it. Near the end of the list the lit tab could be off screen or wrong, so you could not tell what was picked. Each tab needed its own press. Developer sections were folded under a \"Developer tools\" row.\n\n**After:** The picked section scrolls to the middle of the row and stays lit. Holding LB or RB (or Page Up/Down) moves through tabs at a steady pace, in the drawer and the desktop menu. Developer sections are always shown, like in the row.\n\n**How:** New `centred_scroll()` in tab_strip, a shared `tab_step()` that uses ImGui key repeat (0.35 s delay, then one tab every 0.12 s), and the drawer remembers the section a jump landed on until the rows move.\n\n**Tested:** Built the menu files, ran ctest for tab_strip (new test) and menu tests, and the conventions and layering checks. Not run on a device: needs a check on Android with a gamepad.",
+      "mergedAt": "2026-12-05T20:33:34Z"
+     },
+     {
+      "number": 1091,
+      "title": "fix(textures): free level textures and keep PCSX2 pictures once",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** with a big PCSX2 pack on Android the game was killed for memory. Two causes:\n- The texture pool lives for the whole run, but a level's textures were never removed. Every level load kept the last level's textures and sky pictures.\n- A native level held each PCSX2 picture three times: in the level's images, in a pool copy and on the GPU.\n\n**After:** a level's textures are freed when the next level loads. Each PCSX2 picture is held once on the CPU (shared with the pack cache) plus the GPU copy.\n\n**How:**\n- New `TexturePool::remove`. `LevelScene::release_textures` frees the level's textures before the next level. Old sky pictures are removed before new ones are placed.\n- New `pcsx2_pack::find_indexed8` returns the cached picture without a copy. The level keeps the original texels and the pool draws the shared picture (`set_drawn_picture`).\n- Material identity of a PCSX2-replaced level texture now comes from the original texels, as with regular texture packs. The texture upscale",
+      "mergedAt": "2026-12-05T22:07:41Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 1076,
+      "title": "docs: comments describe the behaviour, not the bug",
+      "author": "Lynder063",
+      "untrustedBody": "Adds point 4 to section 6.7 (Voice) of docs/CODING_CONVENTIONS.md: comments explain the general reason for the code, not the specific issue or fix that led to it. The History row of the banned-kinds table now also lists specific bug reports and fix history.",
+      "mergedAt": "2026-12-05T11:09:38Z"
+     },
+     {
+      "number": 1077,
+      "title": "fix(rac2): wear the loaded armour in the flights",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** In the flights between planets, Ratchet always wore his default suit. The Behind the Hero scenes play there, so a player in other armour (New Game+, for example) saw the wrong one.\n\n**After:** He wears the armour the game loaded, as on PS2.\n\n**How:** The flight levels (95 to 98) now get his other looks, like normal levels do (`hero_looks` in extractor/level.py). The rac2 export goes to 22, so old levels are read from the disc again.\n\n**Tested:** extractor tests (new one for the flight looks fails without the fix), launcher `cargo test actions`. Not tested: a real run in a flight. The container has no rac2 disc right now.",
+      "mergedAt": "2026-12-05T11:58:46Z"
+     },
+     {
+      "number": 1078,
+      "title": "fix(port): back up the card before the game clears a player's save",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** Going Commando's \"create a new save\" writes every slot blank, and the game deletes a save folder it takes for damaged. A player who says yes by mistake loses all saves.\n\n**After:** before the first such loss in a run, the port copies the game's folder to `.backup_<seconds>_before_the_game_cleared_a_save` on the card. The launcher's save manager lists and restores it. The game still does what it asked. Game logic is unchanged.\n\n**How:** `mc.c` keeps a player's save in memory when the game opens it to write. If the close leaves a blank slot, it writes the backup. Deletes of files in a folder with a player's save are backed up first. Shared code, so every game gets it.\n\n**Tested:** new `mc_backup` test (fails on develop, passes here), plus `mc_filter`, `mc_card` and `mc_shared_card`. Not tested: a real run with the disc (no Going Commando disc in the container).",
+      "mergedAt": "2026-12-05T12:15:41Z"
+     },
+     {
+      "number": 1079,
+      "title": "fix: rac2 and rac1 bug batch (wide HUD, Barlow race, shield, audio, Android, AA default)",
+      "author": "nickyyOO",
+      "untrustedBody": "A batch of small fixes from one bug list (rac2, rac1, port, Android). Each fix is its own commit.\n\n**Before**\n- Anti-aliasing was off by default, and Enhanced dropped it when a level had no probe data.\n- The frame counter was always in one corner. When its text length changed, it made a new texture (up to 2 ms on Adreno with Vulkan).\n- Game sound kept playing under the port's menu. On Android, sound did not come back after the app returned.\n- Android drawer: dragging over a row's name changed its value. Taps did not reach the moby picker with the overlay hidden.\n- rac2 Barlow race: the fire vanished at the left side of a wide picture, and a piece hung in the sky at the start. The hoverbike shield hid the bike behind an old picture. The results panel was stretched apart with HUD: Edges.\n- rac2: bolt totals past 9,999,999 were cut. The Electrolyzer board had black sides in a wide view, and its top line was off-centre.\n- A far fan woke with a jump in its spin (Active distance Match).\n- ra",
+      "mergedAt": "2026-12-05T12:30:02Z"
+     },
+     {
+      "number": 1080,
+      "title": "fix(launcher): sharp game list discs after a tab slide",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** on macOS, going from Mods to Games made the discs in the game list sharp during the slide, then softer after it. The list drew the 768 px print at 58-64 px and the webview shrank it two ways.\n\n**After:** the list uses 128 px copies, so the discs look the same during and after the slide. The Mods page no longer shows the \"Want to make your own?\" line.\n\n**How:** `disc_prints.py` writes `<game>-<region>-list.webp` (128 px, `--list` remakes only those). `Disc` picks them when `small`.\n\n**Tested:** `yarn verify`, `yarn test:android`, list shots in the Vite preview (Chromium). Not tested: a real macOS Tauri window.",
+      "mergedAt": "2026-12-05T12:30:02Z"
+     },
+     {
+      "number": 1081,
+      "title": "chore(release): dev build 2026-12-05",
+      "author": "github-actions[bot]",
+      "untrustedBody": "Develop at 5db59e3b4: 29 changes since master.\n\n## New\n\n- feat(launcher): redesign the game page band and saves area (#1073)\n- feat(port): log startup display mode (#1069)\n- feat(port): improve enhanced lighting for Going Commando (#1068)\n- feat(rac2): improve enhanced lighting in space arenas (#1065)\n- feat(port): improve dense GI coverage and tune Oozla lighting (#1061)\n- feat(port): expose enhanced lighting controls (#1060)\n- feat(rac2): expose Moby_BoldanClock_Update and Moby_ItemRewardTrigger_Update hooks (#918)\n- feat(launcher): short game names and plain setup texts (#1058)\n- feat(menu): move port hotkeys to a Hotkeys tab in Controls (#1057)\n\n## Fixes\n\n- fix(port): keep the glslang patch LF so it applies on Windows (#1083)\n- fix(port): keep the thorvg patch LF so it applies on Windows (#1082)\n- fix(launcher): sharp game list discs after a tab slide (#1080)\n- fix: rac2 and rac1 bug batch (wide HUD, Barlow race, shield, audio, Android, AA default) (#1079)\n- fix(port): back up the ",
+      "mergedAt": "2026-12-05T19:11:21Z"
+     },
+     {
+      "number": 1082,
+      "title": "fix(port): keep the thorvg patch LF so it applies on Windows",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** Windows CI failed at the thorvg patch step (`patch does not apply`). thorvg checks out its sources with LF on every system. Git on the Windows runner (core.autocrlf) checked out our patch with CRLF, so `git apply` did not match.\n\n**After:** the patch applies on Windows, Linux, macOS and Android.\n\n**How:** `port/cmake/.gitattributes` keeps `thorvg-display-none.patch` LF. Other patches are left as they are, since their upstreams have no LF rule.\n\n**Tested:** on Linux, a CRLF copy of the patch fails against thorvg v1.1.4 (same error as CI), and the patch from a `core.autocrlf=true` clone of this branch applies. Windows CI itself not run here.",
+      "mergedAt": "2026-12-05T13:40:10Z"
+     },
+     {
+      "number": 1083,
+      "title": "fix(port): keep the glslang patch LF so it applies on Windows",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** after the thorvg fix, Windows CI failed at the glslang patch step. Same cause: glslang checks out .cpp/.h with LF everywhere, but the Windows runner (core.autocrlf) gave our patch CRLF.\n\n**After:** the glslang patch applies on Windows too.\n\n**How:** add `glslang-operand-pool.patch` to `port/cmake/.gitattributes` as LF.\n\n**Tested:** on Linux, a CRLF copy fails against glslang vulkan-sdk-1.4.350.1, and the patch from a `core.autocrlf=true` clone of this branch applies. Windows CI not run here.",
+      "mergedAt": "2026-12-05T14:10:51Z"
+     },
+     {
+      "number": 1084,
+      "title": "ci: raise installer job timeout to 3 hours",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the installer jobs in launcher.yml stop after 2 hours. A cold compiler cache can take a build past that.\n\nAfter: the limit is 3 hours. GitHub runners allow up to 6.\n\nHow: timeout-minutes 120 to 180 on the installer job.\n\nTested: not run, YAML change only.",
+      "mergedAt": "2026-12-05T17:25:08Z"
+     },
+     {
+      "number": 1085,
+      "title": "feat(regress): check the renderer against a PS2 model of the game's display list",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\nRenderer bugs were found by eye or with PCSX2 side by side. Without drawing, a run still posed every moby for nothing.\n\n## After\n`regress.py run --oracle EVERY:FROM` writes every tick's display list and port shots. `regress.py oracle RUN` draws the same lists with the PS2 model in tools/interpreter (`openrac-gsref`) and prints, per shot, the pixels only one side drew, the pixels whose colour differs and the mean error on flat areas. Wide shots (16:9, 21:9) are checked in the middle, and HUD Edges parts are looked for across the shot. `regress.py native` checks the port's own 2D against the game's 2D packets.\n\n`inventory.py` lists each level's moby classes and liquid/death-floor surfaces from the game data, makes routes that look at each from three distances (liquids from above, skimming, under), and reports every item as pass, differs, speck or hole.\n\nFix: `sceGsSetDefLoadImage` sized T8H/T4HL/T4HH and Z images as 32-bit, so the GS took list data as pixels (Going Commando's m",
+      "mergedAt": "2026-12-05T20:21:20Z"
+     },
+     {
+      "number": 1086,
+      "title": "ci: hand every queue's caches on to develop, on every system",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** master's merge queue (dev release) saved no cache, and develop's queue handed on only Linux caches. Every game, Windows part and installer built cold (\"restored none\", installer_linux past 2 h with 22,656 misses). launcher.yml also saved big caches under the queue ref, which no run reads, and that pushed develop's caches out of the 10 GB (enhanced_vulkan went from 12 to 47 min).\n\n**After:** both queues hand their caches on to develop, on every system, so develop's queue, master's queue and tag builds start warm. This includes the installers' ccache, hostgen/CMake/ThinLTO, apt, Gradle and Cargo caches. Each cache family keeps one copy.\n\n**How:**\n- cache-out packs on every system and in both queues; cache_handoff saves each artifact on a runner of the same system.\n- checks.yml and launcher.yml in master's queue start cache_handoff on develop (workflow_dispatch) with their run id, also after a failure.\n- launcher.yml caches only restore; the job end saves or hands them on. The",
+      "mergedAt": "2026-12-05T19:39:20Z"
+     },
+     {
+      "number": 1087,
+      "title": "fix(rac2): Cutscenes in 16:9 no longer squashes the game after a cutscene",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** With Cutscenes in 16:9 on, the game and its menus looked squashed after a cutscene. The game builds its view only when the view changes, so the cutscene's 16:9 view stayed. Frames where the game did not rebuild it were widened again, so cutscenes were squashed too.\n\n**After:** Cutscenes stay wide on every frame. When the cutscene ends, or the setting goes off, the game's own view is built again.\n\n**How:** `cutscene_wide.c` remembers when the view was built wide. Each frame (`on_frame`) it marks the frame wide while the cutscene runs, and calls the game's `UpdateViewContext` with the 16:9 byte off once it ends. With the setting off nothing changes.\n\n**Tested:** rac2 NTSC hostgen and the changed files build, clang-format and the conventions check pass. Not run in a game: no rac2 disc in the container.",
+      "mergedAt": "2026-12-05T20:21:20Z"
+     },
+     {
+      "number": 1088,
+      "title": "fix(kbm): list the turret hook points in the keyboard-mouse manifest",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the built-in keyboard-mouse mod takes three rac1 turret hooks (cannon, mountable turret, Hoven turret). Its manifest listed only the follow camera hook. Each game start logged one warning per missing hook, and the launcher could not see these hooks when it checks for mods that share one.\n\n**After:** the manifest lists all four hooks. No warnings.\n\n**How:** added the three hook ids to `openrac-mod.json`.\n\n**Tested:** ctest `mod_manifest`, `keyboard_mouse_load`; launcher `cargo test` (one failure that is already on develop: `games/rac5/decomp` is not checked out in the container). Not tested on a device.",
+      "mergedAt": "2026-12-05T20:30:24Z"
+     },
+     {
+      "number": 1089,
+      "title": "fix(menu): keep the picked tab in view and repeat LB/RB when held",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** In the Android drawer, LB/RB changed the section, but the section row did not always scroll to it. Near the end of the list the lit tab could be off screen or wrong, so you could not tell what was picked. Each tab needed its own press. Developer sections were folded under a \"Developer tools\" row.\n\n**After:** The picked section scrolls to the middle of the row and stays lit. Holding LB or RB (or Page Up/Down) moves through tabs at a steady pace, in the drawer and the desktop menu. Developer sections are always shown, like in the row.\n\n**How:** New `centred_scroll()` in tab_strip, a shared `tab_step()` that uses ImGui key repeat (0.35 s delay, then one tab every 0.12 s), and the drawer remembers the section a jump landed on until the rows move.\n\n**Tested:** Built the menu files, ran ctest for tab_strip (new test) and menu tests, and the conventions and layering checks. Not run on a device: needs a check on Android with a gamepad.",
+      "mergedAt": "2026-12-05T20:33:34Z"
+     },
+     {
+      "number": 1090,
+      "title": "fix(renderer): match the GS on effect strips and liquids",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before**\nOracle tests (the port's picture against a PS2 model of the same display list) showed effects and liquids off: faint particles about 1.8x too bright, liquid shine too bright (rac1 Pokitaru, Kalebo III; rac2 Oozla, Dobbo and others), and triangles missing or extra near the camera (rac1 Umbris, Quartu; a hole in rac2 Oozla's swamp with Normal depth).\n\n**After**\nMean colour difference to the model (flat areas): Pokitaru 12.2 -> 1.5, Pokitaru underwater 9.3 -> 1.3, Kalebo III race 9.4 -> 1.3, Umbris 3.4 -> 1.9, rac2 Oozla 3.05 -> 0.90, rac2 Dobbo 17.8 -> 0.67. Coverage near the camera: Umbris 0.934 -> 0.992, Quartu 0.938 -> 0.984.\n\n**How**\n- direct.frag cuts alpha and the weighted colour to whole numbers, as the GS does.\n- Effect strips keep a near cut under depth clamp, so they reach the camera but do not stretch over the screen.\n- The strip program's cut (VU1 entry 0xE, the same code in rac1 and rac2) is done on the CPU with the clip matrix the list loads, in the colour and th",
+      "mergedAt": "2026-12-06T06:56:53Z"
+     },
+     {
+      "number": 1091,
+      "title": "fix(textures): free level textures and keep PCSX2 pictures once",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** with a big PCSX2 pack on Android the game was killed for memory. Two causes:\n- The texture pool lives for the whole run, but a level's textures were never removed. Every level load kept the last level's textures and sky pictures.\n- A native level held each PCSX2 picture three times: in the level's images, in a pool copy and on the GPU.\n\n**After:** a level's textures are freed when the next level loads. Each PCSX2 picture is held once on the CPU (shared with the pack cache) plus the GPU copy.\n\n**How:**\n- New `TexturePool::remove`. `LevelScene::release_textures` frees the level's textures before the next level. Old sky pictures are removed before new ones are placed.\n- New `pcsx2_pack::find_indexed8` returns the cached picture without a copy. The level keeps the original texels and the pool draws the shared picture (`set_drawn_picture`).\n- Material identity of a PCSX2-replaced level texture now comes from the original texels, as with regular texture packs. The texture upscale",
+      "mergedAt": "2026-12-05T22:07:41Z"
+     },
+     {
+      "number": 1092,
+      "title": "fix(rac1): draw the timed sprite glow out to a wide window's sides",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nOn Veldin (second visit), when the Deplanetizer blows up the islands, a lavender glow covers the\nscreen for about two seconds. In a window wider than 4:3 it was cut at the picture's sides and\nshowed as a 4:3 block in the middle of the window, instead of covering the whole width. Reported\non PAL, OpenRAC 1.1.1-dev.1317, Windows.\n\nBefore and after screenshots are in a comment below.\n\n## Why\n\nThe glow is a timed sprite effect (class 1898, `draw_projected_fading_quad`, levels 6 and 18): a 2D\nsprite at its moby's projected position that grows past the screen's edges. On the PS2 the\ntelevision's edge cut it. The port places 2D draws in the 4:3 picture and clips them with the\npicture's scissor, so the glow was cut at the picture's sides. Stretching it to the whole target\nwould move it off its moby, so its place and shape stay the same.\n\n## How\n\n- `GifInterpreter::kUnclippedMarker` (0x5543): a GS NOP marker pair in the 2D list. Draws between\n  the markers whose scissor is the screen's",
+      "mergedAt": "2026-12-06T06:56:53Z"
+     },
+     {
+      "number": 1093,
+      "title": "fix(rac3): NTSC-U builds from the disc again, and its levels call the right functions",
+      "author": "Lynder063",
+      "untrustedBody": "A build of rac3-ntsc with the disc stopped in hostgen. Its signature and result checks run only with the disc, so CI never saw the drift.\n\n**Wrong calls fixed (the game's behaviour changes):**\n- 13 calls in NTSC-U's level C (12 of `func_0038CAD0`, a timer check, and 1 of `func_003A58C0`) reached other code. They now reach the level copies the disc calls (`func_00388398`, `func_003A04A0`).\n- `func_L01_003303B8` was an empty stub on NTSC-U. It is now NTSC-U's `func_L01_0032FE90`: same call offset from the matched caller, same code but one instruction.\n\n**Tools:** `release_rac3.py` (PAL front-end names with no NTSC-U level copy, and level hand pairs), `release_carry_rac3.py` (level per-caller names; `release.json` result rows).\n\n**Tables:** 8 stale allow entries removed; 3 real result types; 2 allow rows with reasons.\n\n**Checks:** each changed call matched against the NTSC-U disc's jump targets. Full disc build passes; ctest 437/437; `release_carry_rac3.py --check` clean; 5 new tests.\n\n##"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [
+    {
+     "tag": "sdk-v1.42.3",
+     "name": "Mod SDK 1.42.3",
+     "publishedAt": "2026-12-05T19:12:56Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "Brass-Ebort",
+    "Lynder063",
+    "nickyyOO",
+    "Promises"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": [
+      {
+       "sha": "df077d6cb2aec583375d460103fcf2f4fe6dabad",
+       "title": "docs: refactor and rework guide (#250)",
+       "author": "Lynder063",
+       "date": "2026-12-05T11:06:05Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 1,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 250,
+      "title": "docs: refactor and rework guide",
+      "author": "Lynder063",
+      "untrustedBody": "Adds docs/contributing/refactor.md: how to clean up matched C without changing the built bytes or the original file split and order.\n\n- What a refactor never changes and what it may change\n- C rules from the Linux kernel style, SEI CERT C and other matching decomps (MM, OoT, Paper Mario, TWW, SOTN)\n- Comment rules from OpenRAC's CODING_CONVENTIONS.md section 6, in our /* */ form\n- New /* BUG: */ marker for game bugs we keep\n\nLinked from docs/README.md and style.md. Docs only.",
+      "mergedAt": "2026-12-05T11:06:05Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 250,
+      "title": "docs: refactor and rework guide",
+      "author": "Lynder063",
+      "untrustedBody": "Adds docs/contributing/refactor.md: how to clean up matched C without changing the built bytes or the original file split and order.\n\n- What a refactor never changes and what it may change\n- C rules from the Linux kernel style, SEI CERT C and other matching decomps (MM, OoT, Paper Mario, TWW, SOTN)\n- Comment rules from OpenRAC's CODING_CONVENTIONS.md section 6, in our /* */ form\n- New /* BUG: */ marker for game bugs we keep\n\nLinked from docs/README.md and style.md. Docs only.",
+      "mergedAt": "2026-12-05T11:06:05Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 3713584,
+      "total": 3713584
+     },
+     "functions": {
+      "done": 5118,
+      "total": 5118
+     },
+     "data": {
+      "done": 699072,
+      "total": 699072
+     }
+    },
+    "after": {
+     "code": {
+      "done": 3713584,
+      "total": 3713584
+     },
+     "functions": {
+      "done": 5118,
+      "total": 5118
+     },
+     "data": {
+      "done": 699072,
+      "total": 699072
+     }
+    }
+   },
+   "contributors": [
+    "Lynder063"
+   ]
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "dd1d0a0fab807bc43d617d859a63bae98d4744e8",
+       "title": "Match the multiplayer help text box (#222)",
+       "author": "llesieur99",
+       "date": "2026-12-05T22:20:02Z"
+      },
+      {
+       "sha": "6cca897e53ad40b5547cee65423d79b1465bf283",
+       "title": "feat(levels): match the follow camera basis update (#218)",
+       "author": "llesieur99",
+       "date": "2026-12-05T18:34:42Z"
+      },
+      {
+       "sha": "b2e687ebc9c1df116802f288e864890c35d5d485",
+       "title": "Match the multiplayer boot initialisation (#217)",
+       "author": "llesieur99",
+       "date": "2026-12-05T00:51:17Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 3,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 217,
+      "title": "Match the multiplayer boot initialisation",
+      "author": "llesieur99",
+      "untrustedBody": "## Multiplayer boot initialisation\n\nMatch `func_L39_0059DEB8` (2,008 bytes) in PAL. It is the multiplayer levels' copy of the boot initialisation that frontbin (`func_00397FE8`, `src/frontbin/397D48.c`) and boot_elf (`func_003983C8`, `src/boot_elf/text/398190.c`) already have in C. The C replaces the `INCLUDE_ASM` marker in `src/levels/shared/L39_0059DCD8.c`, and its two drafts leave `nonmatching/`.\n\nAs in both matched twins (#163), the loaded image header is read at its fixed load address `0x01000000`: retail forms it with a lone `lui $s0, 0x100`, which a named extern cannot give (its `%lo` adds an `addiu`).\n\n## Verification\n\n- `tools/check.py`: MATCH at all 15 places (levels 39 to 53), with the file's own flag line.\n- `tools/build_levels.py --setup 39 ... 53`: 15 of 15 levels match.\n\n| Level | SHA-1 | As the disc stores it |\n| --- | --- | --- |\n| `39_multiplayer_menu` | `f89056e67decc861592e06814b4a4afffbc5decb` | `c805172ccdc1030e865f36aed607b1569a93bf46` |\n| `40_bakisi_isles` | `05",
+      "mergedAt": "2026-12-05T00:51:17Z"
+     },
+     {
+      "number": 218,
+      "title": "Match the follow camera basis update",
+      "author": "llesieur99",
+      "untrustedBody": "## Follow camera basis update\n\nMatch `func_L01_003E99E8` (1,368 bytes) in PAL, shared by 49 levels. It places a follow camera's basis for the frame: in target mode `0xB` it looks along the hero; otherwise it builds the forward row from the target-to-eye direction, eases the orbit and eye heights, pitches by the smoothed look angle (clamped to ±70 degrees), blends out the start-up timer and re-orthogonalises the right and up rows.\n\nIts rac2 twin is `func_L00_00425560` (OpenRAC/rac2-decomp, `src/levels/shared/L00_004224D0-follow-g8.c`). The C is that function with rac3's addresses and replaces the `INCLUDE_ASM` marker in `src/levels/shared/L01_003E5700.c`. Its draft leaves `nonmatching/`.\n\nThe player slot is read through a 0x460-byte struct of `D_L01_001E2A40`, so the `0x26C` offset stays in the load (`lw $v0, 0x26c($v1)`), as retail has it. The function divides once, so `config/levels/divs_nops.txt` gets the row `func_L01_003E99E8 0 2 2`.\n\n## Verification\n\n- `tools/check.py`: MATCH at a",
+      "mergedAt": "2026-12-05T18:34:43Z"
+     },
+     {
+      "number": 222,
+      "title": "Match the multiplayer help text box",
+      "author": "llesieur99",
+      "untrustedBody": "## Multiplayer help text box\n\nMatch `func_L39_0059B428` (2,036 bytes) in PAL, shared by the 15 multiplayer levels (39 to 53). It draws the help box of the multiplayer menus by state: it opens and closes the frame (states 1, 3 and 7), and in states 4 to 6 it widens the box for rows that have an icon, places the text box for 1-, 2- or 4-player splitscreen, draws the row's icon and then the text.\n\nThe C replaces the `INCLUDE_ASM` marker in `src/levels/shared/L39_0059B428.c`, with the file's own flag line, and its draft leaves `nonmatching/`. It follows the structure of its single-player twin `func_L01_0041B608` (`src/levels/shared/L01_0041A910.c`).\n\nThe best earlier C was 265 diff, all from one missing instruction that shifted the rest. Retail loads the help-row table pointer once for the text, copies it (`move $t0,$a1`) and reads the copy for the `icon > 0` test after the player-count chain. That copy is gcse's partial-redundancy copy, and two things in the C produce it:\n\n- The table is ",
+      "mergedAt": "2026-12-05T22:20:03Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 217,
+      "title": "Match the multiplayer boot initialisation",
+      "author": "llesieur99",
+      "untrustedBody": "## Multiplayer boot initialisation\n\nMatch `func_L39_0059DEB8` (2,008 bytes) in PAL. It is the multiplayer levels' copy of the boot initialisation that frontbin (`func_00397FE8`, `src/frontbin/397D48.c`) and boot_elf (`func_003983C8`, `src/boot_elf/text/398190.c`) already have in C. The C replaces the `INCLUDE_ASM` marker in `src/levels/shared/L39_0059DCD8.c`, and its two drafts leave `nonmatching/`.\n\nAs in both matched twins (#163), the loaded image header is read at its fixed load address `0x01000000`: retail forms it with a lone `lui $s0, 0x100`, which a named extern cannot give (its `%lo` adds an `addiu`).\n\n## Verification\n\n- `tools/check.py`: MATCH at all 15 places (levels 39 to 53), with the file's own flag line.\n- `tools/build_levels.py --setup 39 ... 53`: 15 of 15 levels match.\n\n| Level | SHA-1 | As the disc stores it |\n| --- | --- | --- |\n| `39_multiplayer_menu` | `f89056e67decc861592e06814b4a4afffbc5decb` | `c805172ccdc1030e865f36aed607b1569a93bf46` |\n| `40_bakisi_isles` | `05",
+      "mergedAt": "2026-12-05T00:51:17Z"
+     },
+     {
+      "number": 218,
+      "title": "Match the follow camera basis update",
+      "author": "llesieur99",
+      "untrustedBody": "## Follow camera basis update\n\nMatch `func_L01_003E99E8` (1,368 bytes) in PAL, shared by 49 levels. It places a follow camera's basis for the frame: in target mode `0xB` it looks along the hero; otherwise it builds the forward row from the target-to-eye direction, eases the orbit and eye heights, pitches by the smoothed look angle (clamped to ±70 degrees), blends out the start-up timer and re-orthogonalises the right and up rows.\n\nIts rac2 twin is `func_L00_00425560` (OpenRAC/rac2-decomp, `src/levels/shared/L00_004224D0-follow-g8.c`). The C is that function with rac3's addresses and replaces the `INCLUDE_ASM` marker in `src/levels/shared/L01_003E5700.c`. Its draft leaves `nonmatching/`.\n\nThe player slot is read through a 0x460-byte struct of `D_L01_001E2A40`, so the `0x26C` offset stays in the load (`lw $v0, 0x26c($v1)`), as retail has it. The function divides once, so `config/levels/divs_nops.txt` gets the row `func_L01_003E99E8 0 2 2`.\n\n## Verification\n\n- `tools/check.py`: MATCH at a",
+      "mergedAt": "2026-12-05T18:34:43Z"
+     },
+     {
+      "number": 219,
+      "title": "Match 17 native NTSC-U routines and carry 20 shared routines",
+      "author": "ImBaedin",
+      "untrustedBody": "## Matched code\n\nThe PR adds 17 native NTSC-U level functions across 269 placements, covering 69,032 function bytes. The regional code uses the retail NTSC-U update rates, animation lengths, transition delays, and particle timing. Each native source inherits the flags of its PAL counterpart. The PR also carries twenty existing PAL functions into NTSC-U and extends the coverage of two already carried functions. Together they contribute 482 NTSC-U C placements.\n\n### Paired front-end remnants\n\n- `func_003C4598` in frontbin and `func_003C4950` in boot_elf are a stack restore and alignment nop after the preceding return, with no incoming branch, jump, or pointer. The inventory already counts their containing regions as remnants.\n\n### Native level timing routines\n\n- `func_L01_0033E068` for movement timing, `func_L01_0037B2C8` for Holo Shield sparks, `func_L01_00476258` for the bolt multiplier pulse, and `func_L01_00497448` for model preview controls. Each links at all 34 placements.\n\n### Nat",
+      "mergedAt": "2026-12-06T09:36:10Z"
+     },
+     {
+      "number": 220,
+      "title": "Match PAL homing and NTSC-U campaign and multiplayer routines",
+      "author": "ImBaedin",
+      "untrustedBody": "## Functions\n\n**Projectile homing**\n\n- `func_L01_003DC780` matches six PAL placements.\n- `func_L01_003DAB88` matches the six NTSC-U counterparts.\n\n**Native NTSC-U door, subtitle, and color routines**\n\n- `func_L05_003DB938` matches three placements of the Daxx door update.\n- `func_L39_00589740` matches 17 placements of the subtitle routine.\n- `func_L40_00424050` matches 16 placements of the quad color routine.\n\n**Native NTSC-U weapon effects**\n\n- `func_L01_0030E388` matches 34 placements of the Plasma Coil burst.\n- `func_L01_0031E488` matches 34 placements of the Bouncer bomblet update.\n- `func_L01_0035E718` matches 34 placements of the Nitro blast.\n\nThe weapon effects use the retail 60 Hz timings, motion and particle parameters. The Bouncer uses the explosion-spawn signature from the PAL implementation. Caller-suffixed data aliases keep region-specific addresses distinct in the NTSC-U link. The three native files inherit their PAL counterparts' compiler flags.\n\n**Native NTSC-U explosio",
+      "mergedAt": "2026-12-06T10:39:24Z"
+     },
+     {
+      "number": 221,
+      "title": "Match 34 NTSC-U level routines",
+      "author": "ImBaedin",
+      "untrustedBody": "## NTSC-U level timing\n\n- `func_L01_003148F0` carries the particle effect from PAL `func_L01_00314C90` with the NTSC-U particle lifetimes and 60 Hz rates.\n- `func_L01_003463A0` carries the Flux Rifle shot initializer from PAL `func_L01_00346CC8` with the native shot speed, lifetime and division padding. Caller-specific aliases distinguish its native data references, and the payload lookup declares its pointer return type.\n- `func_L01_004C5950` carries the item preview initializer from PAL `func_L01_004C9500` with the unscaled unsigned timer load and native division padding.\n\n## Veldin weapon effects\n\n- `func_L01_003676F0` restores the 135-frame colour cycle and 60 Hz spin phases of PAL `func_L01_00368478`.\n- `func_L01_0036D5A0` restores the Annihilator lock-on, firing, and flash timing of PAL `func_L01_0036E578`.\n- `func_L01_0037F738` uses the NTSC-U texture scroll steps for the Qwack-O-Ray beam draw from PAL `func_L01_00380880`.\n- `func_L01_00381B98` restores the NTSC-U projectile mot",
+      "mergedAt": "2026-12-06T10:41:16Z"
+     },
+     {
+      "number": 222,
+      "title": "Match the multiplayer help text box",
+      "author": "llesieur99",
+      "untrustedBody": "## Multiplayer help text box\n\nMatch `func_L39_0059B428` (2,036 bytes) in PAL, shared by the 15 multiplayer levels (39 to 53). It draws the help box of the multiplayer menus by state: it opens and closes the frame (states 1, 3 and 7), and in states 4 to 6 it widens the box for rows that have an icon, places the text box for 1-, 2- or 4-player splitscreen, draws the row's icon and then the text.\n\nThe C replaces the `INCLUDE_ASM` marker in `src/levels/shared/L39_0059B428.c`, with the file's own flag line, and its draft leaves `nonmatching/`. It follows the structure of its single-player twin `func_L01_0041B608` (`src/levels/shared/L01_0041A910.c`).\n\nThe best earlier C was 265 diff, all from one missing instruction that shifted the rest. Retail loads the help-row table pointer once for the text, copies it (`move $t0,$a1`) and reads the copy for the `icon > 0` test after the player-count chain. That copy is gcse's partial-redundancy copy, and two things in the C produce it:\n\n- The table is ",
+      "mergedAt": "2026-12-05T22:20:03Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 7336124,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16485,
+      "total": 16592
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7341536,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16488,
+      "total": 16592
+     }
+    }
+   },
+   "contributors": [
+    "ImBaedin",
+    "llesieur99"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 213,
+      "title": "Add PAL C for 15 PAL-only functions",
+      "author": "chistianh",
+      "untrustedBody": "DESCRIPTION (paste from the next line on): PAL (SCES_532.85) C for 15 PAL-only functions, reserved in #112.\r\n\r\nCommits:\r\n- Add PAL C for 5 PAL-only resident functions: func_00439AA0, func_0046B380, func_004E1598, func_004FD588 and func_0054A068.\r\n- Add PAL C for 10 PAL-only overlay functions: the multiplayer menu's func_L00_004F5518, func_L00_004F5940, func_L00_0051F9B0, func_L00_005289A8, func_L00_0052C3E8, func_L00_0053CED8, func_L00_0074C608, func_L00_0076CA60 and the shared func_L00_00706ED8, and Dreadzone Station's func_L01_00510590.\r\n- Regenerate the maps and progress reports.\r\n- Regenerate the PAL catalogue from the proven extents: func_L00_0051F9B0, func_L00_005289A8 and func_L00_0052C3E8 end on a 0xCDCDCDCD fill word, so their catalogue rows now have the compiled sizes (148, 148 and 236 bytes) and the PAL report no longer counts the fill (12 bytes) as code.\r\n\r\nNotes for review:\r\n- Five files have a cflags line. func_0054A068 uses -fno-thread-jumps (retail's loop exit still goe",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 214,
+      "title": "Match 112 NTSC-U functions using RAC3 references",
+      "author": "cadelass",
+      "untrustedBody": "## Summary\n\nAdds 112 verified matches for RAC4 NTSC-U (SCUS_974.65). The batch covers the level 00 multiplayer menu, resident routines and shared overlays. The three overlapping matches already in #212 are excluded: `func_L00_00519490`, `func_L00_00537BB0`, and `func_L00_007670A0`.\n\n## How the functions were found and checked\n\n1. Indexed the retail functions with [RAC3’s cross-game search](https://github.com/OpenRAC/rac3-decomp/blob/5ba01ef347dc45bc973e5e06170416cf52729c35/docs/contributing/cross-game-index.md). For each RAC4 function without a match, searched RAC3 PAL functions with a matching C definition. Equality after relocation masking was the strongest signal. The similarity search also compared opcodes, control flow, call patterns, constants, field offsets and stack frames.\n2. Used a similarity threshold of 0.70 to select references. Adapted the C from the [pinned RAC3 revision](https://github.com/OpenRAC/rac3-decomp/tree/5ba01ef347dc45bc973e5e06170416cf52729c35) against the RA",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "cadelass",
+    "chistianh"
+   ]
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  }
+ ]
+}

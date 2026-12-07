@@ -1,0 +1,1002 @@
+{
+ "format": 1,
+ "date": "2026-11-30",
+ "totals": {
+  "commits": 57,
+  "pullRequestsMerged": 28,
+  "pullRequestsOpened": 20,
+  "contributors": 7
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "1f3ab07a26025c8a38103b8442f1d4fd63c8af87",
+       "title": "feat(rac2): expose Moby_BoldanClock_Update and Moby_ItemRewardTrigger_Update hooks (#918)",
+       "author": "SavedbyBlood9",
+       "date": "2026-11-30T20:13:06Z"
+      },
+      {
+       "sha": "f2d7e22bce347b7db33061daa851c1d1d1dfa318",
+       "title": "fix(rac3): NTSC-U vid-comic crash and levels from the decomp C (#1059)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T18:05:26Z"
+      },
+      {
+       "sha": "7b67639a01c80fa5d587ad14d8250116c82dc79d",
+       "title": "feat(launcher): short game names and plain setup texts (#1058)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T17:50:06Z"
+      },
+      {
+       "sha": "7101410e4bbcec12078481e7d7a1e58d3f73c6a2",
+       "title": "feat(menu): move port hotkeys to a Hotkeys tab in Controls (#1057)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T15:33:43Z"
+      },
+      {
+       "sha": "60cb26620ed350d1f0052fa70a536bf006b98301",
+       "title": "fix(menu): keep menu tabs readable on narrow screens (#1056)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T15:31:01Z"
+      },
+      {
+       "sha": "8f85b885e9ea9fe7bd9c70a54bb6b244b1885fb9",
+       "title": "fix(rac1): even out each glyph's fade in an added planet's flight caption (#1055)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T14:59:25Z"
+      },
+      {
+       "sha": "14d05a65c7b7d7a4f9891edbce1a6e283630e5c4",
+       "title": "fix(settings): drop Movies in 4:3, keep Cutscenes in 16:9 (#1054)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T14:18:04Z"
+      },
+      {
+       "sha": "275904831929303e20ea1412e3e1202053242573",
+       "title": "fix(rac3): add the Nitro blast's full-screen flash to the picture (#1052)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T13:28:15Z"
+      },
+      {
+       "sha": "87e6d55aeb53f623300170fc61d7376467d9cf8e",
+       "title": "fix(textures): dump opaque pictures with opaque alpha (#1053)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T12:26:45Z"
+      },
+      {
+       "sha": "af794cd237ec94fb433322d97efea8879cbd7525",
+       "title": "fix(editor-runtime): read JSON doubles without from_chars on libc++ (#1051)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T10:56:34Z"
+      },
+      {
+       "sha": "c832a2fc486c898d55b2810842f714ed0a9bf1e6",
+       "title": "fix(rac1): write an added planet's flight caption in the game's font (#1050)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T10:45:01Z"
+      },
+      {
+       "sha": "e9c8b8fe0b03531ea320679f49824edf6139868b",
+       "title": "fix: keep editor props and skins in a pack, and an added planet's own ship-list picture (#1049)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T09:10:20Z"
+      },
+      {
+       "sha": "e993ece964786e77c8e4099e92aa757de997bad4",
+       "title": "fix(launcher): allow safe save-root subfolders (#1026)",
+       "author": "llesieur99",
+       "date": "2026-11-30T07:11:15Z"
+      },
+      {
+       "sha": "1d950b3d379b34a7853e1aa16369981d3111175c",
+       "title": "fix(audio): release looping tones at explicit Stop grains (#1047)",
+       "author": "llesieur99",
+       "date": "2026-11-30T07:09:03Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "cdab152b73ab30cd539160e18478c51629c63979",
+       "title": "Merge pull request #1048 from OpenRAC/release/dev",
+       "author": "nickyyOO",
+       "date": "2026-11-30T11:18:11Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 15,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 1026,
+      "title": "fix(launcher): allow safe save-root subfolders",
+      "author": "llesieur99",
+      "untrustedBody": "Choosing the home directory as the save root prevents every subsequent move into one of its subfolders, including a reset to the default. The recursive migration also copies unrelated files when leaving that root.\n\nCopy only per-disc memory-card directories, taking a snapshot before creating the destination. Allow nested save roots while rejecting destinations inside a card, aliased overlaps, and linked card contents or destination entries. Preserve source files, existing destination saves, modification times, backups and mod sidecars.\n\nValidation:\n- Windows: all 23 saves-module tests pass; Clippy with warnings denied and rustfmt pass.\n- Linux: the new home-to-subfolder regression fails against unchanged develop; all three new cases pass with the fix, including symbolic-link checks. These tests compile the actual functions separately with synthetic temporary data; they are not a full launcher or SteamOS UI test.\n- Full launcher-core suite: 626 passed, 1 ignored, 2 failed. Both failures",
+      "mergedAt": "2026-11-30T07:20:17Z"
+     },
+     {
+      "number": 1047,
+      "title": "fix(audio): stop looping tones when a sound script reaches Stop",
+      "author": "llesieur99",
+      "untrustedBody": "The Arctic Leviathan's ice breath can leave another looping sound behind after every attack. Its finite sound script reaches an explicit `Stop` grain, but the player only marked the script done and kept waiting for the looping tones to finish.\n\nRelease this sound's voices on explicit `Stop`. Implicit script endings still let their samples finish naturally. Add a regression that plays a looping tone with a timed stop repeatedly and checks that no voices or audible samples remain.\n\n## Validation\n\n- New regression fails before the fix and passes afterward.\n- `audio_sound_player`, `audio_mixer`, and `snd_client`: 3/3 pass.\n- Native NTSC game build succeeds. Ten ice-breath attacks exercised in isolated gameplay; the maintainer confirmed by listening that the persistent loop is gone.\n- Rendering the actual effect separately reproduces the endless sound before the change and silence after its timed stop with the change.\n- Exact PAL gameplay has not been rerun locally. The correction is in the",
+      "mergedAt": "2026-11-30T07:20:17Z"
+     },
+     {
+      "number": 1048,
+      "title": "chore(release): dev build 2026-11-30",
+      "author": "github-actions[bot]",
+      "untrustedBody": "Develop at af794cd23: 32 changes since master.\n\n## New\n\n- feat: Movies in 4:3, the pre-rendered movies in the console's 4:3 frame (#1040)\n- feat(rac2): Cutscenes in 16:9, the console's own 16:9 cutscene framing (#1039)\n- feat: play shared maps straight from OpenRAC (#1018)\n- feat(launcher): texture packs as rows like mods, PCSX2 packs on Android, Textures switch (#1041)\n- feat: show how much OpenRAC checked each mod in the launcher (#1012)\n- feat(textures): draw keyboard and mouse key icons from one glyph atlas (#1034)\n- feat: freecam glides back to the game camera (#1033)\n- feat: Files place, shortcuts in Controls and Settings tabs (#1020)\n\n## Fixes\n\n- fix(editor-runtime): read JSON doubles without from_chars on libc++ (#1051)\n- fix(rac1): write an added planet's flight caption in the game's font (#1050)\n- fix: keep editor props and skins in a pack, and an added planet's own ship-list picture (#1049)\n- fix(launcher): allow safe save-root subfolders (#1026)\n- fix(audio): release loopin",
+      "mergedAt": "2026-11-30T12:56:21Z"
+     },
+     {
+      "number": 1049,
+      "title": "fix: keep editor props and skins in a pack, and an added planet's own ship-list picture",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: a map pack lost the editor's spinning props (animated.json, animated/) and moby skins, and an added planet showed another planet's picture on the ship's planet list.\n\nAfter: the pack keeps those files, and a pack's level_NN/textures/ship_picture.png (512x128, the list shows about the left 300 columns) is shown on the list for its row.\n\nHow: extractor/overrides.py lets animated/ and skins/ files through. A wrap on the ship list's picture loader (update_menu_stream_image, all four rac1 versions) loads the pack picture into the streamed buffer and registers it again.\n\nTested: test_overrides, ctest ship_destination, parity, release tables check for pal1/jp, NTSC build. In game on PAL: the added planet's row shows its picture and other rows keep the disc one. NTSC, PAL v1 and JP not run in game.",
+      "mergedAt": "2026-11-30T09:22:28Z"
+     },
+     {
+      "number": 1050,
+      "title": "fix(rac1): write an added planet's flight caption in the game's font",
+      "author": "nickyyOO",
+      "untrustedBody": "Without a flight_caption.png, the caption on the flight to an added planet is made from the planet's name with the game's large font, in the blue and size of the disc's captions, scaled down to fit. The font is copied from the level's data before the flight's lump is decompressed over it. A caption PNG from the map still wins.",
+      "mergedAt": "2026-11-30T10:55:51Z"
+     },
+     {
+      "number": 1051,
+      "title": "fix: read JSON doubles without from_chars on libc++",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the rac1 build with clang and `-stdlib=libc++` failed in `editor_runtime/json.hpp`. libc++ has no `from_chars` for `double`, so the call picked the deleted `bool` overload (`behaviours.cpp` and `cutscenes.cpp` did not compile).\n\n**After:** the build works on libc++ (Linux, Android NDK, macOS) and on libstdc++ and MSVC.\n\n**How:** `to_double` uses `from_chars` only when the library defines `__cpp_lib_to_chars`. Otherwise it reads the number with a stream in the \"C\" locale, the same path macOS already used. Results and errors stay the same. No other `from_chars` in `port/` reads a float.\n\n**Tested:** `editor_runtime_timeline` ctest with libc++ 18. `behaviours.cpp` and `cutscenes.cpp` compile with libc++ and libstdc++. A small parse check (decimals, exponents, out of range numbers) gives the same values on both. Not run: the full rac1 game build (no disc here) and libc++ 19 itself.",
+      "mergedAt": "2026-11-30T11:07:23Z"
+     },
+     {
+      "number": 1052,
+      "title": "fix(rac3): add the Nitro blast's full-screen flash to the picture",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** every Nitro Launcher blast (and other full-screen weapon flashes) hid the whole picture under flat grey (128,128,128) for two frames; the RYNOCIRATOR did it for about a second. The HUD vanished for 9 frames before each flash. On Vulkan, Veldin showed a full-screen magenta and black checkerboard for 7 frames.\n\n**After:** the flash is added to the frame as on the PS2 (+128 a channel, like the game's own 2D packets). The HUD stays. Vulkan draws the screen effects.\n\n**How:**\n- The levels' DrawFlatBox wrap reads the ALPHA_1 set just before it (effect state capture). A full-screen box after an add, subtract or darken blend becomes a whole-window fill with that blend.\n- 2D items take their target from context 1, not from the last packet's PRIM (the frame copy packet ends in context 2).\n- The screen effects shader is in the Vulkan shader package.\n- Scripted game checks live in `port/tools/game_checks/<game>/`; the rac3 menu walk moved there, next to the new `rac3/flashes.py`.\n\n**Te",
+      "mergedAt": "2026-11-30T14:23:59Z"
+     },
+     {
+      "number": 1053,
+      "title": "fix(textures): dump opaque pictures with opaque alpha",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\nThe rac1 legal screen picture (`ec53363c738feda6.png`, NTSC) dumped as a fully clear PNG. Its texels all have alpha 0; the game draws it opaque, so the alpha never shows in game.\n\n## After\nA picture drawn without blending is dumped with alpha 128 (opaque), so the text is visible. Hash and file name do not change.\n\n## How\n`texture_pack::Origin::opaque`; the 2D picture path sets it when the draw has no blend, and the dump writes a copy with alpha 128.\n\n## Tested\n- `texture_pack` test (new case for an opaque picture with alpha 0).\n- Checked on the NTSC disc: the still picture in the boot lump hashes to `ec53363c738feda6` and has alpha 0 in all 212992 texels.\n- Not run: a full game run with `OPENRAC_DUMP_TEXTURES`.",
+      "mergedAt": "2026-11-30T12:44:20Z"
+     },
+     {
+      "number": 1054,
+      "title": "fix(settings): drop Movies in 4:3, keep Cutscenes in 16:9",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** two options touched the 4:3 look of story scenes. Movies in 4:3 (Graphics) put bars beside the pre-rendered movies. Cutscenes in 16:9 (Game) removes the bars from Going Commando's in-game cutscenes. They pull in opposite directions.\n\n**After:** only Cutscenes in 16:9 is left. Movies always fill the picture, as they did by default.\n\n**How:** removes the movie_standard_aspect setting, its menu rows and its docs row. An old `movie_standard_aspect` line in a settings file is read and ignored, so no warning.\n\n**Tested:** headless build, ctest menu_catalog, settings, pause_options pass. Not run: the game itself and the full window build (no disc in the cloud container).",
+      "mergedAt": "2026-11-30T14:33:05Z"
+     },
+     {
+      "number": 1055,
+      "title": "fix(rac1): even out each glyph's fade in an added planet's flight caption",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** In the flight caption of an added planet, p, g, y, q and j were darker than the other letters.\n\n**After:** Every glyph in the caption has the same brightness.\n\n**How:** The large font fades from each glyph's own top, and p, g, y, q and j sit higher in their cells. The old code evened out whole texture rows, so those glyphs stayed dark. Now each glyph's cell is evened out on its own. A row's fade never drops below 0.8 of the row above, so soft tails keep their edge. Stock captions do not change.\n\n**Tested:** New check in `ship_destination_test` (glyphs with their own fade and descenders placed higher come out equally bright; it fails on the old code). Checked the NTSC-U disc font: after the change every stroke row of A-Z, a-z, 0-9 and punctuation is full brightness. Not tested: PAL, PAL v1 and Japanese fonts (same code path, no disc in the container), and a real flight on a device.",
+      "mergedAt": "2026-11-30T15:08:51Z"
+     },
+     {
+      "number": 1056,
+      "title": "fix(menu): keep menu tabs readable on narrow screens",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** on Android the drawer's section tabs (Graphics, Enhanced, Game, Controls, Files) had equal cells narrower than their labels, so the text touched or overlapped, worse with a bigger Menu size. On a narrow desktop window the bar's tabs ran under Quit game and Resume.\n\n**After:** every tab is always whole and readable, at any width or Menu size.\n\n**How:**\n- New `debug/tab_strip.cpp`: sizes each tab to its label. Equal cells when they fit, else the spare room is shared out. If even the least padding does not fit, the labels get smaller.\n- The drawer grows a little past 360 dp when the labels need it (at most 60% of the screen, or up to 340 dp on a narrow one).\n- Desktop bar: tabs stop before Quit game; the logo hides first when space is short.\n- Drawer header: the Paused badge fades out before Resume fades in, so they never overlap.\n- LB/RB, PgUp/PgDn and taps work as before.\n\n**Tested:** new `tab_strip` ctest. rac1 NTSC in the container (Xvfb, software GL), drawer and desktop m",
+      "mergedAt": "2026-11-30T15:42:32Z"
+     },
+     {
+      "number": 1057,
+      "title": "feat(menu): move port hotkeys to a Hotkeys tab in Controls",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the game menu's Controls tab had two sub tabs. Keyboard and mouse mixed game actions with OpenRAC's own keys (texture pack, Enhanced graphics, screenshot...), and the key that opens the menu sat on Gamepad. Players did not expect them there.\n\n**After:** a third sub tab, Hotkeys, holds the menu key and button and every port shortcut. Gamepad and Keyboard and mouse only edit game actions. Games without keyboard and mouse settings get Gamepad and Hotkeys. Help texts, docs and the launcher's Settings > Controls headings say Hotkeys.\n\n**How:** `draw_controls_tab` builds the sub tab list (Gamepad, Keyboard and mouse when shown, Hotkeys) and filters sections by tab. Saved keys stay the same (`shortcut_<id>`, `menu_bar_key`), so nothing needs migrating. Android's drawer is unchanged (these rows are desktop only).\n\n**Tested:** menu_catalog ctest, port conventions and layering checks, clang -fsyntax-only of the changed menu files (rac1 and rac2), `yarn verify`. Not tested: the menu i",
+      "mergedAt": "2026-11-30T15:42:32Z"
+     },
+     {
+      "number": 1058,
+      "title": "feat(launcher): short game names and plain setup texts",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** some launcher texts named a game by its id, like \"Set up rac2 from your disc\". Labels mixed \"Set up\", \"Set it up first\" and \"Disc set up\".\n\n**After:** texts use the game's short name (RAC, GC, UYA, DL, SM, SAC), like \"Setup GC from your disc\". Labels say \"Setup\", and nearby texts are shorter.\n\n**How:** each game.json has a new `short` field. The catalog reads it and sends it to the page (`GameView.short`); `shortName()` in labels.ts and `catalog::short_name()` in Rust read it, with the id as fallback. Mod errors say \"Not for this game.\" instead of naming a game id.\n\n**Tested:** cargo test (core), clippy, yarn verify, yarn test:android (Android and iOS preview). Not tested: the Tauri app itself (no GTK in the container) and a real disc setup on a device.",
+      "mergedAt": "2026-11-30T18:49:52Z"
+     },
+     {
+      "number": 1059,
+      "title": "fix(rac3): NTSC-U vid-comic crash and levels from the decomp C",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: rac3-ntsc had no call copies table, so vid-comics 3 and 5 ran level 3's particle code and crashed in func_L01_00470BA8 (a float read as a pointer). Every NTSC-U level function was translated from the disc's assembly.\n\nAfter: NTSC-U gets call_copies.tsv and data_copies.tsv from its own level programs, as each rac2 release does. NTSC-U levels are built from rac3-decomp's C: src/levels through the release view (map.tsv names, level data from config/us/levels/names.tsv) and NTSC-U's own src/us/levels. Functions with no usable C still come from the disc.\n\nHow: call_copies_rac3.py --version us / --data, release_carry_rac3.py writes the tables, release_rac3.py now covers the levels.\n\nTested: vid-comics 3 and 5 and all 34 story levels run on NTSC-U with the call copies table (PC, real disc). Levels-from-C: hostgen with OPENRAC_HOSTGEN_NO_DISC=1 passes, rac3 parity 0 problems, check_versions, hostgen unit tests (478) and conventions pass. Not yet played on a disc.",
+      "mergedAt": "2026-11-30T18:56:39Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 1047,
+      "title": "fix(audio): stop looping tones when a sound script reaches Stop",
+      "author": "llesieur99",
+      "untrustedBody": "The Arctic Leviathan's ice breath can leave another looping sound behind after every attack. Its finite sound script reaches an explicit `Stop` grain, but the player only marked the script done and kept waiting for the looping tones to finish.\n\nRelease this sound's voices on explicit `Stop`. Implicit script endings still let their samples finish naturally. Add a regression that plays a looping tone with a timed stop repeatedly and checks that no voices or audible samples remain.\n\n## Validation\n\n- New regression fails before the fix and passes afterward.\n- `audio_sound_player`, `audio_mixer`, and `snd_client`: 3/3 pass.\n- Native NTSC game build succeeds. Ten ice-breath attacks exercised in isolated gameplay; the maintainer confirmed by listening that the persistent loop is gone.\n- Rendering the actual effect separately reproduces the endless sound before the change and silence after its timed stop with the change.\n- Exact PAL gameplay has not been rerun locally. The correction is in the",
+      "mergedAt": "2026-11-30T07:20:17Z"
+     },
+     {
+      "number": 1048,
+      "title": "chore(release): dev build 2026-11-30",
+      "author": "github-actions[bot]",
+      "untrustedBody": "Develop at af794cd23: 32 changes since master.\n\n## New\n\n- feat: Movies in 4:3, the pre-rendered movies in the console's 4:3 frame (#1040)\n- feat(rac2): Cutscenes in 16:9, the console's own 16:9 cutscene framing (#1039)\n- feat: play shared maps straight from OpenRAC (#1018)\n- feat(launcher): texture packs as rows like mods, PCSX2 packs on Android, Textures switch (#1041)\n- feat: show how much OpenRAC checked each mod in the launcher (#1012)\n- feat(textures): draw keyboard and mouse key icons from one glyph atlas (#1034)\n- feat: freecam glides back to the game camera (#1033)\n- feat: Files place, shortcuts in Controls and Settings tabs (#1020)\n\n## Fixes\n\n- fix(editor-runtime): read JSON doubles without from_chars on libc++ (#1051)\n- fix(rac1): write an added planet's flight caption in the game's font (#1050)\n- fix: keep editor props and skins in a pack, and an added planet's own ship-list picture (#1049)\n- fix(launcher): allow safe save-root subfolders (#1026)\n- fix(audio): release loopin",
+      "mergedAt": "2026-11-30T12:56:21Z"
+     },
+     {
+      "number": 1049,
+      "title": "fix: keep editor props and skins in a pack, and an added planet's own ship-list picture",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: a map pack lost the editor's spinning props (animated.json, animated/) and moby skins, and an added planet showed another planet's picture on the ship's planet list.\n\nAfter: the pack keeps those files, and a pack's level_NN/textures/ship_picture.png (512x128, the list shows about the left 300 columns) is shown on the list for its row.\n\nHow: extractor/overrides.py lets animated/ and skins/ files through. A wrap on the ship list's picture loader (update_menu_stream_image, all four rac1 versions) loads the pack picture into the streamed buffer and registers it again.\n\nTested: test_overrides, ctest ship_destination, parity, release tables check for pal1/jp, NTSC build. In game on PAL: the added planet's row shows its picture and other rows keep the disc one. NTSC, PAL v1 and JP not run in game.",
+      "mergedAt": "2026-11-30T09:22:28Z"
+     },
+     {
+      "number": 1050,
+      "title": "fix(rac1): write an added planet's flight caption in the game's font",
+      "author": "nickyyOO",
+      "untrustedBody": "Without a flight_caption.png, the caption on the flight to an added planet is made from the planet's name with the game's large font, in the blue and size of the disc's captions, scaled down to fit. The font is copied from the level's data before the flight's lump is decompressed over it. A caption PNG from the map still wins.",
+      "mergedAt": "2026-11-30T10:55:51Z"
+     },
+     {
+      "number": 1051,
+      "title": "fix: read JSON doubles without from_chars on libc++",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the rac1 build with clang and `-stdlib=libc++` failed in `editor_runtime/json.hpp`. libc++ has no `from_chars` for `double`, so the call picked the deleted `bool` overload (`behaviours.cpp` and `cutscenes.cpp` did not compile).\n\n**After:** the build works on libc++ (Linux, Android NDK, macOS) and on libstdc++ and MSVC.\n\n**How:** `to_double` uses `from_chars` only when the library defines `__cpp_lib_to_chars`. Otherwise it reads the number with a stream in the \"C\" locale, the same path macOS already used. Results and errors stay the same. No other `from_chars` in `port/` reads a float.\n\n**Tested:** `editor_runtime_timeline` ctest with libc++ 18. `behaviours.cpp` and `cutscenes.cpp` compile with libc++ and libstdc++. A small parse check (decimals, exponents, out of range numbers) gives the same values on both. Not run: the full rac1 game build (no disc here) and libc++ 19 itself.",
+      "mergedAt": "2026-11-30T11:07:23Z"
+     },
+     {
+      "number": 1052,
+      "title": "fix(rac3): add the Nitro blast's full-screen flash to the picture",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** every Nitro Launcher blast (and other full-screen weapon flashes) hid the whole picture under flat grey (128,128,128) for two frames; the RYNOCIRATOR did it for about a second. The HUD vanished for 9 frames before each flash. On Vulkan, Veldin showed a full-screen magenta and black checkerboard for 7 frames.\n\n**After:** the flash is added to the frame as on the PS2 (+128 a channel, like the game's own 2D packets). The HUD stays. Vulkan draws the screen effects.\n\n**How:**\n- The levels' DrawFlatBox wrap reads the ALPHA_1 set just before it (effect state capture). A full-screen box after an add, subtract or darken blend becomes a whole-window fill with that blend.\n- 2D items take their target from context 1, not from the last packet's PRIM (the frame copy packet ends in context 2).\n- The screen effects shader is in the Vulkan shader package.\n- Scripted game checks live in `port/tools/game_checks/<game>/`; the rac3 menu walk moved there, next to the new `rac3/flashes.py`.\n\n**Te",
+      "mergedAt": "2026-11-30T14:23:59Z"
+     },
+     {
+      "number": 1053,
+      "title": "fix(textures): dump opaque pictures with opaque alpha",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\nThe rac1 legal screen picture (`ec53363c738feda6.png`, NTSC) dumped as a fully clear PNG. Its texels all have alpha 0; the game draws it opaque, so the alpha never shows in game.\n\n## After\nA picture drawn without blending is dumped with alpha 128 (opaque), so the text is visible. Hash and file name do not change.\n\n## How\n`texture_pack::Origin::opaque`; the 2D picture path sets it when the draw has no blend, and the dump writes a copy with alpha 128.\n\n## Tested\n- `texture_pack` test (new case for an opaque picture with alpha 0).\n- Checked on the NTSC disc: the still picture in the boot lump hashes to `ec53363c738feda6` and has alpha 0 in all 212992 texels.\n- Not run: a full game run with `OPENRAC_DUMP_TEXTURES`.",
+      "mergedAt": "2026-11-30T12:44:20Z"
+     },
+     {
+      "number": 1054,
+      "title": "fix(settings): drop Movies in 4:3, keep Cutscenes in 16:9",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** two options touched the 4:3 look of story scenes. Movies in 4:3 (Graphics) put bars beside the pre-rendered movies. Cutscenes in 16:9 (Game) removes the bars from Going Commando's in-game cutscenes. They pull in opposite directions.\n\n**After:** only Cutscenes in 16:9 is left. Movies always fill the picture, as they did by default.\n\n**How:** removes the movie_standard_aspect setting, its menu rows and its docs row. An old `movie_standard_aspect` line in a settings file is read and ignored, so no warning.\n\n**Tested:** headless build, ctest menu_catalog, settings, pause_options pass. Not run: the game itself and the full window build (no disc in the cloud container).",
+      "mergedAt": "2026-11-30T14:33:05Z"
+     },
+     {
+      "number": 1055,
+      "title": "fix(rac1): even out each glyph's fade in an added planet's flight caption",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** In the flight caption of an added planet, p, g, y, q and j were darker than the other letters.\n\n**After:** Every glyph in the caption has the same brightness.\n\n**How:** The large font fades from each glyph's own top, and p, g, y, q and j sit higher in their cells. The old code evened out whole texture rows, so those glyphs stayed dark. Now each glyph's cell is evened out on its own. A row's fade never drops below 0.8 of the row above, so soft tails keep their edge. Stock captions do not change.\n\n**Tested:** New check in `ship_destination_test` (glyphs with their own fade and descenders placed higher come out equally bright; it fails on the old code). Checked the NTSC-U disc font: after the change every stroke row of A-Z, a-z, 0-9 and punctuation is full brightness. Not tested: PAL, PAL v1 and Japanese fonts (same code path, no disc in the container), and a real flight on a device.",
+      "mergedAt": "2026-11-30T15:08:51Z"
+     },
+     {
+      "number": 1056,
+      "title": "fix(menu): keep menu tabs readable on narrow screens",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** on Android the drawer's section tabs (Graphics, Enhanced, Game, Controls, Files) had equal cells narrower than their labels, so the text touched or overlapped, worse with a bigger Menu size. On a narrow desktop window the bar's tabs ran under Quit game and Resume.\n\n**After:** every tab is always whole and readable, at any width or Menu size.\n\n**How:**\n- New `debug/tab_strip.cpp`: sizes each tab to its label. Equal cells when they fit, else the spare room is shared out. If even the least padding does not fit, the labels get smaller.\n- The drawer grows a little past 360 dp when the labels need it (at most 60% of the screen, or up to 340 dp on a narrow one).\n- Desktop bar: tabs stop before Quit game; the logo hides first when space is short.\n- Drawer header: the Paused badge fades out before Resume fades in, so they never overlap.\n- LB/RB, PgUp/PgDn and taps work as before.\n\n**Tested:** new `tab_strip` ctest. rac1 NTSC in the container (Xvfb, software GL), drawer and desktop m",
+      "mergedAt": "2026-11-30T15:42:32Z"
+     },
+     {
+      "number": 1057,
+      "title": "feat(menu): move port hotkeys to a Hotkeys tab in Controls",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the game menu's Controls tab had two sub tabs. Keyboard and mouse mixed game actions with OpenRAC's own keys (texture pack, Enhanced graphics, screenshot...), and the key that opens the menu sat on Gamepad. Players did not expect them there.\n\n**After:** a third sub tab, Hotkeys, holds the menu key and button and every port shortcut. Gamepad and Keyboard and mouse only edit game actions. Games without keyboard and mouse settings get Gamepad and Hotkeys. Help texts, docs and the launcher's Settings > Controls headings say Hotkeys.\n\n**How:** `draw_controls_tab` builds the sub tab list (Gamepad, Keyboard and mouse when shown, Hotkeys) and filters sections by tab. Saved keys stay the same (`shortcut_<id>`, `menu_bar_key`), so nothing needs migrating. Android's drawer is unchanged (these rows are desktop only).\n\n**Tested:** menu_catalog ctest, port conventions and layering checks, clang -fsyntax-only of the changed menu files (rac1 and rac2), `yarn verify`. Not tested: the menu i",
+      "mergedAt": "2026-11-30T15:42:32Z"
+     },
+     {
+      "number": 1058,
+      "title": "feat(launcher): short game names and plain setup texts",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** some launcher texts named a game by its id, like \"Set up rac2 from your disc\". Labels mixed \"Set up\", \"Set it up first\" and \"Disc set up\".\n\n**After:** texts use the game's short name (RAC, GC, UYA, DL, SM, SAC), like \"Setup GC from your disc\". Labels say \"Setup\", and nearby texts are shorter.\n\n**How:** each game.json has a new `short` field. The catalog reads it and sends it to the page (`GameView.short`); `shortName()` in labels.ts and `catalog::short_name()` in Rust read it, with the id as fallback. Mod errors say \"Not for this game.\" instead of naming a game id.\n\n**Tested:** cargo test (core), clippy, yarn verify, yarn test:android (Android and iOS preview). Not tested: the Tauri app itself (no GTK in the container) and a real disc setup on a device.",
+      "mergedAt": "2026-11-30T18:49:52Z"
+     },
+     {
+      "number": 1059,
+      "title": "fix(rac3): NTSC-U vid-comic crash and levels from the decomp C",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: rac3-ntsc had no call copies table, so vid-comics 3 and 5 ran level 3's particle code and crashed in func_L01_00470BA8 (a float read as a pointer). Every NTSC-U level function was translated from the disc's assembly.\n\nAfter: NTSC-U gets call_copies.tsv and data_copies.tsv from its own level programs, as each rac2 release does. NTSC-U levels are built from rac3-decomp's C: src/levels through the release view (map.tsv names, level data from config/us/levels/names.tsv) and NTSC-U's own src/us/levels. Functions with no usable C still come from the disc.\n\nHow: call_copies_rac3.py --version us / --data, release_carry_rac3.py writes the tables, release_rac3.py now covers the levels.\n\nTested: vid-comics 3 and 5 and all 34 story levels run on NTSC-U with the call copies table (PC, real disc). Levels-from-C: hostgen with OPENRAC_HOSTGEN_NO_DISC=1 passes, rac3 parity 0 problems, check_versions, hostgen unit tests (478) and conventions pass. Not yet played on a disc.",
+      "mergedAt": "2026-11-30T18:56:39Z"
+     },
+     {
+      "number": 1060,
+      "title": "feat(port): expose enhanced lighting controls",
+      "author": "pezzadev",
+      "untrustedBody": "## Changes\n\n- Add a saved linear RGB override for the main directional light and a session-only probe coverage toggle in Enhanced Developer Settings.\n- Use directional lighting and probe GI on Going Commando terrain with a verified bake. This avoids applying its original vertex lighting and dynamic point lights in enhanced mode.\n- Stabilize shading for nearly tangent mesh normals. This fixes the speckled lighting seen on the blue panel in Going Commando.\n\n## Verification\n\n- Strict changed-line conventions, port layering and PAL/NTSC host-hook parity.\n- Windows build with the packaged Vulkan shaders. Focused CTest run covered settings, foliage, probes, early lighting, sun shadows and Vulkan shaders, including synthetic Going Commando PAL and NTSC terrain cases.\n- Verified the blue panel in Going Commando NTSC-U with enhanced lighting, baked probes and sun shadows. PAL gameplay and local Linux, macOS, and Android runtime verification were unavailable. Desktop OpenGL and OpenGL ES tests s",
+      "mergedAt": "2026-12-01T00:24:26Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [
+    {
+     "tag": "sdk-v1.42.2",
+     "name": "Mod SDK 1.42.2",
+     "publishedAt": "2026-11-30T12:58:17Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "llesieur99",
+    "nickyyOO",
+    "pezzadev",
+    "SavedbyBlood9"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 481,
+      "title": "Planet Grelbin – Distant Enemies Exhibiting Bizarre, Repetitive Animations (WTF Am I Looking At?)",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 482,
+      "title": "Some visual bugs I observed",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 483,
+      "title": "Enemy Laser Sound Effect Continues Playing on Planet Grelbin",
+      "author": "kwfrrb562c-boop"
+     }
+    ],
+    "closed": [
+     {
+      "number": 477,
+      "title": "Unable to manually switch ship weapons during space combat",
+      "author": "kwfrrb562c-boop"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "40cac7f62a5f74086a98628c779051ade47b5228",
+       "title": "feat(levels): match func_L01_00348620; r2i notes on nine near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T07:06:42Z"
+      },
+      {
+       "sha": "9d1d1b266fd677d6e2505e87c42bcf7d94b0192a",
+       "title": "feat(levels): match func_L01_0040AAC8; w3c notes for nine near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T06:39:33Z"
+      },
+      {
+       "sha": "866a0fb597ed1ae338c526c53ca49f0a1fb8e0bc",
+       "title": "docs(nonmatching): r2h notes for ten near misses; three drafts closer",
+       "author": "Lynder063",
+       "date": "2026-11-30T06:04:43Z"
+      },
+      {
+       "sha": "eedb379adb874c5e74e81300d9707878013eff2f",
+       "title": "docs(nonmatching): r2g notes for ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T05:42:36Z"
+      },
+      {
+       "sha": "69593e73bd046f8858ef3f1972494573ef819d18",
+       "title": "docs(nonmatching): r2f notes for four late-argument near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T05:39:23Z"
+      },
+      {
+       "sha": "a633b879a6eb0c0d0012bb1ea267fa6d61cd1637",
+       "title": "docs(nonmatching): r2e notes for ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T05:18:27Z"
+      },
+      {
+       "sha": "47cbb164892656dd41df61e9a22859c74abe5da7",
+       "title": "docs(nonmatching): r2d notes for ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T05:12:46Z"
+      },
+      {
+       "sha": "bfbe96112248570c03c0eee0755e3f020f685abe",
+       "title": "docs(nonmatching): r2c notes for ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T05:00:58Z"
+      },
+      {
+       "sha": "2e0cfee587af9bddb5850734232dd1d93e48b531",
+       "title": "docs(nonmatching): r2b notes for ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T04:43:01Z"
+      },
+      {
+       "sha": "362fb0ee4c7e6a8a9f6c2db79b40255d31c91918",
+       "title": "docs(nonmatching): r2a notes for ten near misses; func_L39_006025F0 closer draft",
+       "author": "Lynder063",
+       "date": "2026-11-30T04:35:01Z"
+      },
+      {
+       "sha": "96a743698ed53d3f117fab5099a36da0232a3185",
+       "title": "docs(nonmatching): w7b notes and closer drafts for ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T04:17:54Z"
+      },
+      {
+       "sha": "209cbd3a248a9ec9c8cdcbc91e7873962d97b50b",
+       "title": "docs(nonmatching): w7c notes on nine near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T04:16:53Z"
+      },
+      {
+       "sha": "5ec48e7b0acac3d439c908d77ac4c5a2f82cb937",
+       "title": "docs(nonmatching): w7a notes on ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T03:52:10Z"
+      },
+      {
+       "sha": "affed41a224b2b03cc35f17543ff4a4fe4ecf90a",
+       "title": "docs(nonmatching): w6c notes on ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T03:45:48Z"
+      },
+      {
+       "sha": "026abc1f5cdff968d892ae9b445399407ecebbbf",
+       "title": "docs(nonmatching): w6b notes on ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T03:25:09Z"
+      },
+      {
+       "sha": "9cedc218247555f2a998ac3c3f0cf89e6742f476",
+       "title": "docs(nonmatching): w6a notes on ten near misses; func_L01_00380CE0 to 5 diff",
+       "author": "Lynder063",
+       "date": "2026-11-30T03:17:44Z"
+      },
+      {
+       "sha": "36cb2f9d37c0ec20a0723cc3c440461da6f16bff",
+       "title": "feat(levels): match func_L19_003AE5A8; w5c notes on nine near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T02:59:54Z"
+      },
+      {
+       "sha": "7d9ac64778138ed8b8722b90b537f7f667544292",
+       "title": "docs(nonmatching): w5b notes on ten near misses; func_L01_00314C90 to 11 diff",
+       "author": "Lynder063",
+       "date": "2026-11-30T02:39:43Z"
+      },
+      {
+       "sha": "7e25e774f5ae18857cbf9cb8d403c25877546b6c",
+       "title": "docs(nonmatching): w5a closer drafts and notes for ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T02:23:34Z"
+      },
+      {
+       "sha": "a8c8a1aed3086e3a37525e6c29bd3233dcc31910",
+       "title": "docs(nonmatching): w4c notes on ten near misses; func_L32_003B58D0 to 27 diff, func_L14_00362D30 to 101",
+       "author": "Lynder063",
+       "date": "2026-11-30T02:08:23Z"
+      },
+      {
+       "sha": "1767dd785048ffe35b75a162887bb6afa8ebfa72",
+       "title": "docs(nonmatching): w4b notes and closer drafts for ten near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T01:50:31Z"
+      },
+      {
+       "sha": "19917eedb982fcc68dbaf6853f29e32425648556",
+       "title": "docs(nonmatching): w4a notes on ten near misses; func_L39_006025F0 down to 1 instruction",
+       "author": "Lynder063",
+       "date": "2026-11-30T01:33:32Z"
+      },
+      {
+       "sha": "d063df9c5df5fe597fc54e316fc3a4a7d18663de",
+       "title": "feat(levels): match func_L39_005446C0; w2c notes on nine near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T01:25:06Z"
+      },
+      {
+       "sha": "2e84785d564bdbb3ee9a496e075e363e62f28f04",
+       "title": "docs(nonmatching): w3b notes on ten near misses; func_L39_0066ACA8 down to 14 diff",
+       "author": "Lynder063",
+       "date": "2026-11-30T01:05:32Z"
+      },
+      {
+       "sha": "19b73ffd66f3a77284ba33132c04658de8dc117f",
+       "title": "docs(nonmatching): wave 3a notes for ten near misses; func_L09_003C6388 down to 25 diff",
+       "author": "Lynder063",
+       "date": "2026-11-30T00:54:23Z"
+      },
+      {
+       "sha": "75421e3cf87f710c7e189ed5451422fa527d25e4",
+       "title": "docs(nonmatching): func_L23_003B9B88 down to 2 diff; w2a notes on nine more near misses",
+       "author": "Lynder063",
+       "date": "2026-11-30T00:32:45Z"
+      },
+      {
+       "sha": "8ea89f32d4476626a0e4dcac71bd5f25467190cc",
+       "title": "docs(nonmatching): wave 2b notes for ten near misses; func_L23_003BA670 and func_L23_003B9B88 down to 2 diff",
+       "author": "Lynder063",
+       "date": "2026-11-30T00:29:22Z"
+      },
+      {
+       "sha": "abb52a139b7766462e323a0987901bb68baccbf1",
+       "title": "chore(progress): carry wave 1 to NTSC-U; 16,400 PAL functions",
+       "author": "Lynder063",
+       "date": "2026-11-30T00:11:12Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 28,
+   "pullRequests": {
+    "merged": [],
+    "opened": [
+     {
+      "number": 170,
+      "title": "docs(names): add descriptive names for 7 level utility functions",
+      "author": "Brass-Ebort",
+      "untrustedBody": "## Functions\n\nDescriptive names added to `config/names.tsv` (and regenerated in `include/names.h`) from direct readings of already-matched C files (no C source or build files modified):\n\n- `func_L01_0041A518` -> `is_vidcomic_level` (`src/levels/shared/L01_0041A4C0.c`)\n- `func_L01_0041A678` -> `help_seen_table` (`src/levels/shared/L01_0041A4C0.c`)\n- `func_L01_0041A6E0` -> `help_reset` (`src/levels/shared/L01_0041A4C0.c`)\n- `func_L01_00448D88` -> `colour_swap_channels` (`src/levels/shared/L01_00448CC0.c`)\n- `func_L01_00448E10` -> `mat3_normalize_columns` (`src/levels/shared/L01_00448CC0.c`)\n- `func_L01_00448EC0` -> `vec_local_axis_offset` (`src/levels/shared/L01_00448CC0.c`)\n- `func_L01_00448F30` -> `vec_remove_axis_component` (`src/levels/shared/L01_00448CC0.c`)\n\n## Checks\n\n- [x] Non-match documentation/naming PR (`config/names.tsv` + regenerated `include/names.h` only)\n- [x] `python tools/names.py header` (`include/names.h: 1199 names`) and `python tools/names.py check` (`1778 rows, OK",
+      "mergedAt": "2026-12-02T13:24:15Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": [
+     {
+      "number": 67,
+      "title": "boot_elf: may Sony library C read or switch $gp through a header (include/gp.h)?",
+      "author": "llesieur99"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 7192044,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16399,
+      "total": 16592
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7196820,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16403,
+      "total": 16592
+     }
+    }
+   },
+   "contributors": [
+    "Brass-Ebort",
+    "Lynder063"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "79ae2a632928a0de62397f58c8185fdfefe1a283",
+       "title": "fix(index): one author's repo can no longer stop the hourly index (#410)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T22:48:37Z"
+      },
+      {
+       "sha": "f88b20eaf804721cf97975117f075ae5bbb256af",
+       "title": "fix(index): keep mods whose conflicts name an unlisted mod (#409)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T22:11:17Z"
+      },
+      {
+       "sha": "b966d93fdaa89eac9ef4192ec729b286e378b907",
+       "title": "Listings: an optional readmeFile for the mod page (#344)",
+       "author": "Promises",
+       "date": "2026-11-30T18:42:42Z"
+      },
+      {
+       "sha": "868bc74d3bf56caff35d5657bac7cb83b71735af",
+       "title": "List spiral-weapon-wheel (#343)",
+       "author": "Promises",
+       "date": "2026-11-30T17:39:54Z"
+      },
+      {
+       "sha": "8f7a2d6a445fce195da85d04570b548fbd96d522",
+       "title": "feat(index): List rac2-charge-boots (#375)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-30T17:36:07Z"
+      },
+      {
+       "sha": "487aa45a9f7bab03a35071ff36c87481c66996fd",
+       "title": "feat(index): List rac2-environment-bolts (#378)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-30T17:35:54Z"
+      },
+      {
+       "sha": "9cc8dacd235648d7f9265ad4b4aa8dac8c4033d7",
+       "title": "feat(index): List rac2-challenge-bolt-streak (#379)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-30T17:35:31Z"
+      },
+      {
+       "sha": "ade5d7bcdf187a906b7f69728e17362e111e152f",
+       "title": "feat(index): List rac2-ng-plus-minigames (#380)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-30T17:35:14Z"
+      },
+      {
+       "sha": "d5fed048292f84eab800ff7a4147f8425eacac44",
+       "title": "feat(index): List rac2-dead-aim (#397)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-30T17:35:01Z"
+      },
+      {
+       "sha": "a5ecaaa43780f06614892566285975a89b911f21",
+       "title": "feat(index): List expanded-quick-select (#400)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-30T17:34:44Z"
+      },
+      {
+       "sha": "837b3507dc66012f83b81b0190dc693a6fa72def",
+       "title": "feat(index): List bolt-multiplier (#403)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-30T17:34:30Z"
+      },
+      {
+       "sha": "42afce784a01c577a81c8cb4462d49445177980e",
+       "title": "feat(index): List ryno-ammo-drops (#404)",
+       "author": "openrac-bot[bot]",
+       "date": "2026-11-30T17:33:39Z"
+      },
+      {
+       "sha": "a02a31629818a4dcc9a3053d4572518cba622cbf",
+       "title": "docs(ng-plus-plus): short README, full rules in docs/ (#406)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T17:26:45Z"
+      },
+      {
+       "sha": "89cf0fcdb4d0b9f254ebea2d2b402d3d415a8f9f",
+       "title": "feat: trust labels, scan holds and weekly picks for the mod index (#398)",
+       "author": "nickyyOO",
+       "date": "2026-11-30T17:13:39Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 14,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 343,
+      "title": "List spiral-weapon-wheel",
+      "author": "Promises",
+      "untrustedBody": "Lists **Spiral Weapon Wheel** (`spiral-weapon-wheel`, https://github.com/Promises/openrac-spiral-weapon-wheel): Prey (2017)'s spiral favourites wheel for Ratchet & Clank, drawn as the game's own menu panels, on Going Commando's quick select pause.\n\n- **One spiral:** every weapon and gadget, with the player's quick select 1 to 8 first, in number order.\n- **Controls:** selection with the stick or the d-pad.\n- **Settings:** the spiral's motion (Continuous or Loop steps), counter-clockwise or clockwise, growing outward or inward, hold or toggle, and an optional slow-down.\n- **Icons from other mods:** other mods can give their items their own glyphs with a `spiral-wheel-icons/` folder holding an `icons.json` (README \"Add your own icons\", ICONS.md). They need no dependency on this mod.\n- **No game-derived art:** the panels are drawn by the mod's own code, and the glyphs are original drawings (GPL-2.0-or-later). An item without a glyph gets one made from the player's own disc data while the g",
+      "mergedAt": "2026-11-30T17:39:54Z"
+     },
+     {
+      "number": 344,
+      "title": "Listings: an optional readmeFile for the mod page",
+      "author": "Promises",
+      "untrustedBody": "## What\n\nAn optional listing field, `readmeFile`, that points the hub's mod page at a Markdown file other than `README.md`:\n\n```json\n{\n  \"id\": \"my-mod\",\n  \"repo\": \"https://github.com/you/my-mod\",\n  \"path\": \"\",\n  \"readmeFile\": \"HUB.md\"\n}\n```\n\nIt works in `index/<id>.json` and in an in-repo mod's `<folder>/listing.json`.\n\n## Why\n\nA mod's `README.md` is often written for people who build or change the mod: build steps, layout, hook points. The hub page is read by players. With `readmeFile`, an author can keep the code-oriented README in the repo and give the hub a page written for players.\n\n## How\n\n- `tools/build_index.py`: `readmeFile` is in `LISTING_KEYS`. `check_listing` takes the media's path rules (`check_src`: relative, no `..`, no `\\`, no `://`, at most 200 characters) and also requires a `.md` file. `build_mod` reads `join(path, readmeFile)` at the same ref as before (the newest release's tag, else `HEAD`). If that file is missing there, the build logs a warning (`<id>: no <file> ",
+      "mergedAt": "2026-11-30T18:42:43Z"
+     },
+     {
+      "number": 375,
+      "title": "List rac2-charge-boots",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #371, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #371",
+      "mergedAt": "2026-11-30T17:36:08Z"
+     },
+     {
+      "number": 378,
+      "title": "List rac2-environment-bolts",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #373, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #373",
+      "mergedAt": "2026-11-30T17:35:55Z"
+     },
+     {
+      "number": 379,
+      "title": "List rac2-challenge-bolt-streak",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #372, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #372",
+      "mergedAt": "2026-11-30T17:35:31Z"
+     },
+     {
+      "number": 380,
+      "title": "List rac2-ng-plus-minigames",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #374, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #374",
+      "mergedAt": "2026-11-30T17:35:15Z"
+     },
+     {
+      "number": 397,
+      "title": "List rac2-dead-aim",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #396, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #396",
+      "mergedAt": "2026-11-30T17:35:01Z"
+     },
+     {
+      "number": 398,
+      "title": "feat: trust labels, scan holds and weekly picks for the mod index",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: every mod looked the same; new versions of outside native mods waited for a person.\n\nAfter: each mod has a label (OpenRAC, Verified, Trusted author, Not checked) from trust/verified.json and trust/trusted.json (logins only; .github/CODEOWNERS asks a maintainer to review any change to them). Every new native version is scanned; what it can reach goes in the index, and anything dangerous holds the version and opens a `held` issue (`cleared` or `revoke` by a maintainer). Built by CI is checked every hour. Weekly picks, details-<id>.json, community.json and index/policy.json switches.\n\nHow: tools/trust.py, build_index.py gate(), submit_bot.py held issues; the Update form is gone.\n\nTested: 167 tests pass (tools/tests).",
+      "mergedAt": "2026-11-30T17:13:40Z"
+     },
+     {
+      "number": 400,
+      "title": "List expanded-quick-select",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #399, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #399",
+      "mergedAt": "2026-11-30T17:34:44Z"
+     },
+     {
+      "number": 403,
+      "title": "List bolt-multiplier",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #401, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #401",
+      "mergedAt": "2026-11-30T17:34:30Z"
+     },
+     {
+      "number": 404,
+      "title": "List ryno-ammo-drops",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #402, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #402",
+      "mergedAt": "2026-11-30T17:33:40Z"
+     },
+     {
+      "number": 406,
+      "title": "docs(ng-plus-plus): short README, full rules in docs/",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the README was 105 KB. The index keeps 64 KB, so the mod page stopped mid-sentence. A bare \\<code\\> also turned the rest of the page into code.\n\nAfter: the README is a short player guide (about 4 KB). Full rules move to docs/details.md and version notes to docs/CHANGELOG.md.\n\nTested: rendered on a local build of openrac.dev. No code changed.",
+      "mergedAt": "2026-11-30T17:26:46Z"
+     },
+     {
+      "number": 409,
+      "title": "fix(index): keep mods whose conflicts name an unlisted mod",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** a version whose `conflicts` named a mod not in the index was skipped. If every version did that, the mod was left out with only a warning. rac2-dead-aim (conflicts with `shoulder-camera`) and spiral-weapon-wheel 1.5.0 (`gc-weapon-wheel`, `pause-weapon-wheel`) were merged but never listed.\n\n**After:** only that conflict line is dropped, with a warning. A missing `requires` still skips the version.\nFixes https://github.com/OpenRAC/openrac-mods/pull/407#issuecomment-7293564516\n\n**How:** `check_dependencies` strips unknown conflicts before it checks requires.\n\n**Tested:** `python3 -m unittest discover -s tools/tests` (178 pass, one new test). Not run: a real index build (needs the Actions token).",
+      "mergedAt": "2026-11-30T22:11:18Z"
+     },
+     {
+      "number": 410,
+      "title": "fix(index): one author's repo can no longer stop the hourly index",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** a change in one external mod's own repo could fail the whole hourly build, so no mod updated: a broken or non-object `openrac-mod.json` at the default branch (a crash for `[]` or `null`), a version that requires itself, or a cycle between two mods. A native mod whose newest release turned into a data mod broke the index shape. An archive over 256 MB was never scanned, so the mod waited \"not scanned yet\" forever. Kept records (gone repo) got their videos and screenshots added twice. #409 dropped conflicts that name an unlisted mod.\n\n**After:**\n- Conflicts with an unlisted mod stay in the index. A player may still have a delisted copy, and the launcher only compares conflicts with mods that are on. The validator checks the id shape only (approach from #407).\n- A broken default-branch manifest keeps the mod's last listing, with a warning. It still fails `--check`.\n- A release manifest that is not an object skips that version.\n- A dependency cycle drops the versions that close ",
+      "mergedAt": "2026-11-30T22:48:38Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 406,
+      "title": "docs(ng-plus-plus): short README, full rules in docs/",
+      "author": "nickyyOO",
+      "untrustedBody": "Before: the README was 105 KB. The index keeps 64 KB, so the mod page stopped mid-sentence. A bare \\<code\\> also turned the rest of the page into code.\n\nAfter: the README is a short player guide (about 4 KB). Full rules move to docs/details.md and version notes to docs/CHANGELOG.md.\n\nTested: rendered on a local build of openrac.dev. No code changed.",
+      "mergedAt": "2026-11-30T17:26:46Z"
+     },
+     {
+      "number": 407,
+      "title": "Index: keep versions whose conflicts name an unlisted mod",
+      "author": "Promises",
+      "untrustedBody": "## Problem\n\nThe dependency prune in `tools/build_index.py` drops a version when any `requires` **or `conflicts`** entry names a mod that is not in the index. From the 2026-11-30 17:45Z build:\n\n```\nwarning: spiral-weapon-wheel: skipped 1.5.0: it names gc-weapon-wheel, pause-weapon-wheel, not in the index\nwarning: spiral-weapon-wheel: no usable version left; not listed\nwarning: weapon-wheel-pause: skipped 2.0.0: it names pause-weapon-wheel, not in the index\n```\n\nA `requires` on an unlisted mod can't install, so dropping that version is right. A `conflicts` on an unlisted mod is harmless and still useful: pause-weapon-wheel was delisted, but players may still have it installed. (The same rule earlier skipped rac1-enhanced-movement versions that named rac1-better-movement.)\n\n## Change\n\n- `check_dependencies` prunes on `requires` only. Versions whose conflicts name unlisted mods are kept as they are.\n- `validate_index` checks that each conflict id is a well-formed id, not that it is listed."
+     },
+     {
+      "number": 409,
+      "title": "fix(index): keep mods whose conflicts name an unlisted mod",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** a version whose `conflicts` named a mod not in the index was skipped. If every version did that, the mod was left out with only a warning. rac2-dead-aim (conflicts with `shoulder-camera`) and spiral-weapon-wheel 1.5.0 (`gc-weapon-wheel`, `pause-weapon-wheel`) were merged but never listed.\n\n**After:** only that conflict line is dropped, with a warning. A missing `requires` still skips the version.\nFixes https://github.com/OpenRAC/openrac-mods/pull/407#issuecomment-7293564516\n\n**How:** `check_dependencies` strips unknown conflicts before it checks requires.\n\n**Tested:** `python3 -m unittest discover -s tools/tests` (178 pass, one new test). Not run: a real index build (needs the Actions token).",
+      "mergedAt": "2026-11-30T22:11:18Z"
+     },
+     {
+      "number": 410,
+      "title": "fix(index): one author's repo can no longer stop the hourly index",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** a change in one external mod's own repo could fail the whole hourly build, so no mod updated: a broken or non-object `openrac-mod.json` at the default branch (a crash for `[]` or `null`), a version that requires itself, or a cycle between two mods. A native mod whose newest release turned into a data mod broke the index shape. An archive over 256 MB was never scanned, so the mod waited \"not scanned yet\" forever. Kept records (gone repo) got their videos and screenshots added twice. #409 dropped conflicts that name an unlisted mod.\n\n**After:**\n- Conflicts with an unlisted mod stay in the index. A player may still have a delisted copy, and the launcher only compares conflicts with mods that are on. The validator checks the id shape only (approach from #407).\n- A broken default-branch manifest keeps the mod's last listing, with a warning. It still fails `--check`.\n- A release manifest that is not an object skips that version.\n- A dependency cycle drops the versions that close ",
+      "mergedAt": "2026-11-30T22:48:38Z"
+     },
+     {
+      "number": 412,
+      "title": "List early-bolt-multiplier",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #411, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #411",
+      "mergedAt": "2026-12-03T09:32:14Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 411,
+      "title": "Submit: Early Bolt Multiplier",
+      "author": "glawks"
+     }
+    ],
+    "closed": [
+     {
+      "number": 360,
+      "title": "Review rac2-seeker-fix 0.2.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 361,
+      "title": "Review rac2-showroom-star-explorer 0.5.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 362,
+      "title": "Review boldan-nanotech 1.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 363,
+      "title": "Review rac2-megaturret-fix 0.2.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 364,
+      "title": "Review rac2-platinum-weapons 0.8.2",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 371,
+      "title": "Submit: Charge Boots",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 372,
+      "title": "Submit: Challenge Bolt Streak",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 373,
+      "title": "Submit: Challenge Environment Bolts",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 374,
+      "title": "Submit: Challenge Minigame Skip",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 381,
+      "title": "Review accessibility-pack 0.2.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 388,
+      "title": "Review rac1-hd-achievements 0.5.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 389,
+      "title": "Review rac2-auto-gadgets 0.1.5",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 390,
+      "title": "Review rac2-contextual-wrench 0.1.2",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 391,
+      "title": "Review rac2-hd-achievements 0.1.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 395,
+      "title": "Review weapon-wheel-pause 2.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 396,
+      "title": "Submit: Dead Aim",
+      "author": "gytdoo"
+     },
+     {
+      "number": 399,
+      "title": "Submit: Expanded Quick Select",
+      "author": "glawks"
+     },
+     {
+      "number": 401,
+      "title": "Submit: Bolt Multiplier",
+      "author": "glawks"
+     },
+     {
+      "number": 402,
+      "title": "Submit: RYNO Ammo Drops",
+      "author": "glawks"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "nickyyOO",
+    "Promises"
+   ]
+  }
+ ]
+}

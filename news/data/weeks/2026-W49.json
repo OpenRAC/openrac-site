@@ -1,0 +1,2443 @@
+{
+ "format": 1,
+ "week": "2026-W49",
+ "start": "2026-11-30",
+ "end": "2026-12-06",
+ "days": [
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05",
+  "2026-12-06"
+ ],
+ "totals": {
+  "commits": 200,
+  "pullRequestsMerged": 164,
+  "pullRequestsOpened": 164,
+  "contributors": 22
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "commitCount": 62,
+   "activeDays": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 1026,
+      "title": "fix(launcher): allow safe save-root subfolders",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-30T07:20:17Z"
+     },
+     {
+      "number": 1027,
+      "title": "fix(rac2): preserve PAL language through startup and Quit Game",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T09:56:24Z"
+     },
+     {
+      "number": 1047,
+      "title": "fix(audio): stop looping tones when a sound script reaches Stop",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-30T07:20:17Z"
+     },
+     {
+      "number": 1048,
+      "title": "chore(release): dev build 2026-11-30",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-30T12:56:21Z"
+     },
+     {
+      "number": 1049,
+      "title": "fix: keep editor props and skins in a pack, and an added planet's own ship-list picture",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T09:22:28Z"
+     },
+     {
+      "number": 1050,
+      "title": "fix(rac1): write an added planet's flight caption in the game's font",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T10:55:51Z"
+     },
+     {
+      "number": 1051,
+      "title": "fix: read JSON doubles without from_chars on libc++",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T11:07:23Z"
+     },
+     {
+      "number": 1052,
+      "title": "fix(rac3): add the Nitro blast's full-screen flash to the picture",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T14:23:59Z"
+     },
+     {
+      "number": 1053,
+      "title": "fix(textures): dump opaque pictures with opaque alpha",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T12:44:20Z"
+     },
+     {
+      "number": 1054,
+      "title": "fix(settings): drop Movies in 4:3, keep Cutscenes in 16:9",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T14:33:05Z"
+     },
+     {
+      "number": 1055,
+      "title": "fix(rac1): even out each glyph's fade in an added planet's flight caption",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T15:08:51Z"
+     },
+     {
+      "number": 1056,
+      "title": "fix(menu): keep menu tabs readable on narrow screens",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T15:42:32Z"
+     },
+     {
+      "number": 1057,
+      "title": "feat(menu): move port hotkeys to a Hotkeys tab in Controls",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T15:42:32Z"
+     },
+     {
+      "number": 1058,
+      "title": "feat(launcher): short game names and plain setup texts",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T18:49:52Z"
+     },
+     {
+      "number": 1059,
+      "title": "fix(rac3): NTSC-U vid-comic crash and levels from the decomp C",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T18:56:39Z"
+     },
+     {
+      "number": 1060,
+      "title": "feat(port): expose enhanced lighting controls",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-01T00:24:26Z"
+     },
+     {
+      "number": 1061,
+      "title": "feat(port): improve dense GI coverage and tune Oozla lighting",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-01T07:52:43Z"
+     },
+     {
+      "number": 1062,
+      "title": "fix(tools): check for Python 3.10+ in openrac.py and extractor.py",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-02T08:39:45Z"
+     },
+     {
+      "number": 1064,
+      "title": "fix(rac3): install the mods' play table before the mods load",
+      "author": "TheBoso",
+      "mergedAt": "2026-12-02T09:40:46Z"
+     },
+     {
+      "number": 1065,
+      "title": "feat(rac2): improve enhanced lighting in space arenas",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-01T23:39:54Z"
+     },
+     {
+      "number": 1066,
+      "title": "fix: build mod_loader_test with Clang on Windows",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-02T09:53:28Z"
+     },
+     {
+      "number": 1067,
+      "title": "fix(tools): fall back to clang-format --lines when git-clang-format is missing",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-03T09:16:22Z"
+     },
+     {
+      "number": 1068,
+      "title": "feat(port): improve enhanced lighting for Going Commando",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-04T01:49:29Z"
+     },
+     {
+      "number": 1069,
+      "title": "feat(port): log startup display mode",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-04T04:11:12Z"
+     },
+     {
+      "number": 1070,
+      "title": "fix: Android drawer, texture pack speed, travel slides and launcher fixes",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T18:34:31Z"
+     },
+     {
+      "number": 1071,
+      "title": "fix: draw blur, text and embedded pictures in texture pack SVGs",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T19:10:46Z"
+     },
+     {
+      "number": 1072,
+      "title": "fix(rac2-ntsc2): hook the levels' copy of the vendor list draw",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T19:47:19Z"
+     },
+     {
+      "number": 1073,
+      "title": "feat(launcher): redesign the game page band and saves area",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T20:06:16Z"
+     },
+     {
+      "number": 1075,
+      "title": "fix(tools): validate ISO 9660 directory record and name bounds",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-05T15:04:27Z"
+     },
+     {
+      "number": 1076,
+      "title": "docs: comments describe the behaviour, not the bug",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-05T11:09:38Z"
+     },
+     {
+      "number": 1077,
+      "title": "fix(rac2): wear the loaded armour in the flights",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T11:58:46Z"
+     },
+     {
+      "number": 1078,
+      "title": "fix(port): back up the card before the game clears a player's save",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T12:15:41Z"
+     },
+     {
+      "number": 1079,
+      "title": "fix: rac2 and rac1 bug batch (wide HUD, Barlow race, shield, audio, Android, AA default)",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T12:30:02Z"
+     },
+     {
+      "number": 1080,
+      "title": "fix(launcher): sharp game list discs after a tab slide",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T12:30:02Z"
+     },
+     {
+      "number": 1081,
+      "title": "chore(release): dev build 2026-12-05",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-12-05T19:11:21Z"
+     },
+     {
+      "number": 1082,
+      "title": "fix(port): keep the thorvg patch LF so it applies on Windows",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T13:40:10Z"
+     },
+     {
+      "number": 1083,
+      "title": "fix(port): keep the glslang patch LF so it applies on Windows",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T14:10:51Z"
+     },
+     {
+      "number": 1084,
+      "title": "ci: raise installer job timeout to 3 hours",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T17:25:08Z"
+     },
+     {
+      "number": 1085,
+      "title": "feat(regress): check the renderer against a PS2 model of the game's display list",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T20:21:20Z"
+     },
+     {
+      "number": 1086,
+      "title": "ci: hand every queue's caches on to develop, on every system",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T19:39:20Z"
+     },
+     {
+      "number": 1087,
+      "title": "fix(rac2): Cutscenes in 16:9 no longer squashes the game after a cutscene",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T20:21:20Z"
+     },
+     {
+      "number": 1088,
+      "title": "fix(kbm): list the turret hook points in the keyboard-mouse manifest",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T20:30:24Z"
+     },
+     {
+      "number": 1089,
+      "title": "fix(menu): keep the picked tab in view and repeat LB/RB when held",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T20:33:34Z"
+     },
+     {
+      "number": 1090,
+      "title": "fix(renderer): match the GS on effect strips and liquids",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T06:56:53Z"
+     },
+     {
+      "number": 1091,
+      "title": "fix(textures): free level textures and keep PCSX2 pictures once",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T22:07:41Z"
+     },
+     {
+      "number": 1092,
+      "title": "fix(rac1): draw the timed sprite glow out to a wide window's sides",
+      "author": "Promises",
+      "mergedAt": "2026-12-06T06:56:53Z"
+     },
+     {
+      "number": 1094,
+      "title": "perf(textures): keep PCSX2 pack DDS pictures in BC blocks on the GPU",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T01:00:11Z"
+     },
+     {
+      "number": 1095,
+      "title": "fix(hostgen): take a level twin's copy in level code",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T01:14:57Z"
+     },
+     {
+      "number": 1096,
+      "title": "chore(release): dev build 2026-12-06",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-12-06T08:53:03Z"
+     },
+     {
+      "number": 1097,
+      "title": "feat(textures): show the key plates in the dumped key atlas",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T09:56:24Z"
+     },
+     {
+      "number": 1098,
+      "title": "fix(rac2): Cutscenes in 16:9 no longer changes the gameplay view",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T10:25:06Z"
+     },
+     {
+      "number": 1099,
+      "title": "perf(textures): draw PCSX2 pack blocks for uploads and 2D images too",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T10:25:06Z"
+     },
+     {
+      "number": 1100,
+      "title": "fix(menu): let LB/RB scroll the section row after a finger drag",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T10:29:14Z"
+     },
+     {
+      "number": 1101,
+      "title": "docs: the conventions page says what the tree holds today",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-06T14:04:39Z"
+     },
+     {
+      "number": 1109,
+      "title": "chore(release): dev build 2026-12-06",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-12-06T12:44:34Z"
+     },
+     {
+      "number": 1111,
+      "title": "fix(renderer): skip the depth test of HUD draws nearer than the world",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T20:01:54Z"
+     },
+     {
+      "number": 1112,
+      "title": "feat(port): draw key icons in the game font's style",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T20:05:28Z"
+     },
+     {
+      "number": 1113,
+      "title": "chore(launcher): 1.2.0",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-06T14:49:05Z"
+     },
+     {
+      "number": 1114,
+      "title": "perf: fewer PCSX2 pack decodes, reloads and re-uploads on phones",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T20:23:41Z"
+     },
+     {
+      "number": 1115,
+      "title": "chore(release): dev build 2026-12-06",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-12-06T17:44:26Z"
+     },
+     {
+      "number": 1118,
+      "title": "feat(launcher): install shared maps from the mod index",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T22:04:08Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 1047,
+      "title": "fix(audio): stop looping tones when a sound script reaches Stop",
+      "author": "llesieur99",
+      "mergedAt": "2026-11-30T07:20:17Z"
+     },
+     {
+      "number": 1048,
+      "title": "chore(release): dev build 2026-11-30",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-11-30T12:56:21Z"
+     },
+     {
+      "number": 1049,
+      "title": "fix: keep editor props and skins in a pack, and an added planet's own ship-list picture",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T09:22:28Z"
+     },
+     {
+      "number": 1050,
+      "title": "fix(rac1): write an added planet's flight caption in the game's font",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T10:55:51Z"
+     },
+     {
+      "number": 1051,
+      "title": "fix: read JSON doubles without from_chars on libc++",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T11:07:23Z"
+     },
+     {
+      "number": 1052,
+      "title": "fix(rac3): add the Nitro blast's full-screen flash to the picture",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T14:23:59Z"
+     },
+     {
+      "number": 1053,
+      "title": "fix(textures): dump opaque pictures with opaque alpha",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T12:44:20Z"
+     },
+     {
+      "number": 1054,
+      "title": "fix(settings): drop Movies in 4:3, keep Cutscenes in 16:9",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T14:33:05Z"
+     },
+     {
+      "number": 1055,
+      "title": "fix(rac1): even out each glyph's fade in an added planet's flight caption",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T15:08:51Z"
+     },
+     {
+      "number": 1056,
+      "title": "fix(menu): keep menu tabs readable on narrow screens",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T15:42:32Z"
+     },
+     {
+      "number": 1057,
+      "title": "feat(menu): move port hotkeys to a Hotkeys tab in Controls",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T15:42:32Z"
+     },
+     {
+      "number": 1058,
+      "title": "feat(launcher): short game names and plain setup texts",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T18:49:52Z"
+     },
+     {
+      "number": 1059,
+      "title": "fix(rac3): NTSC-U vid-comic crash and levels from the decomp C",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T18:56:39Z"
+     },
+     {
+      "number": 1060,
+      "title": "feat(port): expose enhanced lighting controls",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-01T00:24:26Z"
+     },
+     {
+      "number": 1061,
+      "title": "feat(port): improve dense GI coverage and tune Oozla lighting",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-01T07:52:43Z"
+     },
+     {
+      "number": 1062,
+      "title": "fix(tools): check for Python 3.10+ in openrac.py and extractor.py",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-02T08:39:45Z"
+     },
+     {
+      "number": 1064,
+      "title": "fix(rac3): install the mods' play table before the mods load",
+      "author": "TheBoso",
+      "mergedAt": "2026-12-02T09:40:46Z"
+     },
+     {
+      "number": 1065,
+      "title": "feat(rac2): improve enhanced lighting in space arenas",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-01T23:39:54Z"
+     },
+     {
+      "number": 1066,
+      "title": "fix: build mod_loader_test with Clang on Windows",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-02T09:53:28Z"
+     },
+     {
+      "number": 1067,
+      "title": "fix(tools): fall back to clang-format --lines when git-clang-format is missing",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-03T09:16:22Z"
+     },
+     {
+      "number": 1068,
+      "title": "feat(port): improve enhanced lighting for Going Commando",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-04T01:49:29Z"
+     },
+     {
+      "number": 1069,
+      "title": "feat(port): log startup display mode",
+      "author": "pezzadev",
+      "mergedAt": "2026-12-04T04:11:12Z"
+     },
+     {
+      "number": 1070,
+      "title": "fix: Android drawer, texture pack speed, travel slides and launcher fixes",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T18:34:31Z"
+     },
+     {
+      "number": 1071,
+      "title": "fix: draw blur, text and embedded pictures in texture pack SVGs",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T19:10:46Z"
+     },
+     {
+      "number": 1072,
+      "title": "fix(rac2-ntsc2): hook the levels' copy of the vendor list draw",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T19:47:19Z"
+     },
+     {
+      "number": 1073,
+      "title": "feat(launcher): redesign the game page band and saves area",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T20:06:16Z"
+     },
+     {
+      "number": 1074,
+      "title": "feat(launcher): let players switch a game's region",
+      "author": "nickyyOO"
+     },
+     {
+      "number": 1075,
+      "title": "fix(tools): validate ISO 9660 directory record and name bounds",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-05T15:04:27Z"
+     },
+     {
+      "number": 1076,
+      "title": "docs: comments describe the behaviour, not the bug",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-05T11:09:38Z"
+     },
+     {
+      "number": 1077,
+      "title": "fix(rac2): wear the loaded armour in the flights",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T11:58:46Z"
+     },
+     {
+      "number": 1078,
+      "title": "fix(port): back up the card before the game clears a player's save",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T12:15:41Z"
+     },
+     {
+      "number": 1079,
+      "title": "fix: rac2 and rac1 bug batch (wide HUD, Barlow race, shield, audio, Android, AA default)",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T12:30:02Z"
+     },
+     {
+      "number": 1080,
+      "title": "fix(launcher): sharp game list discs after a tab slide",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T12:30:02Z"
+     },
+     {
+      "number": 1081,
+      "title": "chore(release): dev build 2026-12-05",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-12-05T19:11:21Z"
+     },
+     {
+      "number": 1082,
+      "title": "fix(port): keep the thorvg patch LF so it applies on Windows",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T13:40:10Z"
+     },
+     {
+      "number": 1083,
+      "title": "fix(port): keep the glslang patch LF so it applies on Windows",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T14:10:51Z"
+     },
+     {
+      "number": 1084,
+      "title": "ci: raise installer job timeout to 3 hours",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T17:25:08Z"
+     },
+     {
+      "number": 1085,
+      "title": "feat(regress): check the renderer against a PS2 model of the game's display list",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T20:21:20Z"
+     },
+     {
+      "number": 1086,
+      "title": "ci: hand every queue's caches on to develop, on every system",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T19:39:20Z"
+     },
+     {
+      "number": 1087,
+      "title": "fix(rac2): Cutscenes in 16:9 no longer squashes the game after a cutscene",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T20:21:20Z"
+     },
+     {
+      "number": 1088,
+      "title": "fix(kbm): list the turret hook points in the keyboard-mouse manifest",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T20:30:24Z"
+     },
+     {
+      "number": 1089,
+      "title": "fix(menu): keep the picked tab in view and repeat LB/RB when held",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T20:33:34Z"
+     },
+     {
+      "number": 1090,
+      "title": "fix(renderer): match the GS on effect strips and liquids",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T06:56:53Z"
+     },
+     {
+      "number": 1091,
+      "title": "fix(textures): free level textures and keep PCSX2 pictures once",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-05T22:07:41Z"
+     },
+     {
+      "number": 1092,
+      "title": "fix(rac1): draw the timed sprite glow out to a wide window's sides",
+      "author": "Promises",
+      "mergedAt": "2026-12-06T06:56:53Z"
+     },
+     {
+      "number": 1093,
+      "title": "fix(rac3): NTSC-U builds from the disc again, and its levels call the right functions",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1094,
+      "title": "perf(textures): keep PCSX2 pack DDS pictures in BC blocks on the GPU",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T01:00:11Z"
+     },
+     {
+      "number": 1095,
+      "title": "fix(hostgen): take a level twin's copy in level code",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T01:14:57Z"
+     },
+     {
+      "number": 1096,
+      "title": "chore(release): dev build 2026-12-06",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-12-06T08:53:03Z"
+     },
+     {
+      "number": 1097,
+      "title": "feat(textures): show the key plates in the dumped key atlas",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T09:56:24Z"
+     },
+     {
+      "number": 1098,
+      "title": "fix(rac2): Cutscenes in 16:9 no longer changes the gameplay view",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T10:25:06Z"
+     },
+     {
+      "number": 1099,
+      "title": "perf(textures): draw PCSX2 pack blocks for uploads and 2D images too",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T10:25:06Z"
+     },
+     {
+      "number": 1100,
+      "title": "fix(menu): let LB/RB scroll the section row after a finger drag",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T10:29:14Z"
+     },
+     {
+      "number": 1101,
+      "title": "docs: the conventions page says what the tree holds today",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-06T14:04:39Z"
+     },
+     {
+      "number": 1102,
+      "title": "fix(launcher): raise rac2 crystal and moonstone limits",
+      "author": "nickyyOO"
+     },
+     {
+      "number": 1103,
+      "title": "fix(tools): .clang-tidy checks what the conventions page asks",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1104,
+      "title": "fix(tools): sort the system headers with a directory as system headers",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1105,
+      "title": "fix(tools): cpp_style covers .mm and the port's own C, and the blank lines of 5.4",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1106,
+      "title": "feat(tools): check_conventions counts more of the page's rules",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1107,
+      "title": "feat(build): asan-ubsan, tsan and coverage presets",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1108,
+      "title": "feat(tools): a new copy of code fails a pull request",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1109,
+      "title": "chore(release): dev build 2026-12-06",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-12-06T12:44:34Z"
+     },
+     {
+      "number": 1110,
+      "title": "feat(build): build the Windows port from Linux with xwin",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1111,
+      "title": "fix(renderer): skip the depth test of HUD draws nearer than the world",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T20:01:54Z"
+     },
+     {
+      "number": 1112,
+      "title": "feat(port): draw key icons in the game font's style",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T20:05:28Z"
+     },
+     {
+      "number": 1113,
+      "title": "chore(launcher): 1.2.0",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-06T14:49:05Z"
+     },
+     {
+      "number": 1114,
+      "title": "perf: fewer PCSX2 pack decodes, reloads and re-uploads on phones",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T20:23:41Z"
+     },
+     {
+      "number": 1115,
+      "title": "chore(release): dev build 2026-12-06",
+      "author": "github-actions[bot]",
+      "mergedAt": "2026-12-06T17:44:26Z"
+     },
+     {
+      "number": 1116,
+      "title": "feat(tools): regression runs for rac1-pal1 and rac1-jp",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1117,
+      "title": "fix(rac1): load every PAL v1.00 level",
+      "author": "Lynder063"
+     },
+     {
+      "number": 1118,
+      "title": "feat(launcher): install shared maps from the mod index",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T22:04:08Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [
+    {
+     "tag": "sdk-v1.42.2",
+     "name": "Mod SDK 1.42.2",
+     "publishedAt": "2026-11-30T12:58:17Z"
+    },
+    {
+     "tag": "sdk-v1.42.3",
+     "name": "Mod SDK 1.42.3",
+     "publishedAt": "2026-12-05T19:12:56Z"
+    },
+    {
+     "tag": "launcher-v1.2.0",
+     "name": "v1.2.0",
+     "publishedAt": "2026-12-06T19:35:11Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "Brass-Ebort",
+    "llesieur99",
+    "Lynder063",
+    "nickyyOO",
+    "pezzadev",
+    "Promises",
+    "SavedbyBlood9",
+    "TheBoso"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "commitCount": 1,
+   "activeDays": [
+    "2026-12-05"
+   ],
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 250,
+      "title": "docs: refactor and rework guide",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-05T11:06:05Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 250,
+      "title": "docs: refactor and rework guide",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-05T11:06:05Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 3713584,
+      "total": 3713584
+     },
+     "functions": {
+      "done": 5118,
+      "total": 5118
+     },
+     "data": {
+      "done": 699072,
+      "total": 699072
+     }
+    },
+    "after": {
+     "code": {
+      "done": 3713584,
+      "total": 3713584
+     },
+     "functions": {
+      "done": 5118,
+      "total": 5118
+     },
+     "data": {
+      "done": 699072,
+      "total": 699072
+     }
+    }
+   },
+   "contributors": [
+    "Lynder063"
+   ]
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "commitCount": 0,
+   "activeDays": [],
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 481,
+      "title": "Planet Grelbin – Distant Enemies Exhibiting Bizarre, Repetitive Animations (WTF Am I Looking At?)",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 482,
+      "title": "Some visual bugs I observed",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 483,
+      "title": "Enemy Laser Sound Effect Continues Playing on Planet Grelbin",
+      "author": "kwfrrb562c-boop"
+     },
+     {
+      "number": 484,
+      "title": "FR: more accurate ps2 look  -- (may apply to all ports)",
+      "author": "gilgulgamesh"
+     }
+    ],
+    "closed": [
+     {
+      "number": 477,
+      "title": "Unable to manually switch ship weapons during space combat",
+      "author": "kwfrrb562c-boop"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "commitCount": 89,
+   "activeDays": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 170,
+      "title": "docs(names): add descriptive names for 7 level utility functions",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-02T13:24:15Z"
+     },
+     {
+      "number": 171,
+      "title": "Carry 194 regional C functions to NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T10:47:28Z"
+     },
+     {
+      "number": 172,
+      "title": "Carry 119 more NTSC-U level functions",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T11:46:04Z"
+     },
+     {
+      "number": 173,
+      "title": "Complete 22 NTSC-U level function matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T17:26:34Z"
+     },
+     {
+      "number": 174,
+      "title": "Carry nine more NTSC-U level function matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T18:08:07Z"
+     },
+     {
+      "number": 175,
+      "title": "Carry ten NTSC-U regional level function matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T19:05:52Z"
+     },
+     {
+      "number": 176,
+      "title": "Carry twenty NTSC-U level timing matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T21:07:56Z"
+     },
+     {
+      "number": 177,
+      "title": "Carry six additional NTSC-U level matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T00:01:56Z"
+     },
+     {
+      "number": 178,
+      "title": "docs: record native GCC match for the boot timer",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:28:42Z"
+     },
+     {
+      "number": 179,
+      "title": "fix(tools): report PAL level builds as they finish",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:28:48Z"
+     },
+     {
+      "number": 180,
+      "title": "fix(tools): decode R5900 VU0 memory instructions",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:29:39Z"
+     },
+     {
+      "number": 181,
+      "title": "Document the verified Sony 2.96 setup on WSL",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:29:44Z"
+     },
+     {
+      "number": 182,
+      "title": "Allow a dedicated runner for Sony ee-gcc 2.9",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:29:50Z"
+     },
+     {
+      "number": 183,
+      "title": "Match SHA1_Update in level 39 on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:56:12Z"
+     },
+     {
+      "number": 184,
+      "title": "Return SHA1_Update to nonmatching",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T15:14:59Z"
+     },
+     {
+      "number": 185,
+      "title": "docs(names): name 116 level functions from their matched C",
+      "author": "AsrielFBI",
+      "mergedAt": "2026-12-02T13:23:55Z"
+     },
+     {
+      "number": 186,
+      "title": "feat(levels): match func_L03_00411220 and func_L39_0066ACA8",
+      "author": "gelatinous-bullion",
+      "mergedAt": "2026-12-02T13:23:31Z"
+     },
+     {
+      "number": 187,
+      "title": "feat(ntsc-u): match 67 story and core functions",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-03T03:18:58Z"
+     },
+     {
+      "number": 188,
+      "title": "docs(names): name 214 level 39 DNAS functions from OpenSSL's source",
+      "author": "AsrielFBI",
+      "mergedAt": "2026-12-02T21:04:46Z"
+     },
+     {
+      "number": 189,
+      "title": "docs(names): name 143 widely called level functions from their matched C",
+      "author": "AsrielFBI",
+      "mergedAt": "2026-12-02T21:04:51Z"
+     },
+     {
+      "number": 190,
+      "title": "feat(levels): match func_L01_003A9978",
+      "author": "gelatinous-bullion",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 191,
+      "title": "feat(levels): match func_L23_003B9B88, func_L23_003BA670 and func_L01_00390358",
+      "author": "AsrielFBI",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 192,
+      "title": "fix(tools): fix Windows resource leaks, cross-drive paths, and batch worker support",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 193,
+      "title": "feat(levels): match func_L10_003B5B48",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-03T03:17:24Z"
+     },
+     {
+      "number": 194,
+      "title": "feat(ntsc-u): match 19 campaign level functions",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-03T23:01:34Z"
+     },
+     {
+      "number": 196,
+      "title": "feat(levels): match func_L04_003E5940",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-03T22:41:16Z"
+     },
+     {
+      "number": 197,
+      "title": "feat(levels): match multiplayer scope drawing",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T18:05:03Z"
+     },
+     {
+      "number": 198,
+      "title": "feat(levels): match the Starship Phoenix selection routine",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T18:49:20Z"
+     },
+     {
+      "number": 199,
+      "title": "Match multiplayer object selection in 15 PAL and 17 NTSC-U levels",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T19:18:19Z"
+     },
+     {
+      "number": 200,
+      "title": "Match the projectile trail and impact update on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T20:05:26Z"
+     },
+     {
+      "number": 201,
+      "title": "Match the RY3NO V2 projectile constructor in 34 PAL and NTSC-U levels",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T21:25:27Z"
+     },
+     {
+      "number": 202,
+      "title": "feat(levels): match 19 PAL functions (batch 4) + #196",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-04T01:26:58Z"
+     },
+     {
+      "number": 203,
+      "title": "feat(levels): match the multiplayer camera-facing beam",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T01:46:49Z"
+     },
+     {
+      "number": 204,
+      "title": "Match eight NTSC-U campaign routines and restore three shared carries",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-04T08:20:14Z"
+     },
+     {
+      "number": 205,
+      "title": "Match the boot timer with Sony EE-GCC 991111-01",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T15:43:27Z"
+     },
+     {
+      "number": 206,
+      "title": "Match the Obani Moons camera update and the vid-comic 1 glow trail",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T21:30:30Z"
+     },
+     {
+      "number": 207,
+      "title": "Match the Annihilation Nation arm solver",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T13:52:01Z"
+     },
+     {
+      "number": 208,
+      "title": "Match the multiplayer menu response handler",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T14:12:55Z"
+     },
+     {
+      "number": 209,
+      "title": "Match the HUD bolt counter on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T14:20:49Z"
+     },
+     {
+      "number": 210,
+      "title": "Match the two-pass billboard renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T14:30:58Z"
+     },
+     {
+      "number": 211,
+      "title": "Match the scrolling quad effect renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T14:42:55Z"
+     },
+     {
+      "number": 212,
+      "title": "Match the distance-faded quad renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T16:05:29Z"
+     },
+     {
+      "number": 213,
+      "title": "Match the Plasma Whip flame renderer",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T19:40:22Z"
+     },
+     {
+      "number": 214,
+      "title": "Restore NTSC-U boot and level 39 C coverage",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T10:18:45Z"
+     },
+     {
+      "number": 215,
+      "title": "Match the Thran impact effect and restore its two helper signatures",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T21:38:55Z"
+     },
+     {
+      "number": 216,
+      "title": "Match the Tyhrranosis path search initialization",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T22:42:35Z"
+     },
+     {
+      "number": 217,
+      "title": "Match the multiplayer boot initialisation",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-05T00:51:17Z"
+     },
+     {
+      "number": 218,
+      "title": "Match the follow camera basis update",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-05T18:34:43Z"
+     },
+     {
+      "number": 219,
+      "title": "Match 17 native NTSC-U routines and carry 20 shared routines",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T09:36:10Z"
+     },
+     {
+      "number": 220,
+      "title": "Match PAL homing and NTSC-U campaign and multiplayer routines",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T10:39:24Z"
+     },
+     {
+      "number": 221,
+      "title": "Match 34 NTSC-U level routines",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T10:41:16Z"
+     },
+     {
+      "number": 222,
+      "title": "Match the multiplayer help text box",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-05T22:20:03Z"
+     },
+     {
+      "number": 223,
+      "title": "feat(levels): match the shield arcs draw (func_L01_00342640, func_L39_00563E40)",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T00:57:31Z"
+     },
+     {
+      "number": 225,
+      "title": "docs: allow single-match PAL pull requests, 20 functions for NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T21:43:31Z"
+     },
+     {
+      "number": 226,
+      "title": "feat(levels): match the moby hit handler in PAL",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T22:16:17Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 170,
+      "title": "docs(names): add descriptive names for 7 level utility functions",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-02T13:24:15Z"
+     },
+     {
+      "number": 171,
+      "title": "Carry 194 regional C functions to NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T10:47:28Z"
+     },
+     {
+      "number": 172,
+      "title": "Carry 119 more NTSC-U level functions",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T11:46:04Z"
+     },
+     {
+      "number": 173,
+      "title": "Complete 22 NTSC-U level function matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T17:26:34Z"
+     },
+     {
+      "number": 174,
+      "title": "Carry nine more NTSC-U level function matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T18:08:07Z"
+     },
+     {
+      "number": 175,
+      "title": "Carry ten NTSC-U regional level function matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T19:05:52Z"
+     },
+     {
+      "number": 176,
+      "title": "Carry twenty NTSC-U level timing matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-01T21:07:56Z"
+     },
+     {
+      "number": 177,
+      "title": "Carry six additional NTSC-U level matches",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T00:01:56Z"
+     },
+     {
+      "number": 178,
+      "title": "docs: record native GCC match for the boot timer",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:28:42Z"
+     },
+     {
+      "number": 179,
+      "title": "fix(tools): report PAL level builds as they finish",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:28:48Z"
+     },
+     {
+      "number": 180,
+      "title": "fix(tools): decode R5900 VU0 memory instructions",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:29:39Z"
+     },
+     {
+      "number": 181,
+      "title": "Document the verified Sony 2.96 setup on WSL",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:29:44Z"
+     },
+     {
+      "number": 182,
+      "title": "Allow a dedicated runner for Sony ee-gcc 2.9",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:29:50Z"
+     },
+     {
+      "number": 183,
+      "title": "Match SHA1_Update in level 39 on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-02T06:56:12Z"
+     },
+     {
+      "number": 184,
+      "title": "Return SHA1_Update to nonmatching",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T15:14:59Z"
+     },
+     {
+      "number": 185,
+      "title": "docs(names): name 116 level functions from their matched C",
+      "author": "AsrielFBI",
+      "mergedAt": "2026-12-02T13:23:55Z"
+     },
+     {
+      "number": 186,
+      "title": "feat(levels): match func_L03_00411220 and func_L39_0066ACA8",
+      "author": "gelatinous-bullion",
+      "mergedAt": "2026-12-02T13:23:31Z"
+     },
+     {
+      "number": 187,
+      "title": "feat(ntsc-u): match 67 story and core functions",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-03T03:18:58Z"
+     },
+     {
+      "number": 188,
+      "title": "docs(names): name 214 level 39 DNAS functions from OpenSSL's source",
+      "author": "AsrielFBI",
+      "mergedAt": "2026-12-02T21:04:46Z"
+     },
+     {
+      "number": 189,
+      "title": "docs(names): name 143 widely called level functions from their matched C",
+      "author": "AsrielFBI",
+      "mergedAt": "2026-12-02T21:04:51Z"
+     },
+     {
+      "number": 190,
+      "title": "feat(levels): match func_L01_003A9978",
+      "author": "gelatinous-bullion",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 191,
+      "title": "feat(levels): match func_L23_003B9B88, func_L23_003BA670 and func_L01_00390358",
+      "author": "AsrielFBI",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 192,
+      "title": "fix(tools): fix Windows resource leaks, cross-drive paths, and batch worker support",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-03T03:17:23Z"
+     },
+     {
+      "number": 193,
+      "title": "feat(levels): match func_L10_003B5B48",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-03T03:17:24Z"
+     },
+     {
+      "number": 194,
+      "title": "feat(ntsc-u): match 19 campaign level functions",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-03T23:01:34Z"
+     },
+     {
+      "number": 195,
+      "title": "feat(levels): match func_L02_0039C730",
+      "author": "Brass-Ebort"
+     },
+     {
+      "number": 196,
+      "title": "feat(levels): match func_L04_003E5940",
+      "author": "Brass-Ebort",
+      "mergedAt": "2026-12-03T22:41:16Z"
+     },
+     {
+      "number": 197,
+      "title": "feat(levels): match multiplayer scope drawing",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T18:05:03Z"
+     },
+     {
+      "number": 198,
+      "title": "feat(levels): match the Starship Phoenix selection routine",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T18:49:20Z"
+     },
+     {
+      "number": 199,
+      "title": "Match multiplayer object selection in 15 PAL and 17 NTSC-U levels",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T19:18:19Z"
+     },
+     {
+      "number": 200,
+      "title": "Match the projectile trail and impact update on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T20:05:26Z"
+     },
+     {
+      "number": 201,
+      "title": "Match the RY3NO V2 projectile constructor in 34 PAL and NTSC-U levels",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-03T21:25:27Z"
+     },
+     {
+      "number": 202,
+      "title": "feat(levels): match 19 PAL functions (batch 4) + #196",
+      "author": "Lynder063",
+      "mergedAt": "2026-12-04T01:26:58Z"
+     },
+     {
+      "number": 203,
+      "title": "feat(levels): match the multiplayer camera-facing beam",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T01:46:49Z"
+     },
+     {
+      "number": 204,
+      "title": "Match eight NTSC-U campaign routines and restore three shared carries",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-04T08:20:14Z"
+     },
+     {
+      "number": 205,
+      "title": "Match the boot timer with Sony EE-GCC 991111-01",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T15:43:27Z"
+     },
+     {
+      "number": 206,
+      "title": "Match the Obani Moons camera update and the vid-comic 1 glow trail",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T21:30:30Z"
+     },
+     {
+      "number": 207,
+      "title": "Match the Annihilation Nation arm solver",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T13:52:01Z"
+     },
+     {
+      "number": 208,
+      "title": "Match the multiplayer menu response handler",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T14:12:55Z"
+     },
+     {
+      "number": 209,
+      "title": "Match the HUD bolt counter on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T14:20:49Z"
+     },
+     {
+      "number": 210,
+      "title": "Match the two-pass billboard renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T14:30:58Z"
+     },
+     {
+      "number": 211,
+      "title": "Match the scrolling quad effect renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T14:42:55Z"
+     },
+     {
+      "number": 212,
+      "title": "Match the distance-faded quad renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T16:05:29Z"
+     },
+     {
+      "number": 213,
+      "title": "Match the Plasma Whip flame renderer",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T19:40:22Z"
+     },
+     {
+      "number": 214,
+      "title": "Restore NTSC-U boot and level 39 C coverage",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T10:18:45Z"
+     },
+     {
+      "number": 215,
+      "title": "Match the Thran impact effect and restore its two helper signatures",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T21:38:55Z"
+     },
+     {
+      "number": 216,
+      "title": "Match the Tyhrranosis path search initialization",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T22:42:35Z"
+     },
+     {
+      "number": 217,
+      "title": "Match the multiplayer boot initialisation",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-05T00:51:17Z"
+     },
+     {
+      "number": 218,
+      "title": "Match the follow camera basis update",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-05T18:34:43Z"
+     },
+     {
+      "number": 219,
+      "title": "Match 17 native NTSC-U routines and carry 20 shared routines",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T09:36:10Z"
+     },
+     {
+      "number": 220,
+      "title": "Match PAL homing and NTSC-U campaign and multiplayer routines",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T10:39:24Z"
+     },
+     {
+      "number": 221,
+      "title": "Match 34 NTSC-U level routines",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T10:41:16Z"
+     },
+     {
+      "number": 222,
+      "title": "Match the multiplayer help text box",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-05T22:20:03Z"
+     },
+     {
+      "number": 223,
+      "title": "feat(levels): match the shield arcs draw (func_L01_00342640, func_L39_00563E40)",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T00:57:31Z"
+     },
+     {
+      "number": 224,
+      "title": "docs(nonmatching): record retail's sched2 split points for five vid-comic drafts",
+      "author": "gelatinous-bullion",
+      "mergedAt": "2026-12-07T07:00:42Z"
+     },
+     {
+      "number": 225,
+      "title": "docs: allow single-match PAL pull requests, 20 functions for NTSC-U",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T21:43:31Z"
+     },
+     {
+      "number": 226,
+      "title": "feat(levels): match the moby hit handler in PAL",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T22:16:17Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": [
+     {
+      "number": 67,
+      "title": "boot_elf: may Sony library C read or switch $gp through a header (include/gp.h)?",
+      "author": "llesieur99"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 7192044,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16399,
+      "total": 16592
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7348416,
+      "total": 7530096
+     },
+     "functions": {
+      "done": 16496,
+      "total": 16594
+     }
+    }
+   },
+   "contributors": [
+    "AsrielFBI",
+    "Brass-Ebort",
+    "gelatinous-bullion",
+    "ImBaedin",
+    "llesieur99",
+    "Lynder063"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "commitCount": 22,
+   "activeDays": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-06"
+   ],
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 193,
+      "title": "Match 105 functions",
+      "author": "Adam1400",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 194,
+      "title": "Match 141 functions (12 resident menu, 129 shared level code)",
+      "author": "farfeduc",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 195,
+      "title": "Add 15 PAL matches, 3 bound variants and 108 WIP drafts",
+      "author": "Sumaiter",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 196,
+      "title": "Match thirteen PAL resident, menu and overlay functions",
+      "author": "Adrian1845",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 197,
+      "title": "Match 41 functions (core, net, game, overlays)",
+      "author": "GarfTornion",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 198,
+      "title": "Add PAL C for 30 PAL-only functions",
+      "author": "chistianh",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 199,
+      "title": "Match 38 functions (core, game, net, overlays)",
+      "author": "GarfTornion",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 200,
+      "title": "Match 604 PAL functions across menus and overlays",
+      "author": "Shaar-games",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 201,
+      "title": "Match 13 NTSC-U menu functions",
+      "author": "cadelass",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 202,
+      "title": "Add vu0.h helpers and match 7 NTSC-U functions",
+      "author": "cadelass",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 203,
+      "title": "Match 30 functions (net, game, overlays, core)",
+      "author": "GarfTornion",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 204,
+      "title": "Explain and reproduce ps2eeas's nops before div.s (opt-in @divpad)",
+      "author": "JeremyL71",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 205,
+      "title": "Match 273 PAL-only functions (28 with @divpad, depends on #204)",
+      "author": "JeremyL71",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 206,
+      "title": "Match 47 shared NTSC-U overlay functions in C",
+      "author": "cadelass",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 207,
+      "title": "Match 171 functions",
+      "author": "Adam1400",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 208,
+      "title": "Add complete local build and report command",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T01:19:09Z"
+     },
+     {
+      "number": 209,
+      "title": "Integrate reviewed US and PAL matches with verified bindings",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 210,
+      "title": "Match 31 NET and multiplayer-menu functions",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 211,
+      "title": "Match 16 PAL-only functions (one in 10 level overlays, 6 big ones)",
+      "author": "JeremyL71",
+      "mergedAt": "2026-12-06T08:23:05Z"
+     },
+     {
+      "number": 212,
+      "title": "Match 43 NTSC-U functions in C (shared overlays and level 00 menu)",
+      "author": "cadelass",
+      "mergedAt": "2026-12-06T09:39:06Z"
+     },
+     {
+      "number": 213,
+      "title": "Add PAL C for 15 PAL-only functions",
+      "author": "chistianh",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 214,
+      "title": "Match 112 NTSC-U functions using RAC3 references",
+      "author": "cadelass",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 215,
+      "title": "Integrate verified RAC4 matches and rebuild both regional reports",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T09:39:04Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 202,
+      "title": "Add vu0.h helpers and match 7 NTSC-U functions",
+      "author": "cadelass",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 203,
+      "title": "Match 30 functions (net, game, overlays, core)",
+      "author": "GarfTornion",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 204,
+      "title": "Explain and reproduce ps2eeas's nops before div.s (opt-in @divpad)",
+      "author": "JeremyL71",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 205,
+      "title": "Match 273 PAL-only functions (28 with @divpad, depends on #204)",
+      "author": "JeremyL71",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 206,
+      "title": "Match 47 shared NTSC-U overlay functions in C",
+      "author": "cadelass",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 207,
+      "title": "Match 171 functions",
+      "author": "Adam1400",
+      "mergedAt": "2026-12-03T23:19:45Z"
+     },
+     {
+      "number": 208,
+      "title": "Add complete local build and report command",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T01:19:09Z"
+     },
+     {
+      "number": 209,
+      "title": "Integrate reviewed US and PAL matches with verified bindings",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 210,
+      "title": "Match 31 NET and multiplayer-menu functions",
+      "author": "ImBaedin",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 211,
+      "title": "Match 16 PAL-only functions (one in 10 level overlays, 6 big ones)",
+      "author": "JeremyL71",
+      "mergedAt": "2026-12-06T08:23:05Z"
+     },
+     {
+      "number": 212,
+      "title": "Match 43 NTSC-U functions in C (shared overlays and level 00 menu)",
+      "author": "cadelass",
+      "mergedAt": "2026-12-06T09:39:06Z"
+     },
+     {
+      "number": 213,
+      "title": "Add PAL C for 15 PAL-only functions",
+      "author": "chistianh",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 214,
+      "title": "Match 112 NTSC-U functions using RAC3 references",
+      "author": "cadelass",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 215,
+      "title": "Integrate verified RAC4 matches and rebuild both regional reports",
+      "author": "llesieur99",
+      "mergedAt": "2026-12-06T09:39:04Z"
+     },
+     {
+      "number": 216,
+      "title": "Add PAL C for 18 PAL functions (three split catalogue entries, two VU0 helpers)",
+      "author": "chistianh"
+     },
+     {
+      "number": 217,
+      "title": "Match three PAL quadword clear routines",
+      "author": "Adrian1845"
+     },
+     {
+      "number": 218,
+      "title": "Add vec_x/y/z helpers and match 16 shared overlay functions",
+      "author": "cadelass"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 1085780,
+      "total": 5781424
+     },
+     "functions": {
+      "done": 9511,
+      "total": 18172
+     }
+    },
+    "after": {
+     "code": {
+      "done": 1324276,
+      "total": 5781696
+     },
+     "functions": {
+      "done": 10292,
+      "total": 18197
+     }
+    }
+   },
+   "contributors": [
+    "Adam1400",
+    "Adrian1845",
+    "cadelass",
+    "chistianh",
+    "farfeduc",
+    "GarfTornion",
+    "ImBaedin",
+    "JeremyL71",
+    "llesieur99",
+    "Shaar-games",
+    "Sumaiter"
+   ]
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "commitCount": 26,
+   "activeDays": [
+    "2026-11-30",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-06"
+   ],
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 343,
+      "title": "List spiral-weapon-wheel",
+      "author": "Promises",
+      "mergedAt": "2026-11-30T17:39:54Z"
+     },
+     {
+      "number": 344,
+      "title": "Listings: an optional readmeFile for the mod page",
+      "author": "Promises",
+      "mergedAt": "2026-11-30T18:42:43Z"
+     },
+     {
+      "number": 375,
+      "title": "List rac2-charge-boots",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-30T17:36:08Z"
+     },
+     {
+      "number": 378,
+      "title": "List rac2-environment-bolts",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-30T17:35:55Z"
+     },
+     {
+      "number": 379,
+      "title": "List rac2-challenge-bolt-streak",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-30T17:35:31Z"
+     },
+     {
+      "number": 380,
+      "title": "List rac2-ng-plus-minigames",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-30T17:35:15Z"
+     },
+     {
+      "number": 397,
+      "title": "List rac2-dead-aim",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-30T17:35:01Z"
+     },
+     {
+      "number": 398,
+      "title": "feat: trust labels, scan holds and weekly picks for the mod index",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T17:13:40Z"
+     },
+     {
+      "number": 400,
+      "title": "List expanded-quick-select",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-30T17:34:44Z"
+     },
+     {
+      "number": 403,
+      "title": "List bolt-multiplier",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-30T17:34:30Z"
+     },
+     {
+      "number": 404,
+      "title": "List ryno-ammo-drops",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-11-30T17:33:40Z"
+     },
+     {
+      "number": 406,
+      "title": "docs(ng-plus-plus): short README, full rules in docs/",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T17:26:46Z"
+     },
+     {
+      "number": 409,
+      "title": "fix(index): keep mods whose conflicts name an unlisted mod",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T22:11:18Z"
+     },
+     {
+      "number": 410,
+      "title": "fix(index): one author's repo can no longer stop the hourly index",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T22:48:38Z"
+     },
+     {
+      "number": 412,
+      "title": "List early-bolt-multiplier",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-12-03T09:32:14Z"
+     },
+     {
+      "number": 415,
+      "title": "feat(ammo-max): port native vendor HUD improvements from Vendor Buy All 0.2.2",
+      "author": "glawks",
+      "mergedAt": "2026-12-03T20:21:41Z"
+     },
+     {
+      "number": 417,
+      "title": "List space-voyages",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-12-03T21:58:29Z"
+     },
+     {
+      "number": 418,
+      "title": "List space-voyages",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-12-03T22:09:34Z"
+     },
+     {
+      "number": 420,
+      "title": "Fix Ammo Max vendor detection, audio and HUD alignment on RAC2 PAL",
+      "author": "glawks",
+      "mergedAt": "2026-12-04T18:47:35Z"
+     },
+     {
+      "number": 421,
+      "title": "fix(tests): allow non-empty revoked index",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T07:30:53Z"
+     },
+     {
+      "number": 423,
+      "title": "fix(index): keep mods listed after revoking a version",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T09:59:40Z"
+     },
+     {
+      "number": 424,
+      "title": "feat(index): count modpack downloads from their own files",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T18:18:23Z"
+     },
+     {
+      "number": 428,
+      "title": "List rac2-model-swap-framework",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-12-06T09:51:37Z"
+     },
+     {
+      "number": 431,
+      "title": "fix(submit): find forms without their label, self-merge for repo owners",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T21:06:39Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 406,
+      "title": "docs(ng-plus-plus): short README, full rules in docs/",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T17:26:46Z"
+     },
+     {
+      "number": 407,
+      "title": "Index: keep versions whose conflicts name an unlisted mod",
+      "author": "Promises"
+     },
+     {
+      "number": 409,
+      "title": "fix(index): keep mods whose conflicts name an unlisted mod",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T22:11:18Z"
+     },
+     {
+      "number": 410,
+      "title": "fix(index): one author's repo can no longer stop the hourly index",
+      "author": "nickyyOO",
+      "mergedAt": "2026-11-30T22:48:38Z"
+     },
+     {
+      "number": 412,
+      "title": "List early-bolt-multiplier",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-12-03T09:32:14Z"
+     },
+     {
+      "number": 413,
+      "title": "fix(rac2): randomize new games made at the title's memory card prompt (item-randomizer 2.6.19)",
+      "author": "mikedesigns101-cell"
+     },
+     {
+      "number": 415,
+      "title": "feat(ammo-max): port native vendor HUD improvements from Vendor Buy All 0.2.2",
+      "author": "glawks",
+      "mergedAt": "2026-12-03T20:21:41Z"
+     },
+     {
+      "number": 417,
+      "title": "List space-voyages",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-12-03T21:58:29Z"
+     },
+     {
+      "number": 418,
+      "title": "List space-voyages",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-12-03T22:09:34Z"
+     },
+     {
+      "number": 420,
+      "title": "Fix Ammo Max vendor detection, audio and HUD alignment on RAC2 PAL",
+      "author": "glawks",
+      "mergedAt": "2026-12-04T18:47:35Z"
+     },
+     {
+      "number": 421,
+      "title": "fix(tests): allow non-empty revoked index",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T07:30:53Z"
+     },
+     {
+      "number": 423,
+      "title": "fix(index): keep mods listed after revoking a version",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T09:59:40Z"
+     },
+     {
+      "number": 424,
+      "title": "feat(index): count modpack downloads from their own files",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-04T18:18:23Z"
+     },
+     {
+      "number": 426,
+      "title": "List bestiary",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 428,
+      "title": "List rac2-model-swap-framework",
+      "author": "openrac-bot[bot]",
+      "mergedAt": "2026-12-06T09:51:37Z"
+     },
+     {
+      "number": 431,
+      "title": "fix(submit): find forms without their label, self-merge for repo owners",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-06T21:06:39Z"
+     },
+     {
+      "number": 432,
+      "title": "feat(index): list shared maps in maps.json",
+      "author": "nickyyOO",
+      "mergedAt": "2026-12-07T07:25:28Z"
+     },
+     {
+      "number": 433,
+      "title": "Remove rac2-wrench-swap from the index",
+      "author": "openrac-bot[bot]"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 411,
+      "title": "Submit: Early Bolt Multiplier",
+      "author": "glawks"
+     },
+     {
+      "number": 414,
+      "title": "Held: rac2-dead-aim 0.3.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 416,
+      "title": "Submit: Space Voyages",
+      "author": "noire342"
+     },
+     {
+      "number": 419,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 422,
+      "title": "Held: space-voyages 0.9.0-preview.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 425,
+      "title": "Submit: Bestiary / Bestiario",
+      "author": "noire342"
+     },
+     {
+      "number": 427,
+      "title": "Submit: Slim's Cosmetics (UYA Armor, Wrench Swap 2.0)",
+      "author": "slimcognitohimself"
+     },
+     {
+      "number": 429,
+      "title": "Held: rac2-model-swap-framework 2.1.21",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 430,
+      "title": "Remove: Wrench Swap (Going Commando)",
+      "author": "slimcognitohimself"
+     }
+    ],
+    "closed": [
+     {
+      "number": 360,
+      "title": "Review rac2-seeker-fix 0.2.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 361,
+      "title": "Review rac2-showroom-star-explorer 0.5.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 362,
+      "title": "Review boldan-nanotech 1.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 363,
+      "title": "Review rac2-megaturret-fix 0.2.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 364,
+      "title": "Review rac2-platinum-weapons 0.8.2",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 371,
+      "title": "Submit: Charge Boots",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 372,
+      "title": "Submit: Challenge Bolt Streak",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 373,
+      "title": "Submit: Challenge Environment Bolts",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 374,
+      "title": "Submit: Challenge Minigame Skip",
+      "author": "ModdedFun"
+     },
+     {
+      "number": 381,
+      "title": "Review accessibility-pack 0.2.1",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 388,
+      "title": "Review rac1-hd-achievements 0.5.3",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 389,
+      "title": "Review rac2-auto-gadgets 0.1.5",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 390,
+      "title": "Review rac2-contextual-wrench 0.1.2",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 391,
+      "title": "Review rac2-hd-achievements 0.1.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 395,
+      "title": "Review weapon-wheel-pause 2.0.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 396,
+      "title": "Submit: Dead Aim",
+      "author": "gytdoo"
+     },
+     {
+      "number": 399,
+      "title": "Submit: Expanded Quick Select",
+      "author": "glawks"
+     },
+     {
+      "number": 401,
+      "title": "Submit: Bolt Multiplier",
+      "author": "glawks"
+     },
+     {
+      "number": 402,
+      "title": "Submit: RYNO Ammo Drops",
+      "author": "glawks"
+     },
+     {
+      "number": 411,
+      "title": "Submit: Early Bolt Multiplier",
+      "author": "glawks"
+     },
+     {
+      "number": 414,
+      "title": "Held: rac2-dead-aim 0.3.0",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 416,
+      "title": "Submit: Space Voyages",
+      "author": "noire342"
+     },
+     {
+      "number": 419,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 427,
+      "title": "Submit: Slim's Cosmetics (UYA Armor, Wrench Swap 2.0)",
+      "author": "slimcognitohimself"
+     },
+     {
+      "number": 429,
+      "title": "Held: rac2-model-swap-framework 2.1.21",
+      "author": "openrac-bot[bot]"
+     }
+    ]
+   },
+   "releases": [
+    {
+     "tag": "ammo-max-v1.2.0",
+     "name": "ammo-max-v1.2.0",
+     "publishedAt": "2026-12-03T20:56:07Z"
+    }
+   ],
+   "progress": null,
+   "contributors": [
+    "glawks",
+    "mikedesigns101-cell",
+    "nickyyOO",
+    "Promises"
+   ]
+  }
+ ]
+}

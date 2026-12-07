@@ -1,0 +1,892 @@
+{
+ "format": 1,
+ "date": "2026-12-04",
+ "totals": {
+  "commits": 35,
+  "pullRequestsMerged": 31,
+  "pullRequestsOpened": 32,
+  "contributors": 11
+ },
+ "projects": [
+  {
+   "repo": "OpenRAC",
+   "title": "OpenRAC launcher",
+   "branches": [
+    {
+     "name": "develop",
+     "commits": [
+      {
+       "sha": "4507c571cfc0a52ccec16610f12e853549dd6e9d",
+       "title": "feat(launcher): redesign the game page band and saves area (#1073)",
+       "author": "nickyyOO",
+       "date": "2026-12-04T20:01:40Z"
+      },
+      {
+       "sha": "f2e97c5634e9f064d867f27402b1ccf41cb9ba59",
+       "title": "fix(rac2-ntsc2): hook the levels' copy of the vendor list draw (#1072)",
+       "author": "nickyyOO",
+       "date": "2026-12-04T19:37:40Z"
+      },
+      {
+       "sha": "897790bfa092097ae05c958fe2442161137c8cd2",
+       "title": "fix(port): draw blur, text and embedded pictures in texture pack SVGs (#1071)",
+       "author": "nickyyOO",
+       "date": "2026-12-04T18:55:17Z"
+      },
+      {
+       "sha": "519cc3a57edaa8abc621572f8075e5c7d71790ac",
+       "title": "fix: Android drawer, texture pack speed, travel slides and launcher fixes (#1070)",
+       "author": "nickyyOO",
+       "date": "2026-12-04T18:18:36Z"
+      },
+      {
+       "sha": "6bb55b9723ce1469e874dc04d20f2eb00dec6617",
+       "title": "feat(port): log startup display mode (#1069)",
+       "author": "pezzadev",
+       "date": "2026-12-04T04:01:29Z"
+      },
+      {
+       "sha": "914b4f354231469d34d02dcf1e9e1481ce11a393",
+       "title": "feat(port): improve enhanced lighting for Going Commando (#1068)",
+       "author": "pezzadev",
+       "date": "2026-12-04T01:17:45Z"
+      }
+     ]
+    },
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 6,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 1068,
+      "title": "feat(port): improve enhanced lighting for Going Commando",
+      "author": "pezzadev",
+      "untrustedBody": "## Changes\n\n- Fit dense GI grids to seeded structure interiors and exteriors using collision and 3D watershed placement. Add structure and reflection authoring to the bake debugger.\n- Update Going Commando lighting profiles, atmospheric fog, and shadow controls. Generate Feltzin's masked emission from local exports.\n- Add sparse and dense GI audits. Carry review lighting with the camera snapshot and clear it when freecam closes.\n- Refresh installed lighting when the launcher detects changed authoring inputs.\n\n## Verification\n\n- Fresh native bakes verified all 21 R&C1 and 31 R&C2 NTSC levels before the final preparation pass. A standalone Feltzin rebake on the prepared branch regenerated both masks, verified 201 structure grids, and found no missing GI among 1,024 audited receivers.\n- The Windows enhanced port build, native bake pipeline tests, Vulkan and camera tests, launcher core tests, extractor and audit suites, and PAL/NTSC host-hook parity checks passed.\n- PAL gameplay and Androi",
+      "mergedAt": "2026-12-04T01:49:29Z"
+     },
+     {
+      "number": 1069,
+      "title": "feat(port): log startup display mode",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Log whether startup is headless, offscreen, hidden, windowed, or borderless fullscreen.\n- For an SDL window, include the driver, display, drawable size, focus, minimization and reported occlusion. The Windows SDL driver leaves occlusion unknown.\n\n## Verification\n\n- Rebuilt the Windows RAC2 NTSC executable and checked the log in headless, hidden Vulkan, and interactive borderless fullscreen launches.\n- `git diff --check`, strict touched-file C++ conventions with clang-format 21.1.8, and the port layering check passed.\n- The diagnostic uses the shared frontend and adds one log entry per startup. Local gameplay verification covered RAC2 NTSC on Windows.",
+      "mergedAt": "2026-12-04T04:11:12Z"
+     },
+     {
+      "number": 1070,
+      "title": "fix: Android drawer, texture pack speed, travel slides and launcher fixes",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n- Importing a PCSX2 pack on Android showed one short toast and then nothing, for minutes.\n- On the Android Games tab, \"Enable mods\" and \"Enable textures\" with their counts did not fit beside the disc and wrapped to a second row.\n- The anti-aliasing row said \"(standard graphics)\" when Enhanced graphics was on.\n- In the Android drawer, a tap on the header's Resume (or a section) also pressed the row scrolled under it.\n- The drawer's section row had only Graphics to Files. The developer sections (Inspect, Textures, Time...) had no tab.\n- A PCSX2 pack with cropped (old style) pictures composed its atlas on the render thread every time the texture came back, texel by texel: 40 to 260 ms hitches and a 32 MB upload each time.\n- `sampler_for` did a full search for every texture bind, and uniform names were hashed with libc++'s byte hash.\n- Ratchet & Clank, Kerwan to Eudora: the black \"Meanwhile...\" slides showed the last frame of the level through them. In the flight after them, a da",
+      "mergedAt": "2026-12-04T18:34:31Z"
+     },
+     {
+      "number": 1071,
+      "title": "fix: draw blur, text and embedded pictures in texture pack SVGs",
+      "author": "nickyyOO",
+      "untrustedBody": "Texture pack SVGs are now drawn with ThorVG instead of nanosvg, so blur, masks, text and embedded PNG/JPEG pictures show. Full SVG opacity maps to the game's opaque alpha (128); data-max-alpha on the svg tag changes it. A pack's fonts/ folder holds fonts for SVG text. The launcher keeps those fonts on import and export, and explains Inkscape's mesh gradient script.",
+      "mergedAt": "2026-12-04T19:10:46Z"
+     },
+     {
+      "number": 1072,
+      "title": "fix(rac2-ntsc2): hook the levels' copy of the vendor list draw",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** on NTSC v2, a mod on `rac2.vendor.draw_list` loads, but its callback never runs when a vendor opens (seen on Grelbin). NTSC works.\n\n**After:** the callback runs on NTSC v2 too.\n\n**How:** v2.00 names the levels' copy of the vendor list draw apart (`func_L00_00376D40`), and the vendor screen in a level calls that copy. Only the boot copy (`func_002FAB0C`) had the hook. The copy is now a release row in `release.json` \"extra\" \"libraries\" (carried into `libraries.tsv`), and a `copies` entry in `sdk/bindings/rac2.json`, so both copies share one hook point. No decomp C changed.\n\n**Tested:** no-disc hostgen for rac2-ntsc2: `hooks.c` now hooks both copies. `gen_binding.py --check`, `gen_reference.py --check`, `bump_api.py --check`, parity (0 problems), `test_gen_binding.py`, `test_release.py`.\n\n**Not tested:** a game run on NTSC v2 (no v2.00 disc in the cloud), a full port build, and a full `release_carry.py` rebuild (the new `libraries.tsv` lines are what it appends for the extra r",
+      "mergedAt": "2026-12-04T19:47:19Z"
+     },
+     {
+      "number": 1073,
+      "title": "feat(launcher): redesign the game page band and saves area",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the Saves and Help panels sat side by side with the weight on the left. The Saves head and other rows wrapped to two lines in a narrow window. Enable mods and Enable textures were as tall as Play. The desktop showed the year without the region, Android showed both.\n\n**After:**\n- Saves, Backups and Logs are three tiles under the band (desktop and Android). Each shows a number and one line. The picked one opens under the row at full width.\n- The desktop band has the name on the left and the actions on the right: Play and its menu, then Mods and Textures at half width each (40 px, short names). Below 900 px the actions go under the name. The Last played line is gone.\n- \"2002 · PAL\" over the name looks the same on the desktop and Android.\n- Each save is two lines at any width, so its bolts and time stay by the planet.\n- Nothing wraps: long text ends with \"…\", and the Saves buttons show only icons when their words do not fit.\n- On Android's Games tab, Mods and Textures split the",
+      "mergedAt": "2026-12-04T20:06:16Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 1068,
+      "title": "feat(port): improve enhanced lighting for Going Commando",
+      "author": "pezzadev",
+      "untrustedBody": "## Changes\n\n- Fit dense GI grids to seeded structure interiors and exteriors using collision and 3D watershed placement. Add structure and reflection authoring to the bake debugger.\n- Update Going Commando lighting profiles, atmospheric fog, and shadow controls. Generate Feltzin's masked emission from local exports.\n- Add sparse and dense GI audits. Carry review lighting with the camera snapshot and clear it when freecam closes.\n- Refresh installed lighting when the launcher detects changed authoring inputs.\n\n## Verification\n\n- Fresh native bakes verified all 21 R&C1 and 31 R&C2 NTSC levels before the final preparation pass. A standalone Feltzin rebake on the prepared branch regenerated both masks, verified 201 structure grids, and found no missing GI among 1,024 audited receivers.\n- The Windows enhanced port build, native bake pipeline tests, Vulkan and camera tests, launcher core tests, extractor and audit suites, and PAL/NTSC host-hook parity checks passed.\n- PAL gameplay and Androi",
+      "mergedAt": "2026-12-04T01:49:29Z"
+     },
+     {
+      "number": 1069,
+      "title": "feat(port): log startup display mode",
+      "author": "pezzadev",
+      "untrustedBody": "## Summary\n\n- Log whether startup is headless, offscreen, hidden, windowed, or borderless fullscreen.\n- For an SDL window, include the driver, display, drawable size, focus, minimization and reported occlusion. The Windows SDL driver leaves occlusion unknown.\n\n## Verification\n\n- Rebuilt the Windows RAC2 NTSC executable and checked the log in headless, hidden Vulkan, and interactive borderless fullscreen launches.\n- `git diff --check`, strict touched-file C++ conventions with clang-format 21.1.8, and the port layering check passed.\n- The diagnostic uses the shared frontend and adds one log entry per startup. Local gameplay verification covered RAC2 NTSC on Windows.",
+      "mergedAt": "2026-12-04T04:11:12Z"
+     },
+     {
+      "number": 1070,
+      "title": "fix: Android drawer, texture pack speed, travel slides and launcher fixes",
+      "author": "nickyyOO",
+      "untrustedBody": "## Before\n- Importing a PCSX2 pack on Android showed one short toast and then nothing, for minutes.\n- On the Android Games tab, \"Enable mods\" and \"Enable textures\" with their counts did not fit beside the disc and wrapped to a second row.\n- The anti-aliasing row said \"(standard graphics)\" when Enhanced graphics was on.\n- In the Android drawer, a tap on the header's Resume (or a section) also pressed the row scrolled under it.\n- The drawer's section row had only Graphics to Files. The developer sections (Inspect, Textures, Time...) had no tab.\n- A PCSX2 pack with cropped (old style) pictures composed its atlas on the render thread every time the texture came back, texel by texel: 40 to 260 ms hitches and a 32 MB upload each time.\n- `sampler_for` did a full search for every texture bind, and uniform names were hashed with libc++'s byte hash.\n- Ratchet & Clank, Kerwan to Eudora: the black \"Meanwhile...\" slides showed the last frame of the level through them. In the flight after them, a da",
+      "mergedAt": "2026-12-04T18:34:31Z"
+     },
+     {
+      "number": 1071,
+      "title": "fix: draw blur, text and embedded pictures in texture pack SVGs",
+      "author": "nickyyOO",
+      "untrustedBody": "Texture pack SVGs are now drawn with ThorVG instead of nanosvg, so blur, masks, text and embedded PNG/JPEG pictures show. Full SVG opacity maps to the game's opaque alpha (128); data-max-alpha on the svg tag changes it. A pack's fonts/ folder holds fonts for SVG text. The launcher keeps those fonts on import and export, and explains Inkscape's mesh gradient script.",
+      "mergedAt": "2026-12-04T19:10:46Z"
+     },
+     {
+      "number": 1072,
+      "title": "fix(rac2-ntsc2): hook the levels' copy of the vendor list draw",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** on NTSC v2, a mod on `rac2.vendor.draw_list` loads, but its callback never runs when a vendor opens (seen on Grelbin). NTSC works.\n\n**After:** the callback runs on NTSC v2 too.\n\n**How:** v2.00 names the levels' copy of the vendor list draw apart (`func_L00_00376D40`), and the vendor screen in a level calls that copy. Only the boot copy (`func_002FAB0C`) had the hook. The copy is now a release row in `release.json` \"extra\" \"libraries\" (carried into `libraries.tsv`), and a `copies` entry in `sdk/bindings/rac2.json`, so both copies share one hook point. No decomp C changed.\n\n**Tested:** no-disc hostgen for rac2-ntsc2: `hooks.c` now hooks both copies. `gen_binding.py --check`, `gen_reference.py --check`, `bump_api.py --check`, parity (0 problems), `test_gen_binding.py`, `test_release.py`.\n\n**Not tested:** a game run on NTSC v2 (no v2.00 disc in the cloud), a full port build, and a full `release_carry.py` rebuild (the new `libraries.tsv` lines are what it appends for the extra r",
+      "mergedAt": "2026-12-04T19:47:19Z"
+     },
+     {
+      "number": 1073,
+      "title": "feat(launcher): redesign the game page band and saves area",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** the Saves and Help panels sat side by side with the weight on the left. The Saves head and other rows wrapped to two lines in a narrow window. Enable mods and Enable textures were as tall as Play. The desktop showed the year without the region, Android showed both.\n\n**After:**\n- Saves, Backups and Logs are three tiles under the band (desktop and Android). Each shows a number and one line. The picked one opens under the row at full width.\n- The desktop band has the name on the left and the actions on the right: Play and its menu, then Mods and Textures at half width each (40 px, short names). Below 900 px the actions go under the name. The Last played line is gone.\n- \"2002 · PAL\" over the name looks the same on the desktop and Android.\n- Each save is two lines at any width, so its bolts and time stay by the planet.\n- Nothing wraps: long text ends with \"…\", and the Saves buttons show only icons when their words do not fit.\n- On Android's Games tab, Mods and Textures split the",
+      "mergedAt": "2026-12-04T20:06:16Z"
+     },
+     {
+      "number": 1074,
+      "title": "feat(launcher): let players switch a game's region",
+      "author": "nickyyOO",
+      "untrustedBody": "**Before:** only developers could switch between two discs of a game (PAL and NTSC-U). A player's second set-up replaced the first.\n\n**After:** every player with two known discs of a game can pick one from the \"2002 · PAL ▾\" chip over the game's name, on the desktop and Android. Each disc keeps its own set-up, saves and logs. A second set-up keeps the first aside, so both stay playable.\n\n**How:** the developer checks are gone from `disc_choice.rs`, `scan_discs` and `install_game`. `RegionChip` opens a menu of the discs (Menu gets `chip`, `align` and checked items). `DiscSwitch.svelte` is removed.\n\n**Tested:** `yarn verify`, `yarn test:android`, `cargo test` and `cargo clippy` in core (one test needs the rac5 submodule). The browser preview with two discs. Not tested: `src-tauri` does not build in the container (no GTK), so the desktop app and a real switch on disk were not run, and nothing on Android."
+     },
+     {
+      "number": 1075,
+      "title": "fix(tools): validate ISO 9660 directory record and name bounds",
+      "author": "Brass-Ebort",
+      "untrustedBody": "### Summary\n\nTightens directory record bounds validation in `tools/openrac_common/iso9660.py` (follow-up noted in `docs/restructure/PROGRESS.md`): `iso9660.records()` now raises `IsoError` when a record's declared length is smaller than the 33-byte fixed header, extends past the end of the directory buffer, or declares a name length that runs past the end of the record.\n\n### Changes\n\n- `tools/openrac_common/iso9660.py`: validate `length < RECORD_NAME`, `at + length > len(data)`, and `RECORD_NAME + name_len > length` in `records()`.\n- `tools/test_openrac_common.py`: add three unit tests covering each malformed record case in `IsoTests`.\n\n### Verified\n\n- `cd tools && python -m unittest test_openrac_common.IsoTests test_openrac test_dup_check -v` -> 31 tests, OK",
+      "mergedAt": "2026-12-05T15:04:27Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "Brass-Ebort",
+    "nickyyOO",
+    "pezzadev"
+   ]
+  },
+  {
+   "repo": "rac1-decomp",
+   "title": "Ratchet & Clank",
+   "branches": [
+    {
+     "name": "main",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac2-decomp",
+   "title": "Going Commando",
+   "branches": [
+    {
+     "name": "master",
+     "commits": []
+    }
+   ],
+   "commitCount": 0,
+   "pullRequests": {
+    "merged": [],
+    "opened": []
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 484,
+      "title": "FR: more accurate ps2 look  -- (may apply to all ports)",
+      "author": "gilgulgamesh"
+     }
+    ],
+    "closed": []
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": []
+  },
+  {
+   "repo": "rac3-decomp",
+   "title": "Up Your Arsenal",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "e5f9e815bfd5fe322347fc3cb8eb13bd3b897787",
+       "title": "Match the Tyhrranosis path search initialization (#216)",
+       "author": "llesieur99",
+       "date": "2026-12-04T22:42:35Z"
+      },
+      {
+       "sha": "9f021ddde2639e3a917ef83e54b132880394b450",
+       "title": "feat(levels): match the Thran impact effect (#215)",
+       "author": "llesieur99",
+       "date": "2026-12-04T21:38:54Z"
+      },
+      {
+       "sha": "f17b9eb4f87324badca7d2f31215acbda57dbccf",
+       "title": "feat(levels): match Plasma Whip flame rendering (#213)",
+       "author": "llesieur99",
+       "date": "2026-12-04T19:40:21Z"
+      },
+      {
+       "sha": "c06f506347b278d304f1d8c1f87f790bac156014",
+       "title": "Match the distance-faded quad renderer on PAL and NTSC-U (#212)",
+       "author": "llesieur99",
+       "date": "2026-12-04T16:05:28Z"
+      },
+      {
+       "sha": "ea4631aa31708bc29a61999dd45ed8132a700b72",
+       "title": "Match the boot timer with Sony EE-GCC 991111-01 (#205)",
+       "author": "llesieur99",
+       "date": "2026-12-04T15:43:26Z"
+      },
+      {
+       "sha": "f3823a7d7baae119c7c88e2ee4ffb0c8a85f6d01",
+       "title": "Keep SHA1_Update as a nonmatching draft (#184)",
+       "author": "llesieur99",
+       "date": "2026-12-04T15:14:59Z"
+      },
+      {
+       "sha": "4c26cb750525c3e540ddf96198ffbdadcc011ae6",
+       "title": "Match the scrolling quad effect renderer (#211)",
+       "author": "llesieur99",
+       "date": "2026-12-04T14:42:54Z"
+      },
+      {
+       "sha": "5f6e7e8d43e4f4413930dbf51d970dd45d3a786f",
+       "title": "Match the two-pass billboard renderer (#210)",
+       "author": "llesieur99",
+       "date": "2026-12-04T14:30:58Z"
+      },
+      {
+       "sha": "8ee68b8d35c03e85bcccc9c75133593d4a356729",
+       "title": "Match the HUD bolt counter on PAL and NTSC-U (#209)",
+       "author": "llesieur99",
+       "date": "2026-12-04T14:20:49Z"
+      },
+      {
+       "sha": "8215a0d34002a2231fa8925a8b664ba5f4e1baf1",
+       "title": "Match the multiplayer menu response handler (#208)",
+       "author": "llesieur99",
+       "date": "2026-12-04T14:12:54Z"
+      },
+      {
+       "sha": "95a9ab54832ddde40070c97ccdb1f41e5d8c9943",
+       "title": "Match the Annihilation Nation arm solver (#207)",
+       "author": "llesieur99",
+       "date": "2026-12-04T13:52:00Z"
+      },
+      {
+       "sha": "5cd79f7296f626d3b229ad0ba8c2cdf42140709c",
+       "title": "Match eight NTSC-U campaign routines and restore three shared carries (#204)",
+       "author": "ImBaedin",
+       "date": "2026-12-04T08:20:13Z"
+      },
+      {
+       "sha": "133543984a82926b23cddfcf34218b0b1bad2ae3",
+       "title": "feat(levels): match the multiplayer camera-facing beam (#203)",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:46:48Z"
+      },
+      {
+       "sha": "86099dc659a7f72e3da87634ef54f17dfa88d641",
+       "title": "feat(levels): match 19 PAL functions and verify their NTSC-U carry (#202)",
+       "author": "Lynder063",
+       "date": "2026-12-04T01:26:58Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 14,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 184,
+      "title": "Return SHA1_Update to nonmatching",
+      "author": "llesieur99",
+      "untrustedBody": "Restore the assembly-backed `SHA1_Update` in level 39 and remove the Wine requirement introduced by #183. Preserve the OpenSSL C draft and its license in the repository. The nonmatching index now links to [Veradictus's comment on #169](https://github.com/OpenRAC/rac3-decomp/pull/169#issuecomment-7244844207) and records the Wibo verification.\n\nWith [Wibo #153](https://github.com/decompals/wibo/pull/153) at `3162fbf8` and its optional model enabled, the isolated function matched in PAL and NTSC-U on both 32-bit and 64-bit builds. The complete PAL build still produced 20 different words in the function on both architectures. The complete NTSC-U link matched both original hashes after recompiling the function with 64-bit Wibo and reusing the verified objects for the other functions.\n\nThe PAL and NTSC-U reports now reflect the assembly-backed placement. Revisit the C promotion when the supported Wibo build reproduces the complete level in both editions.\n\nValidation of this draft PR on Ubunt",
+      "mergedAt": "2026-12-04T15:14:59Z"
+     },
+     {
+      "number": 202,
+      "title": "feat(levels): match 19 PAL functions (batch 4) + #196",
+      "author": "Lynder063",
+      "untrustedBody": "## Summary\n19 PAL matches (one of the 20 in 7ee60bb7, func_L39_005BAFA8, was already matched on master by #199; master's version is kept) plus #196 (func_L04_003E5940), merged with current master.\n\nMatched: func_L40_004133A8, func_L01_003B7CB8, func_L01_003AA120, func_L01_00348E30, func_L04_00355740, func_L01_00303228, func_L01_0031E3B8, func_L39_0068FFD8, func_L39_0068E160, func_L01_0031E968, func_L39_005BB950, func_003EF698 (boot_elf), func_L12_003D73C0, func_L23_003099D0, func_L01_004BB4E0, func_L01_0033B7C0, func_L01_0037F948, func_L01_003DCAA0, func_L39_006A2F50.\n\nFile cuts (new files, 8-aligned starts): L01_003B7CB8.c, L01_00303658.c, L01_0031E3B8.c + L01_0031E788.c, L12_003D73C0.c, L23_003099D0.c, L01_004BB4E0.c, L39_006A2F50.c. Line changes: L39_0068DDC8.c (@ps2as), L01_0033B7C0.c (vu0 @ps2as). Rows: divs/sq_ra as in the diff.\n\nAlso: notes and best drafts for ~40 near misses (nonmatching/), LESSONS.md \"Vidcomic join blocks\" (not a toolchain difference).\n\n## Verified\n- Full PAL ",
+      "mergedAt": "2026-12-04T01:26:58Z"
+     },
+     {
+      "number": 203,
+      "title": "feat(levels): match the multiplayer camera-facing beam",
+      "author": "llesieur99",
+      "untrustedBody": "This completes the two-instruction near miss for `func_L39_0053E300` from #202. The C reads the beam origin into a VU0 register before saving the position and subtracting the camera position. The compiler chooses the vector registers. The RGB table has an unspecified bound in small data. [Original C draft in #202](https://github.com/OpenRAC/rac3-decomp/blob/3861e87d27cde12c0d20f3e62fb153289b09ad24/nonmatching/levels/func_L39_0053E300.c)\n\nThe translation unit starts on an eight-byte boundary at each PAL placement. All 15 retail copies contain two delay words before each of the four divisions. This also retires the two superseded drafts and their index entries.\n\n## Verification\n\n- PAL levels 39 through 53 reproduce their original ELF and on-disc hashes, with the 1,088-byte compiled symbol at each expected address. All three core programs match.\n- NTSC-U levels 39 through 55 link the C, including the two US-only levels. All 54 programs match both reference hashes. Compared with master `86",
+      "mergedAt": "2026-12-04T01:46:49Z"
+     },
+     {
+      "number": 204,
+      "title": "Match eight NTSC-U campaign routines and restore three shared carries",
+      "author": "ImBaedin",
+      "untrustedBody": "## Summary\n\n- Add native NTSC-U C for eight campaign routines, including the lightning arc, Inferno crate break, Scoutbot zap, and Vid-Comic controller.\n- Restore all three campaign routines that had shared C but zero linked C placements on NTSC-U. The PAL-named globals resolve to different addresses in the NTSC-U overlay, so these routines use per-function relocation aliases.\n- Keep the PAL compiler flags for each source file and regenerate the NTSC-U coverage records.\n\n## Functions\n\n| Native NTSC-U function | PAL counterpart | NTSC-U C placements |\n| --- | --- | ---: |\n| `func_L01_002F8AE0` | `func_L01_002F8AA8` | 34 |\n| `func_L01_002FB318` | `func_L01_002FB2F0` | 34 |\n| `func_L01_0030DCE0` | `func_L01_0030DF88` | 34 |\n| `func_L01_0031DF08` | `func_L01_0031E3B8` | 34 |\n| `func_L01_0033BE30` | `func_L01_0033C520` | 34 |\n| `func_L03_003B5390` | `func_L03_003B6F98` | 6 |\n| `func_L05_003BB4D8` | `func_L05_003BD448` | 5 |\n| `func_L30_00356468` | `func_L30_00357570` | 7 |\n\nThe shared routi",
+      "mergedAt": "2026-12-04T08:20:14Z"
+     },
+     {
+      "number": 205,
+      "title": "Match the boot timer with Sony EE-GCC 991111-01",
+      "author": "llesieur99",
+      "untrustedBody": "## Boot timer\n\nReconstruct `func_00125BE8` at `0x00125BE8` in PAL and NTSC-U. The 112-byte function converts seconds and microseconds to EE bus clock ticks. It uses the same plain C formula as `TimerUSec2BusClock` in Size Matters. [RAC5 source](https://github.com/OpenRAC/rac5-sm-decomp/blob/master/src/boot/TimerUSec2BusClock.c)\n\n## Toolchain setup for review\n\nThe existing Windows 991111 compiler puts the low halves of the products in `$v1`. Retail and Sony's 991111-01 revision use `$a2`. The existing Sony driver preprocesses the file, then invokes the selected revision on the preprocessed C. The entire original object uses the measured GNU assembler and split-address settings, including the two alarm functions that follow the timer.\n\nBuilding `boot_elf` with this change requires a one-time addition of `991111-01/cc1.exe` to the existing Sony SDK directory. The draft includes the source-only recipe for producing that 2.6 MiB Windows executable from the pinned public GNU sources. The pre",
+      "mergedAt": "2026-12-04T15:43:27Z"
+     },
+     {
+      "number": 207,
+      "title": "Match the Annihilation Nation arm solver",
+      "author": "llesieur99",
+      "untrustedBody": "## Function\r\n\r\nMatch the 1,184-byte arm-aiming routine in Annihilation Nation at `0x003B3DB0` and `0x003B24C0`. It computes the target angles for the selected shoulder and elbow. `func_L07_003B46E8` walks the two shoulder and elbow layers with a stride of `0x80`. Their target vector is at offset `0x60`.\r\n\r\nThe original has one padding instruction before the first division and two before the second. The existing `2w` form preserves that second count when Ps2EeAs assembles the file. The owner keeps its existing flags.\r\n\r\n## Verification\r\n\r\n- The C body matches byte for byte on both discs. The complete PAL level 07 matches ELF SHA‑1 `1fad9b6e284d55534a7eebe6d19c4b4e37e0090a` and on-disc SHA‑1 `8421d1db9f34360069daffa0295119a584c5e5bd`. All three PAL core programs match.\r\n- All 54 rebuilt NTSC-U programs reproduce their ELF and on-disc SHA‑1 values. On current master, level 07 goes from 3,729 to 3,730 linked C functions. Its ELF SHA‑1 is `aae874a92fbe613355b215c0bbb8af6930288ed7` and its o",
+      "mergedAt": "2026-12-04T13:52:01Z"
+     },
+     {
+      "number": 208,
+      "title": "Match the multiplayer menu response handler",
+      "author": "llesieur99",
+      "untrustedBody": "## Function\r\n\r\nMatch the 1,020-byte multiplayer menu handler `func_L39_00695BA0` on PAL and `0x006934A8` on NTSC-U.\r\n\r\nOn message 7, the handler submits the selected response and then reloads the current menu manager. The original loads the same pointer through `$gp` in two branch delay slots and by absolute address on the other path. These loads resolve to `0x24d760` on PAL and `0x24d860` on NTSC-U. Reading the manager once after the response selection reproduces the instruction order.\r\n\r\nThe existing 116-byte routine `func_L39_00695B28` shares the translation unit. Both functions use one flag set for the whole file, with split addresses and Ps2EeAs.\r\n\r\n## Verification\r\n\r\n- Both C functions match at all four regional addresses when built together in the actual level 39 owner.\r\n- The Linux PAL build reproduces the three core programs and the complete multiplayer menu. The level's ELF SHA‑1 is `f89056e67decc861592e06814b4a4afffbc5decb` and its on-disc SHA‑1 is `c805172ccdc1030e865f36aed",
+      "mergedAt": "2026-12-04T14:12:55Z"
+     },
+     {
+      "number": 209,
+      "title": "Match the HUD bolt counter on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## HUD bolt counter\n\nMatch the 880-byte HUD update that rolls Ratchet’s displayed bolt count toward his current balance. The loss state is read before the gain and loss checks. The loss path updates the selected tally and the counter’s stored loss state together.\n\nPAL waits 51 frames before rolling a tally into the display. NTSC-U waits 61. The row transitions take 13 or 15 frames respectively, and the HUD visibility call receives 150 or 180. Both versions divide the pending amount by 14. These four immediate operands account for the regional instruction differences after relocation.\n\nThe PAL source was adapted from the GPL-3.0 implementation of `UpdateBoltCounter_pal` in Going Commando. [OpenRAC/rac2-decomp at b56f1b61](https://github.com/OpenRAC/rac2-decomp/blob/b56f1b6171250dda9b28c776bf1f0b6ddf76f057/src/pal/game/0028ACC0.c)\n\n## Verification\n\n- All 34 PAL placements of `func_L01_00479738` and all 34 NTSC-U placements of `func_L01_00475EE0` contain the 880 original bytes at their ex",
+      "mergedAt": "2026-12-04T14:20:49Z"
+     },
+     {
+      "number": 210,
+      "title": "Match the two-pass billboard renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Function\n\nMatch `func_L01_0031BCA0` on PAL and `func_L01_0031B848` on NTSC-U. One C implementation reproduces all 1,116 bytes in both regions. The renderer builds two camera-facing strips along the effect axis and submits them with textures 62 and 63. The supplied position is copied into the first stack quadword at entry. The four interleaved UV pairs are represented by one small-data table. The local texture lookup declarations use the signed long returned by the resident function.\n\nThis completes the existing GPL-3.0 RAC3 rendering draft. [Previous source](https://github.com/OpenRAC/rac3-decomp/blob/5cd79f7296f626d3b229ad0ba8c2cdf42140709c/nonmatching/levels/func_L01_0031BCA0.c)\n\n## Verification\n\n- All 7 PAL placements and all 7 NTSC-U placements contain the original bytes at their expected addresses in the final linked executables.\n- All 7 affected PAL levels reproduce their binary and on-disc SHA-1 values. All 54 NTSC-U programs reproduce their ELF and on-disc SHA-1 values.\n- Th",
+      "mergedAt": "2026-12-04T14:30:58Z"
+     },
+     {
+      "number": 211,
+      "title": "Match the scrolling quad effect renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Function\n\nMatch `func_L01_003A94A8` on PAL and `func_L01_003A7D20` on NTSC-U. One C implementation reproduces all 1,148 bytes in both regions. The effect submits a glow and two camera-facing textured quads. The second pass scrolls its U coordinates using the phase stored on the object. A shared read-only table holds the four UV corners in their on-disc order.\n\nThis completes the existing GPL-3.0 RAC3 rendering draft. [Previous source](https://github.com/OpenRAC/rac3-decomp/blob/5cd79f7296f626d3b229ad0ba8c2cdf42140709c/nonmatching/levels/func_L01_003A94A8.c)\n\n## Verification\n\n- All 7 PAL placements and all 7 NTSC-U placements contain the original bytes at their expected addresses in the final linked executables.\n- All 7 affected PAL levels reproduce their binary and on-disc SHA-1 values. All 54 NTSC-U programs reproduce their ELF and on-disc SHA-1 values.\n- The owning translation unit's eligible NTSC-U functions were recompiled. Verified C objects from the identical master tree were ",
+      "mergedAt": "2026-12-04T14:42:55Z"
+     },
+     {
+      "number": 212,
+      "title": "Match the distance-faded quad renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Rendering\n\nMatch `func_L01_003AEB68` on PAL and `func_L01_003AD398` on NTSC-U. The callback fades two textured strips with camera distance, scrolls their U coordinates in opposite directions and submits two glow sprites. Five effect settings need per-function names because the NTSC-U Veldin code reads them 0x40 bytes beyond the settings used by another effect. [Previous C draft](https://github.com/OpenRAC/rac3-decomp/blob/ea4631aa31708bc29a61999dd45ed8132a700b72/nonmatching/levels/func_L01_003AEB68.c)\n\n## Verification\n\n- In all ten affected levels on each disc, the final executable contains the complete 1,456-byte C function at its original address. All ten PAL levels reproduce both of their recorded SHA-1 values.\n- The official NTSC-U carry rebuilt all 54 programs and reproduced both expected SHA-1 values for each one. Its linked C records retain all 169,969 previous placements and add ten.\n- The regional progress reports each gain one function and 1,456 bytes. The repository check",
+      "mergedAt": "2026-12-04T16:05:29Z"
+     },
+     {
+      "number": 213,
+      "title": "Match the Plasma Whip flame renderer",
+      "author": "llesieur99",
+      "untrustedBody": "## Plasma Whip flame rendering\n\nThe game draws two textured quads at each active flame. The C keeps the model vertices and the submitted quads in separate banks and uses one index for both. The matrix passed to the renderer contains all four vectors in a single object.\n\nThe weapon has three upgrade bands. The middle and final bands of this effect use the same RGB value, `0x803010`. Both PS3 editions test levels 2 and 3 separately from levels 4 and above and load that color on both paths. Evaluating the retail instructions for all 256 level-byte values produced the same band and color in those two editions and all 34 PAL placements. The adjacent PAL code uses the same bands for the whip's link effects. [Adjacent Plasma Whip code](https://github.com/OpenRAC/rac3-decomp/blob/c06f506347b278d304f1d8c1f87f790bac156014/src/levels/shared/L01_003589B0.c#L181) and [Previous PAL draft](https://github.com/OpenRAC/rac3-decomp/blob/c06f506347b278d304f1d8c1f87f790bac156014/nonmatching/levels/func_L01",
+      "mergedAt": "2026-12-04T19:40:22Z"
+     },
+     {
+      "number": 215,
+      "title": "Match the Thran impact effect and restore its two helper signatures",
+      "author": "llesieur99",
+      "untrustedBody": "## Thran Asteroid Belt\n\nMatch the 1,300-byte update `func_L19_0035D2B8`. It emits two particle styles from each scratchpad sample and applies a hit record when an object enters the effect radius. The PAL level rebuild places the full C function at `0x0035D2B8`. [Previous C draft](https://github.com/OpenRAC/rac3-decomp/blob/f17b9eb4f87324badca7d2f31215acbda57dbccf/nonmatching/levels/func_L19_0035D2B8.c)\n\n## Calling conventions\n\nThe PS2 passes the floating-point and integer arguments in independent register sequences. The HD builds preserve the logical argument slots. Both the collection and standalone releases agree at the call and in the callee.\n\n| Helper | Recovered argument order |\n| --- | --- |\n| `damage_info_fill` | Record, attacker, flags, damage, direction. The PPU callee stores `f1` in the damage field and copies the direction vector from `r7`. |\n| `particle_spawn_sprite` | The first seven integer or pointer inputs, then initial size, final size and gravity, then the texture ind",
+      "mergedAt": "2026-12-04T21:38:55Z"
+     },
+     {
+      "number": 216,
+      "title": "Match the Tyhrranosis path search initialization",
+      "author": "llesieur99",
+      "untrustedBody": "## Tyhrranosis path search\r\n\r\nMatch `func_L09_003BC7F0` at `0x003BC7F0` in PAL. This function finds the paths nearest the character and its target. At a junction it seeds the search with up to four neighboring paths. Between junctions it creates an entry for each direction along the current path.\r\n\r\nThe three source files now share the eight-byte search entry. The expansion routine copies the current entry ID into a child's parent link as one byte. Reconstruction sign-extends the stored parent and stops at -1. This gives the new routine one root representation in both branches. The nearest-node call uses the project's existing pointer interface with a local copy of the position. [Previous PAL draft](https://github.com/OpenRAC/rac3-decomp/blob/9f021ddde2639e3a917ef83e54b132880394b450/nonmatching/levels/func_L09_003BC7F0.c)\r\n\r\n## Verification\r\n\r\n- The complete PAL Tyhrranosis executable is byte-identical to the local disc ELF. Its SHA-1 is `cdb30aea6a0e72f76cf4db8c41c57aa413c1aecf`. Repa",
+      "mergedAt": "2026-12-04T22:42:35Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 203,
+      "title": "feat(levels): match the multiplayer camera-facing beam",
+      "author": "llesieur99",
+      "untrustedBody": "This completes the two-instruction near miss for `func_L39_0053E300` from #202. The C reads the beam origin into a VU0 register before saving the position and subtracting the camera position. The compiler chooses the vector registers. The RGB table has an unspecified bound in small data. [Original C draft in #202](https://github.com/OpenRAC/rac3-decomp/blob/3861e87d27cde12c0d20f3e62fb153289b09ad24/nonmatching/levels/func_L39_0053E300.c)\n\nThe translation unit starts on an eight-byte boundary at each PAL placement. All 15 retail copies contain two delay words before each of the four divisions. This also retires the two superseded drafts and their index entries.\n\n## Verification\n\n- PAL levels 39 through 53 reproduce their original ELF and on-disc hashes, with the 1,088-byte compiled symbol at each expected address. All three core programs match.\n- NTSC-U levels 39 through 55 link the C, including the two US-only levels. All 54 programs match both reference hashes. Compared with master `86",
+      "mergedAt": "2026-12-04T01:46:49Z"
+     },
+     {
+      "number": 204,
+      "title": "Match eight NTSC-U campaign routines and restore three shared carries",
+      "author": "ImBaedin",
+      "untrustedBody": "## Summary\n\n- Add native NTSC-U C for eight campaign routines, including the lightning arc, Inferno crate break, Scoutbot zap, and Vid-Comic controller.\n- Restore all three campaign routines that had shared C but zero linked C placements on NTSC-U. The PAL-named globals resolve to different addresses in the NTSC-U overlay, so these routines use per-function relocation aliases.\n- Keep the PAL compiler flags for each source file and regenerate the NTSC-U coverage records.\n\n## Functions\n\n| Native NTSC-U function | PAL counterpart | NTSC-U C placements |\n| --- | --- | ---: |\n| `func_L01_002F8AE0` | `func_L01_002F8AA8` | 34 |\n| `func_L01_002FB318` | `func_L01_002FB2F0` | 34 |\n| `func_L01_0030DCE0` | `func_L01_0030DF88` | 34 |\n| `func_L01_0031DF08` | `func_L01_0031E3B8` | 34 |\n| `func_L01_0033BE30` | `func_L01_0033C520` | 34 |\n| `func_L03_003B5390` | `func_L03_003B6F98` | 6 |\n| `func_L05_003BB4D8` | `func_L05_003BD448` | 5 |\n| `func_L30_00356468` | `func_L30_00357570` | 7 |\n\nThe shared routi",
+      "mergedAt": "2026-12-04T08:20:14Z"
+     },
+     {
+      "number": 205,
+      "title": "Match the boot timer with Sony EE-GCC 991111-01",
+      "author": "llesieur99",
+      "untrustedBody": "## Boot timer\n\nReconstruct `func_00125BE8` at `0x00125BE8` in PAL and NTSC-U. The 112-byte function converts seconds and microseconds to EE bus clock ticks. It uses the same plain C formula as `TimerUSec2BusClock` in Size Matters. [RAC5 source](https://github.com/OpenRAC/rac5-sm-decomp/blob/master/src/boot/TimerUSec2BusClock.c)\n\n## Toolchain setup for review\n\nThe existing Windows 991111 compiler puts the low halves of the products in `$v1`. Retail and Sony's 991111-01 revision use `$a2`. The existing Sony driver preprocesses the file, then invokes the selected revision on the preprocessed C. The entire original object uses the measured GNU assembler and split-address settings, including the two alarm functions that follow the timer.\n\nBuilding `boot_elf` with this change requires a one-time addition of `991111-01/cc1.exe` to the existing Sony SDK directory. The draft includes the source-only recipe for producing that 2.6 MiB Windows executable from the pinned public GNU sources. The pre",
+      "mergedAt": "2026-12-04T15:43:27Z"
+     },
+     {
+      "number": 206,
+      "title": "Match the Obani Moons camera update and the vid-comic 1 glow trail",
+      "author": "llesieur99",
+      "untrustedBody": "## Obani Moons camera update\n\nComplete the 2,448-byte camera update at PAL `0x003C7B60` and NTSC-U `0x003C59E0`. The PAL draft was five instructions away. A named degrees-to-radians conversion reproduces the camera angle setup. The normal link also identifies the actual level-owned camera mode flag at `0x001DE990`. The update and its callback wrapper now take the camera argument explicitly. [Earlier PAL reconstruction](https://github.com/OpenRAC/rac3-decomp/commit/237ed5f91d825be0a722e158549f369faf6193b5)\n\nThe American version sets the timer to 300 and compares the other threshold to 20. PAL uses 250 and 17. These two constants account for all three differing immediate instructions. The native US object resolves 41 names against the level image.\n\n### Source representation for review\n\nBoth discs load the player index at offset `0x94` through the incoming saved register `$s3` before this function assigns that register. The relevant instructions are at PAL `0x003C7E80` and NTSC-U `0x003C5",
+      "mergedAt": "2026-12-06T21:30:30Z"
+     },
+     {
+      "number": 207,
+      "title": "Match the Annihilation Nation arm solver",
+      "author": "llesieur99",
+      "untrustedBody": "## Function\r\n\r\nMatch the 1,184-byte arm-aiming routine in Annihilation Nation at `0x003B3DB0` and `0x003B24C0`. It computes the target angles for the selected shoulder and elbow. `func_L07_003B46E8` walks the two shoulder and elbow layers with a stride of `0x80`. Their target vector is at offset `0x60`.\r\n\r\nThe original has one padding instruction before the first division and two before the second. The existing `2w` form preserves that second count when Ps2EeAs assembles the file. The owner keeps its existing flags.\r\n\r\n## Verification\r\n\r\n- The C body matches byte for byte on both discs. The complete PAL level 07 matches ELF SHA‑1 `1fad9b6e284d55534a7eebe6d19c4b4e37e0090a` and on-disc SHA‑1 `8421d1db9f34360069daffa0295119a584c5e5bd`. All three PAL core programs match.\r\n- All 54 rebuilt NTSC-U programs reproduce their ELF and on-disc SHA‑1 values. On current master, level 07 goes from 3,729 to 3,730 linked C functions. Its ELF SHA‑1 is `aae874a92fbe613355b215c0bbb8af6930288ed7` and its o",
+      "mergedAt": "2026-12-04T13:52:01Z"
+     },
+     {
+      "number": 208,
+      "title": "Match the multiplayer menu response handler",
+      "author": "llesieur99",
+      "untrustedBody": "## Function\r\n\r\nMatch the 1,020-byte multiplayer menu handler `func_L39_00695BA0` on PAL and `0x006934A8` on NTSC-U.\r\n\r\nOn message 7, the handler submits the selected response and then reloads the current menu manager. The original loads the same pointer through `$gp` in two branch delay slots and by absolute address on the other path. These loads resolve to `0x24d760` on PAL and `0x24d860` on NTSC-U. Reading the manager once after the response selection reproduces the instruction order.\r\n\r\nThe existing 116-byte routine `func_L39_00695B28` shares the translation unit. Both functions use one flag set for the whole file, with split addresses and Ps2EeAs.\r\n\r\n## Verification\r\n\r\n- Both C functions match at all four regional addresses when built together in the actual level 39 owner.\r\n- The Linux PAL build reproduces the three core programs and the complete multiplayer menu. The level's ELF SHA‑1 is `f89056e67decc861592e06814b4a4afffbc5decb` and its on-disc SHA‑1 is `c805172ccdc1030e865f36aed",
+      "mergedAt": "2026-12-04T14:12:55Z"
+     },
+     {
+      "number": 209,
+      "title": "Match the HUD bolt counter on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## HUD bolt counter\n\nMatch the 880-byte HUD update that rolls Ratchet’s displayed bolt count toward his current balance. The loss state is read before the gain and loss checks. The loss path updates the selected tally and the counter’s stored loss state together.\n\nPAL waits 51 frames before rolling a tally into the display. NTSC-U waits 61. The row transitions take 13 or 15 frames respectively, and the HUD visibility call receives 150 or 180. Both versions divide the pending amount by 14. These four immediate operands account for the regional instruction differences after relocation.\n\nThe PAL source was adapted from the GPL-3.0 implementation of `UpdateBoltCounter_pal` in Going Commando. [OpenRAC/rac2-decomp at b56f1b61](https://github.com/OpenRAC/rac2-decomp/blob/b56f1b6171250dda9b28c776bf1f0b6ddf76f057/src/pal/game/0028ACC0.c)\n\n## Verification\n\n- All 34 PAL placements of `func_L01_00479738` and all 34 NTSC-U placements of `func_L01_00475EE0` contain the 880 original bytes at their ex",
+      "mergedAt": "2026-12-04T14:20:49Z"
+     },
+     {
+      "number": 210,
+      "title": "Match the two-pass billboard renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Function\n\nMatch `func_L01_0031BCA0` on PAL and `func_L01_0031B848` on NTSC-U. One C implementation reproduces all 1,116 bytes in both regions. The renderer builds two camera-facing strips along the effect axis and submits them with textures 62 and 63. The supplied position is copied into the first stack quadword at entry. The four interleaved UV pairs are represented by one small-data table. The local texture lookup declarations use the signed long returned by the resident function.\n\nThis completes the existing GPL-3.0 RAC3 rendering draft. [Previous source](https://github.com/OpenRAC/rac3-decomp/blob/5cd79f7296f626d3b229ad0ba8c2cdf42140709c/nonmatching/levels/func_L01_0031BCA0.c)\n\n## Verification\n\n- All 7 PAL placements and all 7 NTSC-U placements contain the original bytes at their expected addresses in the final linked executables.\n- All 7 affected PAL levels reproduce their binary and on-disc SHA-1 values. All 54 NTSC-U programs reproduce their ELF and on-disc SHA-1 values.\n- Th",
+      "mergedAt": "2026-12-04T14:30:58Z"
+     },
+     {
+      "number": 211,
+      "title": "Match the scrolling quad effect renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Function\n\nMatch `func_L01_003A94A8` on PAL and `func_L01_003A7D20` on NTSC-U. One C implementation reproduces all 1,148 bytes in both regions. The effect submits a glow and two camera-facing textured quads. The second pass scrolls its U coordinates using the phase stored on the object. A shared read-only table holds the four UV corners in their on-disc order.\n\nThis completes the existing GPL-3.0 RAC3 rendering draft. [Previous source](https://github.com/OpenRAC/rac3-decomp/blob/5cd79f7296f626d3b229ad0ba8c2cdf42140709c/nonmatching/levels/func_L01_003A94A8.c)\n\n## Verification\n\n- All 7 PAL placements and all 7 NTSC-U placements contain the original bytes at their expected addresses in the final linked executables.\n- All 7 affected PAL levels reproduce their binary and on-disc SHA-1 values. All 54 NTSC-U programs reproduce their ELF and on-disc SHA-1 values.\n- The owning translation unit's eligible NTSC-U functions were recompiled. Verified C objects from the identical master tree were ",
+      "mergedAt": "2026-12-04T14:42:55Z"
+     },
+     {
+      "number": 212,
+      "title": "Match the distance-faded quad renderer on PAL and NTSC-U",
+      "author": "llesieur99",
+      "untrustedBody": "## Rendering\n\nMatch `func_L01_003AEB68` on PAL and `func_L01_003AD398` on NTSC-U. The callback fades two textured strips with camera distance, scrolls their U coordinates in opposite directions and submits two glow sprites. Five effect settings need per-function names because the NTSC-U Veldin code reads them 0x40 bytes beyond the settings used by another effect. [Previous C draft](https://github.com/OpenRAC/rac3-decomp/blob/ea4631aa31708bc29a61999dd45ed8132a700b72/nonmatching/levels/func_L01_003AEB68.c)\n\n## Verification\n\n- In all ten affected levels on each disc, the final executable contains the complete 1,456-byte C function at its original address. All ten PAL levels reproduce both of their recorded SHA-1 values.\n- The official NTSC-U carry rebuilt all 54 programs and reproduced both expected SHA-1 values for each one. Its linked C records retain all 169,969 previous placements and add ten.\n- The regional progress reports each gain one function and 1,456 bytes. The repository check",
+      "mergedAt": "2026-12-04T16:05:29Z"
+     },
+     {
+      "number": 213,
+      "title": "Match the Plasma Whip flame renderer",
+      "author": "llesieur99",
+      "untrustedBody": "## Plasma Whip flame rendering\n\nThe game draws two textured quads at each active flame. The C keeps the model vertices and the submitted quads in separate banks and uses one index for both. The matrix passed to the renderer contains all four vectors in a single object.\n\nThe weapon has three upgrade bands. The middle and final bands of this effect use the same RGB value, `0x803010`. Both PS3 editions test levels 2 and 3 separately from levels 4 and above and load that color on both paths. Evaluating the retail instructions for all 256 level-byte values produced the same band and color in those two editions and all 34 PAL placements. The adjacent PAL code uses the same bands for the whip's link effects. [Adjacent Plasma Whip code](https://github.com/OpenRAC/rac3-decomp/blob/c06f506347b278d304f1d8c1f87f790bac156014/src/levels/shared/L01_003589B0.c#L181) and [Previous PAL draft](https://github.com/OpenRAC/rac3-decomp/blob/c06f506347b278d304f1d8c1f87f790bac156014/nonmatching/levels/func_L01",
+      "mergedAt": "2026-12-04T19:40:22Z"
+     },
+     {
+      "number": 214,
+      "title": "Restore NTSC-U boot and level 39 C coverage",
+      "author": "ImBaedin",
+      "untrustedBody": "This batch adds the NTSC-U boot copy of a front-end routine, corrects boot function boundaries, and updates aliases for a shared wrapper.\r\n\r\n- Level 39 carry. After #219 corrected the multiplayer-menu entry, `func_L01_004D2DC8` links from shared C in 50 NTSC-U levels. Level 39 links its complete 40-byte wrapper from `func_L39_0059A638` at `0x00599368`. Two retail calls target that entry. Its neighbor `func_L01_004D3068` still links from C in all 51 placements.\r\n- Boot inventory. Both discs identify `func_00116F98` separately, start `func_0012C9A0` after the linker fill, and separate the remnant at `func_00135D00` from `func_00135D08`. The boot build now links the 484-byte `func_0012C9A0` from C at its actual entry.\r\n- Native NTSC-U boot front end. `func_U_003B5428` ports `func_003B55D8`, using the NTSC-U addresses and the argument value 10 in the corresponding front-end call. It uses the owning PAL file's flags and the existing division padding counts for this body.\r\n\r\nVerification\r\n\r\n",
+      "mergedAt": "2026-12-06T10:18:45Z"
+     },
+     {
+      "number": 215,
+      "title": "Match the Thran impact effect and restore its two helper signatures",
+      "author": "llesieur99",
+      "untrustedBody": "## Thran Asteroid Belt\n\nMatch the 1,300-byte update `func_L19_0035D2B8`. It emits two particle styles from each scratchpad sample and applies a hit record when an object enters the effect radius. The PAL level rebuild places the full C function at `0x0035D2B8`. [Previous C draft](https://github.com/OpenRAC/rac3-decomp/blob/f17b9eb4f87324badca7d2f31215acbda57dbccf/nonmatching/levels/func_L19_0035D2B8.c)\n\n## Calling conventions\n\nThe PS2 passes the floating-point and integer arguments in independent register sequences. The HD builds preserve the logical argument slots. Both the collection and standalone releases agree at the call and in the callee.\n\n| Helper | Recovered argument order |\n| --- | --- |\n| `damage_info_fill` | Record, attacker, flags, damage, direction. The PPU callee stores `f1` in the damage field and copies the direction vector from `r7`. |\n| `particle_spawn_sprite` | The first seven integer or pointer inputs, then initial size, final size and gravity, then the texture ind",
+      "mergedAt": "2026-12-04T21:38:55Z"
+     },
+     {
+      "number": 216,
+      "title": "Match the Tyhrranosis path search initialization",
+      "author": "llesieur99",
+      "untrustedBody": "## Tyhrranosis path search\r\n\r\nMatch `func_L09_003BC7F0` at `0x003BC7F0` in PAL. This function finds the paths nearest the character and its target. At a junction it seeds the search with up to four neighboring paths. Between junctions it creates an entry for each direction along the current path.\r\n\r\nThe three source files now share the eight-byte search entry. The expansion routine copies the current entry ID into a child's parent link as one byte. Reconstruction sign-extends the stored parent and stops at -1. This gives the new routine one root representation in both branches. The nearest-node call uses the project's existing pointer interface with a local copy of the position. [Previous PAL draft](https://github.com/OpenRAC/rac3-decomp/blob/9f021ddde2639e3a917ef83e54b132880394b450/nonmatching/levels/func_L09_003BC7F0.c)\r\n\r\n## Verification\r\n\r\n- The complete PAL Tyhrranosis executable is byte-identical to the local disc ELF. Its SHA-1 is `cdb30aea6a0e72f76cf4db8c41c57aa413c1aecf`. Repa",
+      "mergedAt": "2026-12-04T22:42:35Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 7295076,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16459,
+      "total": 16592
+     }
+    },
+    "after": {
+     "code": {
+      "done": 7336124,
+      "total": 7530104
+     },
+     "functions": {
+      "done": 16485,
+      "total": 16592
+     }
+    }
+   },
+   "contributors": [
+    "ImBaedin",
+    "llesieur99",
+    "Lynder063"
+   ]
+  },
+  {
+   "repo": "rac4-decomp",
+   "title": "Ratchet: Deadlocked",
+   "branches": [
+    {
+     "name": "main",
+     "commits": [
+      {
+       "sha": "7812248367e2bbc025d3495068c6a278d252a477",
+       "title": "Reconcile PAL catalogue and integrated relocation bindings",
+       "author": "llesieur99",
+       "date": "2026-12-04T02:07:07Z"
+      },
+      {
+       "sha": "8982ab2a850db441702ed28878cdb841cb2a504f",
+       "title": "Unify PAL dialog calls with shared prototype",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:40:53Z"
+      },
+      {
+       "sha": "a45db8e5942972b40080e589f0ccef923a8c8675",
+       "title": "Separate remaining PAL pool and effect globals from registration guards",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:32:13Z"
+      },
+      {
+       "sha": "20fa70c0b308883f86ac8fe93b288ed3c233d504",
+       "title": "Map shared PAL registration guards in every level",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:27:49Z"
+      },
+      {
+       "sha": "d7799192c4cb3074f59c9995e5dd714e11f4b321",
+       "title": "Merge main build automation into PR integration",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:21:13Z"
+      },
+      {
+       "sha": "b10d2809c9a99e1b8f1dce9f04a0ba9e1b8d0721",
+       "title": "Disambiguate PAL menu pointer and level 08 moby pool globals",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:21:01Z"
+      },
+      {
+       "sha": "c978572a13c5dc79e82aa3f1a076083eff68d3a0",
+       "title": "Merge pull request #200 from Shaar-games/pal-matches",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:20:47Z"
+      },
+      {
+       "sha": "9af6fdc88903065e4dc41b6bf66809aeb597a8d6",
+       "title": "Merge pull request #205 from JeremyL71/pal/jeremyl71-batch1",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:08:13Z"
+      },
+      {
+       "sha": "f23d2a36d81b66f50442e1aba30a2f8803f350ac",
+       "title": "Merge pull request #198 from chistianh/pal-oficial-22",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:07:00Z"
+      },
+      {
+       "sha": "394b3f56205a0e19982596c18357f8cf9b84d7f7",
+       "title": "Merge pull request #202 from cadelass/rules/rac3-asm-exceptions",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:06:36Z"
+      },
+      {
+       "sha": "bc6ad31d90be3c44d1f873d030b773402f19b4fc",
+       "title": "Merge pull request #201 from cadelass/decomp/ntsc-u-menu-matches",
+       "author": "llesieur99",
+       "date": "2026-12-04T01:06:11Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 11,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 198,
+      "title": "Add PAL C for 30 PAL-only functions",
+      "author": "chistianh",
+      "untrustedBody": "DESCRIPTION (paste from the next line on):\nPAL (SCES_532.85) C for 30 PAL-only functions, reserved in #112.\n\nCommits:\n- Add PAL C for 21 PAL-only resident functions: the menu and save-screen pages (func_004A6490, func_004A94E8, func_004AD740, func_004BCA50, func_004BF1A0, func_004C0600, func_004C0A58, func_004C1320, func_004C5030, func_004C5650, func_004C7798, func_004C8650, func_004CB038, func_004CB8E8, func_004CD2F0, func_004D5240), the three group selectors func_004628C0, func_004629A0 and func_00462A80, func_0045A210 and func_004FADB8.\n- Add PAL C for 9 PAL-only multiplayer menu functions: func_L00_0070E450, func_L00_00710CD8, func_L00_007135B8, func_L00_0071C118, func_L00_0076ADB8, func_L00_007715F0, func_L00_00773688, func_L00_007750B8 and the shared func_L00_00699C48.\n- Regenerate the maps and progress reports.\n\nNotes for review:\n- Globals read through $gp outside a delay slot are defined in the file that reads them, with the initial value from the PAL image: D_0021F9D0 (in both",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 200,
+      "title": "Match 604 PAL functions across menus and overlays",
+      "author": "Shaar-games",
+      "untrustedBody": "This PR adds 604 exact SCES_532.85 functions, totaling 82,504 distinct bytes.\n\n### `78d46ace` — PAL utilities and overlay helpers\n\n- L00 — `func_L00_004FF498`, `func_L00_00531840`, `func_L00_0071EA40`\n- L01 — `func_L01_004B0BD8`, `func_L01_004B0C80`, `func_L01_00530C08`\n- Shared — `func_L01_004DBA20`, `func_L01_005756D8`\n\nThe L01 ID-slot operations share a translation unit. The scene-data routines use a common declaration.\n\n### `8282a93c` — PAL menu and shared overlay helpers\n\n- L00 — `func_L00_00734A88`, `func_L00_00739470`\n- Shared — `func_L00_006F48A0`, `func_L00_007043E8`\n\nThe L00 functions use level-specific data symbols. Menu callbacks and queue callers use consistent declarations. The two shared functions match in all 14 distinct PAL overlays, including each jump-table destination for `func_L00_006F48A0`.\n\n### `d21ef190` — PAL action history and object state helpers\n\n- Resident and shared action-history searches — `func_005224B0`, `func_L00_006CDC58`, `func_L00_006CDCC0`\n- Share",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 201,
+      "title": "Match 13 NTSC-U menu functions",
+      "author": "cadelass",
+      "untrustedBody": "Adds 13 exact NTSC-U matches in one commit.\n\n- Resident menu: `func_0048A170`\n- Level 00 Multiplayer Menu: `func_L00_004F89B0`, `func_L00_004FBC20`, `func_L00_00506128`, `func_L00_00507498`, `func_L00_00507CE0`, `func_L00_00546E70`, `func_L00_00726AA8`, `func_L00_00739F70`, `func_L00_00762138`, `func_L00_00779DD0`, `func_L00_0077C5C8`, `func_L00_0077C668`\n\nAll 13 final sources compiled and matched the current NTSC-U catalogue. The relocation checker verified 58 references with zero mismatches or unresolved references. Both progress checks passed.\n\nThe legacy overlay table truncates `func_L00_00546E70` and `func_L00_00779DD0`. The current catalogue and retail ELF were used for those two comparisons. A full build and a PAL binary comparison are pending. The PAL report does not count these additions.",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 202,
+      "title": "Add vu0.h helpers and match 7 NTSC-U functions",
+      "author": "cadelass",
+      "untrustedBody": "## Summary\n\nThis PR lets matched C use a small, reviewed set of inline-asm helpers, the\nsame rule rac3-decomp follows. It adds `include/vu0.h` with three helpers\n(`qzero`, `plzcw_asm`, `abs_asm`) and lands the 5 near misses from #189 that\nwere \"exact only with inline asm\".\n\nMatched C stays plain C. Inline asm is allowed in two cases only:\n\n1. **the vector-library helpers in `include/vu0.h`**: small macros for\n   instructions that retail proves were asm in the original. Each one is\n   defined once, with its evidence written next to it;\n2. **VU0 macro-mode/COP2 code** (`lqc2`, `sqc2`, `vadd*`, …), one asm block\n   per VU0 sequence.\n\nAsm whose only job is to steer the compiler (empty fences, scheduling\nbarriers, register pins) is still not allowed, and neither is `volatile`.\n\n## Why\n\nSome instructions in this game cannot come out of SN GCC 2.95.3 from C, in\nany wording:\n\n| Retail | What the compiler gives from C | Retail count (US, `asm/`) |\n|---|---|---|\n| `sq $zero, off($x)` (quadword z",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 205,
+      "title": "Match 273 PAL-only functions (28 with @divpad, depends on #204)",
+      "author": "JeremyL71",
+      "untrustedBody": "273 PAL-only functions (SCES_532.85), all reserved in #112 (my comment there). Nineteen commits of C by family, then one commit with the regenerated maps and reports.\n\n**Depends on #204** (first commit here, `@divpad`): the functions marked `@divpad` (28) need it. Review that one first; once it is merged I will rebase this branch onto main.\n\n| Commit | Functions |\n|---|---|\n| Shared overlay (14) | `L00_005CABB0`, `L00_00601990`, `L00_00670E18`, `L00_006EFD70`, `L01_003CC778`, `L01_003D0960`, `L01_0043B970`, `L01_00441A08`, `L01_00473F98`, `L01_00654E98`, `L01_00658558`, `L02_004C73C0`, `L02_004CDEF8`, `L06_004C9A80` |\n| Menu (4) | `0054B140`, `L00_00713F30`, `L00_00757C28`, `L00_00776C80` |\n| Menu and shared overlay (11) | `0045CEE0`, `00465650`, `004BFCC8`, `004CBF90`, `004F9690`, `004FAB48`, `005120D8`, `L00_00670D68`, `L01_00442518`, `L01_00572AD8`, `L01_00653FD8` |\n| ps2eeas's nops before `div.s`, `@divpad` (4) | `00502B10`, `L00_006D57A0`, `L00_0077FA58`, `L01_004C3660` |\n| 20 mor",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 208,
+      "title": "Add complete local build and report command",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\n- Add `tools/build_all.sh` as the full local build entry point: validate both retail dumps and pinned isolated compiler profiles, build game C plus libgcc and libm, run the byte audit, and refresh US/PAL maps and reports.\n- Refuse linked output directories, clean isolated compiler scratch after each invocation, and choose bounded parallelism by default while allowing `JOBS` to override it.\n- Make `tools/build_libm.sh` fail when a configured source does not compile or its object is missing.\n- Document the full command in the README, contributor and agent workflows, and build guides; keep `tools/build.sh` for C-only iteration.\n- Add a CI syntax check for the four local build scripts. GitHub CI still validates committed reports; the private toolchain and retail dumps remain local.\n\n## Validation\n\n- `bash -n` passes in Git Bash and Ubuntu; the workflow YAML parses; `git diff --check` passes.\n- An intentional libm compiler error returns nonzero with its error visible.\n- Linked b",
+      "mergedAt": "2026-12-04T01:19:09Z"
+     },
+     {
+      "number": 209,
+      "title": "Integrate reviewed US and PAL matches with verified bindings",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nIntegrate the ready RAC4 pull requests #198, #200, #201, #202 and #205 on current main, preserving their commits and resolving shared generated files in one refreshed report set.\n\n- Combine the PAL level-00 translation unit extended independently by #200 and #205. All five functions in the combined object match their PAL retail bytes.\n- Keep #202's VU0 helper policy aligned with the shared helper practice in RAC3, while ordinary EE code remains plain C.\n- Give the PAL menu-state pointer, the level-08 and level-11 pools, and the level-14 effect float distinct C symbols from the resident init flag and shared registration guards. The PAL data-symbol table records their retail addresses and all 56 guard references across 14 level copies.\n- Recut the PAL inventory from the integrated matches, then regenerate both maps and reports. Two PAL sources now use their canonical resident names; a 116-byte aggregate that overlaps an independently matched 100-byte entry is retained in `non",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 208,
+      "title": "Add complete local build and report command",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\n- Add `tools/build_all.sh` as the full local build entry point: validate both retail dumps and pinned isolated compiler profiles, build game C plus libgcc and libm, run the byte audit, and refresh US/PAL maps and reports.\n- Refuse linked output directories, clean isolated compiler scratch after each invocation, and choose bounded parallelism by default while allowing `JOBS` to override it.\n- Make `tools/build_libm.sh` fail when a configured source does not compile or its object is missing.\n- Document the full command in the README, contributor and agent workflows, and build guides; keep `tools/build.sh` for C-only iteration.\n- Add a CI syntax check for the four local build scripts. GitHub CI still validates committed reports; the private toolchain and retail dumps remain local.\n\n## Validation\n\n- `bash -n` passes in Git Bash and Ubuntu; the workflow YAML parses; `git diff --check` passes.\n- An intentional libm compiler error returns nonzero with its error visible.\n- Linked b",
+      "mergedAt": "2026-12-04T01:19:09Z"
+     },
+     {
+      "number": 209,
+      "title": "Integrate reviewed US and PAL matches with verified bindings",
+      "author": "llesieur99",
+      "untrustedBody": "## Summary\n\nIntegrate the ready RAC4 pull requests #198, #200, #201, #202 and #205 on current main, preserving their commits and resolving shared generated files in one refreshed report set.\n\n- Combine the PAL level-00 translation unit extended independently by #200 and #205. All five functions in the combined object match their PAL retail bytes.\n- Keep #202's VU0 helper policy aligned with the shared helper practice in RAC3, while ordinary EE code remains plain C.\n- Give the PAL menu-state pointer, the level-08 and level-11 pools, and the level-14 effect float distinct C symbols from the resident init flag and shared registration guards. The PAL data-symbol table records their retail addresses and all 56 guard references across 14 level copies.\n- Recut the PAL inventory from the integrated matches, then regenerate both maps and reports. Two PAL sources now use their canonical resident names; a 116-byte aggregate that overlaps an independently matched 100-byte entry is retained in `non",
+      "mergedAt": "2026-12-04T02:10:14Z"
+     },
+     {
+      "number": 210,
+      "title": "Match 31 NET and multiplayer-menu functions",
+      "author": "ImBaedin",
+      "untrustedBody": "## Summary\n\n- Add 17 resident NET wrappers and 14 multiplayer-menu functions reconstructed from retail.\n- Correct 13 NET entry points in both region catalogues. The previous starts included remnants before the real prologue. The remnant entries remain in the inventory.\n- Replace the retained near miss for `func_01ED5428` and refresh both match maps and progress reports. NTSC-U gains 31 functions and 3,892 bytes. PAL gains 17 distinct functions and 2,100 bytes.\n\n## Functions in `aee52d5f`\n\n<details>\n<summary>Resident NET (17)</summary>\n\n- `func_01ED5220`, `func_01ED53A8`, `func_01ED5428`, `func_01ED5CB8`, `func_01ED6380`\n- `func_01ED6910`, `func_01ED6A28`, `func_01ED6E48`, `func_01ED7198`, `func_01ED72A0`\n- `func_01ED75F0`, `func_01ED79D8`, `func_01ED7AF0`, `func_01ED7CA8`, `func_01ED80F8`\n- `func_01EDB290`, `func_01EDB310`\n\n</details>\n\n<details>\n<summary>Multiplayer menu (14)</summary>\n\n- `func_L00_004F34F8`, `func_L00_0050BF38`, `func_L00_0050CA78`, `func_L00_00511728`\n- `func_L00_005",
+      "mergedAt": "2026-12-06T09:39:05Z"
+     },
+     {
+      "number": 211,
+      "title": "Match 16 PAL-only functions (one in 10 level overlays, 6 big ones)",
+      "author": "JeremyL71",
+      "untrustedBody": "Matches 16 PAL-only functions, each in a file of its own. Builds on main after #209.\n\n- One function that the retail disc carries in 10 level overlays (first commit).\n- Six big functions, 1–2.5 KB: one in the main image, five in the multiplayer menu (second commit).\n\n| Copy | File |\n|---|---|\n| `func_L01_00604E40` | `src/pal/overlays/l01_dreadzone_station/L01_00604E40.c` |\n| `func_L02_005B4FF0` | `src/pal/overlays/shared/L02_005B4FF0.c` |\n| `func_L04_005B4B98` | `src/pal/overlays/l04_sarathos_swamp/L04_005B4B98.c` |\n| `func_L05_005DADB8` | `src/pal/overlays/l05_dark_cathedral/L05_005DADB8.c` |\n| `func_L06_005ACD78` | `src/pal/overlays/shared/L06_005ACD78.c` |\n| `func_L07_0059FD50` | `src/pal/overlays/l07_valix_lighthouse/L07_0059FD50.c` |\n| `func_L10_005C2090` | `src/pal/overlays/shared/L10_005C2090.c` |\n| `func_L11_005AEE30` | `src/pal/overlays/l11_tempus_station/L11_005AEE30.c` |\n| `func_L15_005D2B50` | `src/pal/overlays/l15_control_level/L15_005D2B50.c` |\n| `func_L41_0056C970` | `sr",
+      "mergedAt": "2026-12-06T08:23:05Z"
+     },
+     {
+      "number": 212,
+      "title": "Match 43 NTSC-U functions in C (shared overlays and level 00 menu)",
+      "author": "cadelass",
+      "untrustedBody": "Matches 43 NTSC-U functions in C (11 shared overlay functions, 32 level 00 multiplayer menu functions), on top of the current `main`. Four functions from the earlier local batch (`func_L00_0059AA78`, `func_L05_004EEFE0`, `func_L41_003BD898`, `func_L41_0040E680`) were matched upstream in the meantime and are left out.\n\n### 34726a97 Match 11 shared overlay functions across L00, L01, L06 and L41\n- L00: `func_L00_006F6E68` (`-mno-split-addresses`), `func_L00_006B7FE4`\n- L01: `func_L01_004AF620` (`-mno-split-addresses`), `func_L01_004B6EB8`, `func_L01_005241D8`, `func_L01_0056FC88`, `func_L01_005B6C08`, `func_L01_0068EC48`\n- L06: `func_L06_004C7010`\n- L41: `func_L41_00411C20`, `func_L41_004438E0`\n- `func_L00_006CB868` returns a value, so its `extern` in `L01_004AF1F0.c` and `L01_006C1388.c` now says `s32` (both functions still exact).\n\n### d2806552 Document the small-table la lever\n`docs/agents/levers.md`: a table of 8 bytes or less (sized array, or a scalar indexed through its address) giv",
+      "mergedAt": "2026-12-06T09:39:06Z"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [],
+    "closed": []
+   },
+   "releases": [],
+   "progress": {
+    "before": {
+     "code": {
+      "done": 1247744,
+      "total": 5781424
+     },
+     "functions": {
+      "done": 10067,
+      "total": 18172
+     }
+    },
+    "after": {
+     "code": {
+      "done": 1252732,
+      "total": 5781424
+     },
+     "functions": {
+      "done": 10087,
+      "total": 18172
+     }
+    }
+   },
+   "contributors": [
+    "cadelass",
+    "chistianh",
+    "ImBaedin",
+    "JeremyL71",
+    "llesieur99",
+    "Shaar-games"
+   ]
+  },
+  {
+   "repo": "openrac-mods",
+   "title": "OpenRAC mods",
+   "branches": [
+    {
+     "name": "master",
+     "commits": [
+      {
+       "sha": "bf6395fa8030e567be3b9d2f3c5c2aba30528b4f",
+       "title": "Fix Ammo Max vendor detection, audio and HUD alignment on RAC2 PAL (#420)",
+       "author": "glawks",
+       "date": "2026-12-04T18:47:35Z"
+      },
+      {
+       "sha": "4d3fed7a9ac041c37e65ccd84915033df44b3256",
+       "title": "feat(index): count modpack downloads from their own files (#424)",
+       "author": "nickyyOO",
+       "date": "2026-12-04T18:18:23Z"
+      },
+      {
+       "sha": "a35149bc55cbea4fda29a8033df5ff93e75d633f",
+       "title": "fix(index): keep mods listed after revoking a version (#423)",
+       "author": "nickyyOO",
+       "date": "2026-12-04T09:59:39Z"
+      },
+      {
+       "sha": "7a2b3dc5fddc274f72014fad80898a1b318f1c19",
+       "title": "fix(tests): allow non-empty revoked index (#421)",
+       "author": "nickyyOO",
+       "date": "2026-12-04T07:30:53Z"
+      }
+     ]
+    }
+   ],
+   "commitCount": 4,
+   "pullRequests": {
+    "merged": [
+     {
+      "number": 420,
+      "title": "Fix Ammo Max vendor detection, audio and HUD alignment on RAC2 PAL",
+      "author": "glawks",
+      "untrustedBody": "Fixes Ammo Max on RAC2 PAL. The mod originally failed to load because it required the NTSC sound function address. After correcting that lookup, the PAL vendor state address and HUD alignment also needed fixes.\n- Uses the PAL sound function so the mod loads and can play purchase and rejection sounds.\n- Corrects the PAL vendor state address so Buy All can detect the vendor and purchase ammo.\n- Aligns the Buy All text and background with the panel border.\n\n**Testing**\nVerified on RAC2 PAL in Vendor Buy All that the mod loads, Buy All purchases ammo, and the purchase feedback appears inside the panel. The Ammo Max port still needs an in-game check.",
+      "mergedAt": "2026-12-04T18:47:35Z"
+     },
+     {
+      "number": 421,
+      "title": "fix(tests): allow non-empty revoked index",
+      "author": "nickyyOO",
+      "untrustedBody": "## Summary\n\nFix the unit test that assumes `index/revoked.json` is always empty.\n\n## Changes\n\n- Replace the empty list assertion with a list type check.\n- Allow revoked entries to be added without requiring test updates.\n- Keep production index data unchanged.\n\n## Why\n\nThe previous test failed whenever a mod version was added to `revoked.json`, causing unrelated PR checks to fail.\n\nThis change makes the test independent of the number of revoked entries.",
+      "mergedAt": "2026-12-04T07:30:53Z"
+     },
+     {
+      "number": 423,
+      "title": "fix(index): keep mods listed after revoking a version",
+      "author": "nickyyOO",
+      "untrustedBody": "## Summary\n\nFixes an issue where revoking a single mod version could hide the entire mod from the index.\n\n- Skip revoked versions when building the mod index.\n- Keep older, non-revoked versions available.\n- Prevent revoked versions from triggering `held` on the entire mod.\n- Preserve revocation metadata in the generated index.\n- Apply the same logic to maintainer and author revocations.\n\n## Testing\n\n- [x] Added a regression test for revoking the latest version while keeping older versions listed.\n\nFixes #414",
+      "mergedAt": "2026-12-04T09:59:40Z"
+     },
+     {
+      "number": 424,
+      "title": "feat(index): count modpack downloads from their own files",
+      "author": "nickyyOO",
+      "untrustedBody": "Each pack version gets a small pack-<id>-<version>.json on the index release, named in the index as the version's file. The launcher reads it when it installs the pack, so its download count is the pack's.",
+      "mergedAt": "2026-12-04T18:18:23Z"
+     }
+    ],
+    "opened": [
+     {
+      "number": 420,
+      "title": "Fix Ammo Max vendor detection, audio and HUD alignment on RAC2 PAL",
+      "author": "glawks",
+      "untrustedBody": "Fixes Ammo Max on RAC2 PAL. The mod originally failed to load because it required the NTSC sound function address. After correcting that lookup, the PAL vendor state address and HUD alignment also needed fixes.\n- Uses the PAL sound function so the mod loads and can play purchase and rejection sounds.\n- Corrects the PAL vendor state address so Buy All can detect the vendor and purchase ammo.\n- Aligns the Buy All text and background with the panel border.\n\n**Testing**\nVerified on RAC2 PAL in Vendor Buy All that the mod loads, Buy All purchases ammo, and the purchase feedback appears inside the panel. The Ammo Max port still needs an in-game check.",
+      "mergedAt": "2026-12-04T18:47:35Z"
+     },
+     {
+      "number": 421,
+      "title": "fix(tests): allow non-empty revoked index",
+      "author": "nickyyOO",
+      "untrustedBody": "## Summary\n\nFix the unit test that assumes `index/revoked.json` is always empty.\n\n## Changes\n\n- Replace the empty list assertion with a list type check.\n- Allow revoked entries to be added without requiring test updates.\n- Keep production index data unchanged.\n\n## Why\n\nThe previous test failed whenever a mod version was added to `revoked.json`, causing unrelated PR checks to fail.\n\nThis change makes the test independent of the number of revoked entries.",
+      "mergedAt": "2026-12-04T07:30:53Z"
+     },
+     {
+      "number": 423,
+      "title": "fix(index): keep mods listed after revoking a version",
+      "author": "nickyyOO",
+      "untrustedBody": "## Summary\n\nFixes an issue where revoking a single mod version could hide the entire mod from the index.\n\n- Skip revoked versions when building the mod index.\n- Keep older, non-revoked versions available.\n- Prevent revoked versions from triggering `held` on the entire mod.\n- Preserve revocation metadata in the generated index.\n- Apply the same logic to maintainer and author revocations.\n\n## Testing\n\n- [x] Added a regression test for revoking the latest version while keeping older versions listed.\n\nFixes #414",
+      "mergedAt": "2026-12-04T09:59:40Z"
+     },
+     {
+      "number": 424,
+      "title": "feat(index): count modpack downloads from their own files",
+      "author": "nickyyOO",
+      "untrustedBody": "Each pack version gets a small pack-<id>-<version>.json on the index release, named in the index as the version's file. The launcher reads it when it installs the pack, so its download count is the pack's.",
+      "mergedAt": "2026-12-04T18:18:23Z"
+     },
+     {
+      "number": 426,
+      "title": "List bestiary",
+      "author": "openrac-bot[bot]",
+      "untrustedBody": "From #425, checked by the listing bot. @OpenRAC/maintainers, please review.\n\nCloses #425"
+     }
+    ]
+   },
+   "issues": {
+    "opened": [
+     {
+      "number": 422,
+      "title": "Held: space-voyages 0.9.0-preview.4",
+      "author": "openrac-bot[bot]"
+     },
+     {
+      "number": 425,
+      "title": "Submit: Bestiary / Bestiario",
+      "author": "noire342"
+     }
+    ],
+    "closed": [
+     {
+      "number": 419,
+      "title": "The mod index build failed",
+      "author": "openrac-bot[bot]"
+     }
+    ]
+   },
+   "releases": [],
+   "progress": null,
+   "contributors": [
+    "glawks",
+    "nickyyOO"
+   ]
+  }
+ ]
+}
