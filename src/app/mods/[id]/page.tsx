@@ -173,7 +173,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
   // Relative links in the page text point next to the file it came from, the changelogs' into the mod's folder, at the release shown.
   const where = repoLinks(mod, v?.tag);
   const install = !revokedAll && !held && v && (
-    <InstallButton mods={[{ id: mod.id }]} game={gameOf(mod.games)} label={mod.type === "pack" ? "Install modpack" : "Install"} devOnly={works !== "release"} />
+    <InstallButton mods={[{ id: mod.id }]} game={gameOf(mod.games)} label={mod.type === "pack" ? "Install modpack" : mod.type === "map" ? "Install map" : "Install"} devOnly={works !== "release"} />
   );
 
   const ld = modLd(site, {
@@ -191,7 +191,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
   const perGame = [...new Set(shownMods.flatMap((m) => Object.keys(m.games)))]
     .map((g) => ({ id: g, n: shownMods.filter((m) => m.games[g]).length }))
     .sort((a, b) => b.n - a.n);
-  const kind = mod.type === "native" ? "⚠ Runs code" : mod.type === "script" ? "⚙ Script" : mod.type === "pack" ? "▤ Modpack" : "◫ Data pack";
+  const kind = mod.type === "native" ? "⚠ Runs code" : mod.type === "script" ? "⚙ Script" : mod.type === "pack" ? "▤ Modpack" : mod.type === "map" ? "◇ Map" : "◫ Data pack";
   const discs = discNames(mod.games); // each kept whole on one line: no break inside "NTSC-U"
   const row = (k: string, x: ReactNode) =>
     x ? (
@@ -332,7 +332,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
                 <dl className="text-[14.5px]">
                   {[
                     ["Label", mod.trust ? <span className="grid justify-items-start gap-1.5"><TrustBadge trust={mod.trust} boxed /><span>{TRUST_LABEL[mod.trust].hint}</span></span> : "Not stated by this list"],
-                    ["Runs", mod.type === "native" ? "Code on your computer, outside the game's sandbox" : mod.type === "script" ? "Scripts in the game's sandbox: they can only change the game" : "Nothing: it only adds files"],
+                    ["Runs", mod.type === "native" ? "Code on your computer, outside the game's sandbox" : mod.type === "script" ? "Scripts in the game's sandbox: they can only change the game" : mod.type === "map" ? "Nothing: the launcher builds the level from your own disc" : "Nothing: it only adds files"],
                     ["Built", v?.built === "ci" ? <>Built by CI from tag <code className="rounded bg-ink-deep px-1.5 py-0.5 text-[13px] text-gold">{v.tag}</code></> : v?.built === "hand" ? "Uploaded by its author, not built by CI" : null],
                     ["Can reach", v?.scan ? (v.scan.labels.length ? <span className="flex flex-wrap gap-1.5">{v.scan.labels.map((l) => <span key={l} className="rounded bg-ink-deep px-2 py-0.5 text-[13px] text-soft">{l}</span>)}</span> : "Nothing outside the game") : null],
                     [v ? `New in ${v.version}` : "New", v?.scan ? (v.scan.new.length ? v.scan.new.join(", ") : "Nothing new it can reach") : null],
@@ -471,7 +471,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
                 {row("Downloads", formatNumber(mod.downloads))}
                 {row(gameIds.length > 1 ? "Games" : "Game", gameIds.map(gameLabel).join(", "))}
                 {row("Discs", discs.length > 0 && discs.map((d, i) => <Fragment key={d}>{i > 0 && ", "}<span className="whitespace-nowrap">{d}</span></Fragment>))}
-                {row("Systems", Object.keys(v?.platforms ?? {}).map((p) => PLATFORM_LABEL[p] ?? p).join(", ") || (mod.type === "pack" ? "Any" : null))}
+                {row("Systems", Object.keys(v?.platforms ?? {}).map((p) => PLATFORM_LABEL[p] ?? p).join(", ") || (mod.type === "pack" || mod.type === "map" ? "Any" : null))}
                 {row("Size", v?.size ? formatSize(v.size) : null)}
                 {row("License", mod.license ?? "Not stated")}
                 {row("Interface", v?.api ? `${v.api}${apiFits(v.api, catalog.ports.stable.api) ? " (release ✓)" : apiFits(v.api, catalog.ports.dev.api) ? " (dev build)" : ""}` : null)}
@@ -511,6 +511,7 @@ export default async function ModPage(props: PageProps<"/mods/[id]">) {
             </section>
             <div className="grid gap-2 text-[14px] text-dim">
               {mod.type === "native" && <p className="text-soft">⚠ Runs native code on your computer. Every file is checked against the signed mod list before use.</p>}
+              {mod.type === "map" && <p className="text-soft">A map holds no game files: the launcher builds it from your own disc. It needs a launcher that installs maps; if Install says the map is not listed, update the launcher.</p>}
               <p>Install opens the OpenRAC launcher, which adds what the mod needs and keeps it up to date.</p>
               <a href={CONTENT_RULES} className="text-dim">
                 Report a problem with this listing

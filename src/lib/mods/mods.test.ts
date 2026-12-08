@@ -249,6 +249,26 @@ test("community.json is optional: its failure is no error, its mods join the lis
   assert.equal(quiet.catalog.stale, false);
 });
 
+test("maps.json is optional too, and its maps join the list as maps", async () => {
+  const { slim } = await import("./slim.ts");
+  const main = "https://x.test/index/index.json";
+  const maps = "https://x.test/index/maps.json";
+  const base = structuredClone(fixture.mods[0]);
+  const v = { ...base.versions[0], api: null, platforms: {}, requires: [], conflicts: [], games: { rac1: ["pal"] }, maps: { pal: { asset: "museum-1.0.0-pal.openrac-map", sha256: "a".repeat(64), size: 10, mapId: "museum.0a1b2c3d" } } };
+  const museum = { ...base, id: "museum", type: "map" as const, games: { rac1: ["pal"] }, versions: [v] };
+  const both: Fetcher = async (url) => (url === maps ? { ...structuredClone(fixture), mods: [museum] } : structuredClone(fixture));
+  const got = await loadCatalog([main, maps], both, NOW, new Map());
+  const m = got.catalog.mods.find((x) => x.id === "museum")!;
+  assert.equal(m.type, "map");
+  assert.equal(slim(m, got.catalog).works, "release");
+  const failing: Fetcher = async (url) => {
+    if (url === maps) throw new Error("404");
+    return structuredClone(fixture);
+  };
+  const quiet = await loadCatalog([main, maps], failing, NOW, new Map());
+  assert.equal(quiet.error, undefined);
+});
+
 test("labels: held mods are not shown; the label reaches the card", async () => {
   const { isShown } = await import("./logic.ts");
   const { slim } = await import("./slim.ts");
@@ -295,6 +315,7 @@ test("MOD_INDEXES is a comma list with a default", () => {
   assert.deepEqual(indexUrls(undefined), [
     "https://github.com/OpenRAC/openrac-mods/releases/download/index/index.json",
     "https://github.com/OpenRAC/openrac-mods/releases/download/index/community.json",
+    "https://github.com/OpenRAC/openrac-mods/releases/download/index/maps.json",
   ]);
   assert.deepEqual(indexUrls(" a , ,b"), ["a", "b"]);
 });

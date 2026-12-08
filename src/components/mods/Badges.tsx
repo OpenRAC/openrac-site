@@ -10,11 +10,12 @@ const TYPE_STYLE: Record<ModType, string> = {
   native: "bg-amber/20 text-gold",
   data: "bg-ink-deep text-soft",
   pack: "bg-discord/15 text-discord",
+  map: "bg-ink-deep text-soft",
 };
 
 export function TypeBadge({ type }: { type: ModType }) {
   return (
-    <span className={`${pill} flex-none ${TYPE_STYLE[type]}`} title={type === "native" ? "Runs native code on your computer" : type === "script" ? "Runs scripts in the game's sandbox" : undefined}>
+    <span className={`${pill} flex-none ${TYPE_STYLE[type]}`} title={type === "native" ? "Runs native code on your computer" : type === "script" ? "Runs scripts in the game's sandbox" : type === "map" ? "A level made in OpenRAC Editor, built from your own disc" : undefined}>
       {type === "native" && <span aria-hidden>⚠</span>}
       <span className="truncate">{TYPE_LABEL[type]}</span>
     </span>

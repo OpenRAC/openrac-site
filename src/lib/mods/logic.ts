@@ -265,7 +265,7 @@ export const youtubeThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefa
 
 // ---------- words ----------
 
-export const TYPE_LABEL: Record<ModType, string> = { script: "Script", native: "Native", data: "Data pack", pack: "Modpack" };
+export const TYPE_LABEL: Record<ModType, string> = { script: "Script", native: "Native", data: "Data pack", pack: "Modpack", map: "Map" };
 export const IMPACT_LABEL: Record<Impact, string> = {
   cosmetic: "Cosmetic only",
   gameplay: "Changes gameplay",

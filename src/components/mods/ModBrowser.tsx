@@ -52,7 +52,9 @@ export function Kind({ mod }: { mod: SlimMod }) {
         ? ["⚙", "Script"]
         : mod.type === "pack"
           ? ["▤", `Modpack · ${mod.requires.length} mod${mod.requires.length === 1 ? "" : "s"}`]
-          : ["◫", "Data pack"];
+          : mod.type === "map"
+            ? ["◇", "Map"]
+            : ["◫", "Data pack"];
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13.5px] text-soft" title={mod.type === "native" ? "Runs native code on your computer" : undefined}>
       <b aria-hidden className={`w-3.5 text-center font-normal ${mod.type === "native" ? "text-amber" : "text-dim"}`}>
@@ -241,7 +243,7 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
   const discs = useMemo(() => [...new Set(inGame.flatMap((m) => m.games[game]))], [inGame, game]);
 
   // Each filter, so a group's counts can leave its own filter out (as a shop's sidebar does).
-  const passCat = (m: SlimMod) => (!cat ? true : cat === "packs" ? m.type === "pack" : m.tags.includes(cat));
+  const passCat = (m: SlimMod) => (!cat ? true : cat === "packs" ? m.type === "pack" : cat === "maps" ? m.type === "map" : m.tags.includes(cat));
   const passTrust = (m: SlimMod) => !labelled || (!!m.trust && trustOn.has(m.trust));
   const passDisc = (m: SlimMod) => !discOn.size || m.games[game]?.some((d) => discOn.has(d));
   const passDev = (m: SlimMod) => dev || m.works === "release";
@@ -331,6 +333,12 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
           <button type="button" aria-pressed={cat === "packs"} onClick={() => setParam("cat", cat === "packs" ? null : "packs")} className={sideItem(cat === "packs")}>
             Modpacks
             <Count n={countBy((m) => m.type === "pack" && passTrust(m) && passDisc(m))} />
+          </button>
+        )}
+        {countBy((m) => m.type === "map") > 0 && (
+          <button type="button" aria-pressed={cat === "maps"} onClick={() => setParam("cat", cat === "maps" ? null : "maps")} className={sideItem(cat === "maps")}>
+            Maps
+            <Count n={countBy((m) => m.type === "map" && passTrust(m) && passDisc(m))} />
           </button>
         )}
       </SideGroup>

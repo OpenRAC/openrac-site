@@ -15,12 +15,14 @@ import type { ListedMod, Mod, ModCatalog, ModIndex, Port } from "./types.ts";
 export const DEFAULT_INDEX = "https://github.com/OpenRAC/openrac-mods/releases/download/index/index.json";
 /** New Not checked mods, published beside index.json only while there are some: a failed fetch of it is not an error. */
 export const COMMUNITY_INDEX = "https://github.com/OpenRAC/openrac-mods/releases/download/index/community.json";
-const optional = (url: string) => url.endsWith("/community.json");
+/** The shared maps (levels made in OpenRAC Editor), beside index.json: a failed fetch of it is not an error either. */
+export const MAPS_INDEX = "https://github.com/OpenRAC/openrac-mods/releases/download/index/maps.json";
+const optional = (url: string) => url.endsWith("/community.json") || url.endsWith("/maps.json");
 const CACHE_MS = 300_000;
 const TIMEOUT_MS = 10_000;
 
 export const indexUrls = (env = process.env.MOD_INDEXES) =>
-  (env ?? `${DEFAULT_INDEX},${COMMUNITY_INDEX}`)
+  (env ?? `${DEFAULT_INDEX},${COMMUNITY_INDEX},${MAPS_INDEX}`)
     .split(",")
     .map((u) => u.trim())
     .filter(Boolean);

@@ -11,13 +11,24 @@ export default function Sheet({ open, onClose, title, children, actions, wide = 
   const ref = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const opener = useRef<Element | null>(null);
+  const closed = useRef(true);
   const id = useId();
+
+  // Esc fires `cancel` at once but `close` a task later, so a reload right after Esc could miss onClose.
+  // Finish on whichever comes first, once per opening.
+  const finish = () => {
+    if (closed.current) return;
+    closed.current = true;
+    onClose();
+    (opener.current as HTMLElement | null)?.focus?.();
+  };
 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (open && !d.open) {
       opener.current = document.activeElement;
+      closed.current = false;
       d.showModal();
       heading.current?.focus();
     } else if (!open && d.open) {
@@ -29,10 +40,8 @@ export default function Sheet({ open, onClose, title, children, actions, wide = 
     <dialog
       ref={ref}
       aria-labelledby={id}
-      onClose={() => {
-        onClose();
-        (opener.current as HTMLElement | null)?.focus?.();
-      }}
+      onCancel={finish}
+      onClose={finish}
       // A click on the backdrop (the dialog box itself, outside its content) closes it.
       onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
       className={`m-sheet m-0 mt-auto w-full max-w-none overflow-hidden rounded-t-xl bg-ink p-0 text-text shadow-[0_24px_80px_rgb(0_0_0/0.6)] ring-1 ring-white/10 backdrop:bg-black/70 backdrop:backdrop-blur-[3px] min-[821px]:m-auto min-[821px]:rounded-xl ${wide ? "min-[821px]:max-w-[720px]" : "min-[821px]:max-w-[520px]"}`}
