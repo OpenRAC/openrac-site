@@ -1,0 +1,25 @@
+# Unit tests, npm audit, a production build and the browser tests (Playwright's Chromium), fed by
+# the fixture indexes, never the network. .crow/scripts/ci.sh test.
+labels:
+  platform: linux/amd64
+
+when:
+  - event: push
+    branch: queue/main
+  - event: manual
+    evaluate: '(MOD_DOCS ?? "false") != "true" && (NEWS ?? "false") != "true" && (WAYBACK ?? "false") != "true" && ((ONLY ?? "") == "" || CI_WORKFLOW_NAME in split(ONLY, ","))'
+
+# Crow's own clone, pinned by digest.
+clone:
+  - name: clone
+    image: codefloe.com/crow-plugins/clone:1.2.3@sha256:928b804d6a397a222479020221b7ff1621ef322ed33b7b4b3f389fb6de3b03c7
+    settings:
+      depth: 0
+      partial: false
+      lfs: false
+
+steps:
+  - name: test
+    image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+    commands:
+      - bash .crow/scripts/ci.sh test
