@@ -77,7 +77,7 @@ Reports have no pictures. The website shows each game's own art, and game screen
 | `news/data/index.json` | `news/tools/build_index.py` | Every week and day |
 | `news/reports/<week>/report.json` | a person and their AI | The written report |
 
-A GitHub job collects each finished week on Monday morning. Never edit `news/data/` by hand.
+A CI job collects each finished week on Monday morning. Never edit `news/data/` by hand.
 
 A day is 00:00 to 23:59 UTC, and a week runs Monday to Sunday. A commit counts on the day it landed on the branch's first-parent line, so commits from a merged side branch are not counted separately.
 
