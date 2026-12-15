@@ -145,7 +145,7 @@ function Pick({ mod, why }: { mod: SlimMod; why: PickReason }) {
   const reason = why === "rising" ? `New · +${formatCount(mod.downloads7d)} this week` : `Popular · ${formatCount(mod.downloads)} total`;
   return (
     <Link href={`/mods/${mod.id}`} prefetch={false} className="m-pick d-card d-card-link grid grid-cols-[42%_minmax(0,1fr)] overflow-hidden no-underline">
-      <span className="m-thumb block overflow-hidden">{mod.card ? <ModImage img={mod.card} sizes="200px" className="aspect-video size-full object-cover" /> : <span aria-hidden className="block aspect-video bg-no-picture" />}</span>
+      <span className="m-thumb block overflow-hidden">{mod.card ? <ModImage img={mod.card} sizes="200px" className="aspect-video size-full object-cover" /> : <span aria-hidden className="block aspect-video size-full bg-no-picture" />}</span>
       <span className="grid min-w-0 content-center gap-0.5 px-4 py-3">
         <span className="truncate text-[12.5px] text-dim">{reason}</span>
         <span className="truncate text-[15px] font-semibold text-hi">{mod.name}</span>
