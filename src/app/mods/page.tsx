@@ -87,7 +87,6 @@ export default async function ModsPage() {
           <ModBrowser
             mods={mods}
             now={now}
-            picks={catalog.picks?.games ?? {}}
             notice={
               catalog.stale && (
                 <p className="mb-6 rounded-lg border-l-2 border-brand bg-brand/10 px-4 py-3 text-[14.5px] text-soft">

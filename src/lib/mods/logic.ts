@@ -190,6 +190,44 @@ export function sortMods<T extends Pick<Mod, "name" | "downloads" | "downloads7d
   });
 }
 
+// ---------- this week's picks ----------
+
+export const PICKS = 3;
+/** A mod this young can be "new and rising". */
+const NEW_DAYS = 30;
+/** At most this many rising mods, so the most downloaded always keep a place. */
+const RISING = 2;
+
+type Pickable = Pick<Mod, "id" | "downloads" | "downloads7d" | "created" | "games"> & { trust?: Trust; works: Works };
+export type PickReason = "rising" | "popular";
+
+/** Downloads a day over the last week, or over the mod's whole life when it is younger than a week. */
+export function risingRate(mod: Pick<Mod, "downloads7d" | "created">, now: number): number {
+  const age = (now - Date.parse(mod.created)) / DAY;
+  return mod.downloads7d / Math.min(7, Math.max(1, age || 0));
+}
+
+/**
+ * "This week" on /mods: three mods checked by OpenRAC (OpenRAC, Verified, Trusted) that work with
+ * the released launcher. First up to two new mods (under 30 days) that gain players fastest, then
+ * the most downloaded. Ties go by id, so the same data always gives the same picks. Fewer than three
+ * only when the game has fewer checked mods.
+ */
+export function weeklyPicks<T extends Pickable>(mods: T[], game: string, now: number): { mod: T; why: PickReason }[] {
+  const pool = mods.filter((m) => m.games[game] && m.trust && CHECKED.includes(m.trust) && m.works === "release");
+  const byId = (a: T, b: T) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  const rising = pool
+    .filter((m) => now - Date.parse(m.created) < NEW_DAYS * DAY && m.downloads7d > 0)
+    .sort((a, b) => risingRate(b, now) - risingRate(a, now) || b.downloads - a.downloads || byId(a, b))
+    .slice(0, RISING)
+    .map((mod) => ({ mod, why: "rising" as const }));
+  const popular = pool
+    .filter((m) => !rising.some((r) => r.mod === m))
+    .sort((a, b) => b.downloads - a.downloads || b.downloads7d - a.downloads7d || byId(a, b))
+    .map((mod) => ({ mod, why: "popular" as const }));
+  return [...rising, ...popular].slice(0, PICKS);
+}
+
 /** Mods new or updated in the last two weeks, for the "New & updated" row. */
 export const isFresh = (mod: Pick<Mod, "created" | "updated">, now: number) => now - Date.parse(mod.updated) < 14 * DAY || now - Date.parse(mod.created) < 14 * DAY;
 

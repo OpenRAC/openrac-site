@@ -130,7 +130,6 @@ export function merge(indexes: ModIndex[], now: number, stale = false): ModCatal
     revoked: indexes.flatMap((i) => i.revoked),
     ports: first?.ports ?? { stable: NO_PORT, dev: NO_PORT },
     tags: [...new Set(indexes.flatMap((i) => i.tags))],
-    ...(first?.picks && { picks: first.picks }),
     generated: first?.generated ?? null,
     stale: stale || indexes.some((i) => Date.parse(i.expires) < now),
   };
