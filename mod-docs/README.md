@@ -4,7 +4,7 @@
 interface, the C++ layer, the Luau API, every hook point), a changelog, and tools to learn with (a
 hook explorer that writes a starting mod, a manifest builder that checks as you type).
 
-Nothing here is written by hand. The SDK lives in [OpenRAC/OpenRAC](https://github.com/OpenRAC/OpenRAC)
+Nothing here is written by hand. The SDK lives in [OpenRAC/OpenRAC](https://git.openrac.dev/OpenRAC/OpenRAC)
 under `sdk/`, and each SDK release is a tag `sdk-v<version>` there. `tools/build.py` reads every such
 tag and writes one file per release:
 

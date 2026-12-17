@@ -43,8 +43,8 @@ function projects(): Entry[] {
     t: listName(p),
     k: "Project",
     h: "/#progress",
-    d: [p.platform, p.year, p.repo].filter(Boolean).join(" · "),
-    a: [p.id, p.tag, p.region, p.repo?.replace("/", " "), ...(p.maintainers ?? []), NICKNAMES[p.id], "decompilation decomp"].filter(Boolean).join(" "),
+    d: [p.platform, p.year, p.forge ?? p.repo].filter(Boolean).join(" · "),
+    a: [p.id, p.tag, p.region, p.repo?.replace("/", " "), p.forge?.replace("/", " "), ...(p.maintainers ?? []).flatMap((m) => [m.login, m.aka]), NICKNAMES[p.id], "decompilation decomp"].filter(Boolean).join(" "),
   }));
 }
 

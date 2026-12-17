@@ -24,7 +24,7 @@ FROM base AS run
 LABEL org.opencontainers.image.title="OpenRAC website" \
       org.opencontainers.image.description="Progress hub for the community decompilations of the Ratchet & Clank series" \
       org.opencontainers.image.url="https://openrac.dev" \
-      org.opencontainers.image.source="https://github.com/OpenRAC/openrac-site" \
+      org.opencontainers.image.source="https://git.openrac.dev/OpenRAC/openrac-site" \
       org.opencontainers.image.licenses="MIT"
 ENV NODE_ENV=production \
     PORT=3000 \

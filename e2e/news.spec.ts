@@ -24,7 +24,7 @@ test("/news lists the reports, the weeks waiting for one and the latest facts", 
   // A week with no report is listed, and an unfinished one is not there at all.
   await expect(page.getByRole("link", { name: /Week 43, 2026/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Week 46, 2026/ })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Help write one" })).toHaveAttribute("href", /openrac-site\/blob\/main\/news\/CONTRIBUTING\.md$/);
+  await expect(page.getByRole("link", { name: "Help write one" })).toHaveAttribute("href", /openrac-site\/src\/branch\/main\/news\/CONTRIBUTING\.md$/);
   await page.getByRole("link", { name: "Ratchet & Clank reaches 100% matched" }).click();
   await expect(page).toHaveURL(new RegExp(`/news/${WEEK}$`));
 });
@@ -38,7 +38,7 @@ test("a reported week: the conclusion first, who wrote it, sources and project s
   await expect(brief).toContainText("@Lynder063");
   await expect(brief).toContainText("Claude Code");
   await expect(brief).toContainText("Based on 4 linked pull requests and issues.");
-  await expect(brief.getByRole("link", { name: "Report a mistake" })).toHaveAttribute("href", "https://github.com/OpenRAC/openrac-site/issues");
+  await expect(brief.getByRole("link", { name: "Report a mistake" })).toHaveAttribute("href", "https://git.openrac.dev/OpenRAC/openrac-site/issues");
   // The sources are on show, with real titles, without a click.
   await expect(page.getByText("Sources (4)")).toBeVisible();
   await expect(page.locator("details[open]").getByText("Match the last 11 functions")).toBeVisible();

@@ -1,6 +1,6 @@
 import { Arrow } from "@/components/ui/icons";
 import Section, { SUBHEADING } from "@/components/ui/Section";
-import { listName, PROJECTS } from "@/lib/projects";
+import { listName, PROJECTS, repoName } from "@/lib/projects";
 
 /** "Resources": each project's guide, the tools the projects use, and related community work. */
 type Resource = { title: string; href: string; text: string };
@@ -48,7 +48,7 @@ function ResourceList({ title, items }: { title: string; items: Resource[] }) {
 export default function Resources() {
   // Each project's own introduction, so newcomers start from the people who know that game best.
   const guides = PROJECTS.flatMap((p) =>
-    p.guide && p.repo ? [{ title: listName(p), href: p.guide.url, text: `${p.guide.label} · ${p.repo.split("/")[1]}` }] : [],
+    p.guide && p.repo ? [{ title: listName(p), href: p.guide.url, text: `${p.guide.label} · ${repoName(p)}` }] : [],
   );
   return (
     <Section id="resources" title="Resources" sub="Tools, guides and related work that decompilation projects like these rely on.">

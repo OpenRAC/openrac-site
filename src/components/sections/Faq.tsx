@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Section from "@/components/ui/Section";
-import { ALSO_WORKED_ON, DISCORD_URL, PROJECTS } from "@/lib/projects";
+import { ALSO_WORKED_ON, DISCORD_URL, FORGE, PROJECTS, repoName, repoUrl } from "@/lib/projects";
 
 /** Every listed game with the projects working on it (from PROJECTS and ALSO_WORKED_ON), so it never goes stale. */
 function OtherTitles() {
@@ -10,7 +10,7 @@ function OtherTitles() {
     const own = PROJECTS.filter((g) => g.name === name);
     return {
       game: own[0],
-      projects: [...own.map((g) => ({ repo: g.repo, region: g.region })), ...ALSO_WORKED_ON.filter((o) => own.some((g) => g.id === o.game))],
+      projects: [...own.map((g) => ({ repo: g.repo, forge: g.forge, region: g.region })), ...ALSO_WORKED_ON.filter((o) => own.some((g) => g.id === o.game))],
     };
   });
   return (
@@ -30,8 +30,8 @@ function OtherTitles() {
             <span className="flex flex-wrap gap-x-3 gap-y-1 sm:ml-auto">
               {projects.map((p) =>
                 p.repo ? (
-                  <a key={p.repo} href={`https://github.com/${p.repo}`} className="text-[15px] text-amber no-underline hover:underline">
-                    {p.repo.split("/")[1]}
+                  <a key={p.repo} href={repoUrl(p)} className="text-[15px] text-amber no-underline hover:underline">
+                    {repoName(p)}
                     {p.region && <span className="text-dim"> · {p.region}</span>}
                   </a>
                 ) : null,
@@ -49,7 +49,7 @@ function OtherTitles() {
         </p>
         <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
           <a href={DISCORD_URL} className="font-semibold text-amber no-underline hover:underline">Say hi on Discord</a>
-          <a href="https://github.com/OpenRAC/openrac-site/issues" className="font-semibold text-amber no-underline hover:underline">or open an issue</a>
+          <a href={`${FORGE}/OpenRAC/openrac-site/issues`} className="font-semibold text-amber no-underline hover:underline">or open an issue</a>
         </p>
       </div>
     </div>
@@ -64,7 +64,7 @@ export const FAQ: readonly (readonly [string, ReactNode])[] = [
   ["Can I mod the PC port?", "Yes. Community mods are listed at openrac.dev/mods: press Install and the launcher adds the mod with everything it needs, and keeps it up to date. Mods are made with the OpenRAC SDK, and anyone can list theirs."],
   ["What do “matched” and “percent” mean?", "A function or method is matched when the reconstructed code compiles to exactly the same instructions or bytecode as the retail build. The percentages reflect verified code and functions divided by the totals."],
   ["Are the other titles being worked on?", <OtherTitles key="other" />],
-  ["How can I help?", "Read CONTRIBUTING.md on GitHub. Reviewing, documenting function behavior, and improving tooling all help, not just writing matches."],
+  ["How can I help?", "Read the CONTRIBUTING.md of the project you like. Reviewing, documenting function behavior, and improving tooling all help, not just writing matches."],
   ["Do you accept assets or dumps from the game?", "No. Please do not upload or link game files, dumps or other copyrighted material to issues, pull requests or the community channels."],
 ];
 

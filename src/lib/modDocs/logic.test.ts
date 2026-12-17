@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { callShape, compareVersions, docsHref, guideLink, hookStubC, hookStubCpp, hookStubLuau, hookTopic, manifestExamples, manifestHelp, pagesOf, parseSlug, plainAbout, splitReturns, withoutSince } from "./logic.ts";
+import { callShape, compareVersions, docsHref, guideLink, pullUrl, hookStubC, hookStubCpp, hookStubLuau, hookTopic, manifestExamples, manifestHelp, pagesOf, parseSlug, plainAbout, splitReturns, withoutSince } from "./logic.ts";
 import type { Hook } from "./types.ts";
 
 const index = { latest: "1.11.0", versions: [{ version: "1.11.0" }, { version: "1.10.1" }, { version: "1.2.0" }] } as Parameters<typeof parseSlug>[1];
@@ -19,14 +19,20 @@ test("the latest release's pages have no version in their address, older ones do
   assert.equal(parseSlug(["9.9.9"], index), null);
 });
 
-test("links in a guide become this site's pages, or GitHub at the release's tag", () => {
+test("a changelog's pull request is on GitHub before the move and on the git server after it", () => {
+  assert.equal(pullUrl(136, "2026-10-21"), "https://github.com/OpenRAC/OpenRAC/pull/136");
+  assert.equal(pullUrl(136, "2026-12-12T23:59:59Z"), "https://github.com/OpenRAC/OpenRAC/pull/136");
+  assert.equal(pullUrl(1350, "2026-12-13"), "https://git.openrac.dev/OpenRAC/OpenRAC/pulls/1350");
+});
+
+test("links in a guide become this site's pages, or the git server at the release's tag", () => {
   const ctx = { from: "sdk/docs/getting-started.md", tag: "sdk-v1.2.0", version: "1.2.0", latest: "1.11.0", guides: ["manifest", "hooks"] };
   assert.equal(guideLink("manifest.md", ctx), "/mods/docs/1.2.0/manifest");
   assert.equal(guideLink("hooks.md#stable-ids", ctx), "/mods/docs/1.2.0/hooks#stable-ids");
   assert.equal(guideLink("reference/hooks-rac1.md#fields", ctx), "/mods/docs/1.2.0/reference/hooks-rac1#fields");
   assert.equal(guideLink("README.md", ctx), "/mods/docs/1.2.0");
-  assert.equal(guideLink("../template", ctx), "https://github.com/OpenRAC/OpenRAC/tree/sdk-v1.2.0/sdk/template");
-  assert.equal(guideLink("../../docs/port/MODS.md#3-the-manifest", ctx), "https://github.com/OpenRAC/OpenRAC/blob/sdk-v1.2.0/docs/port/MODS.md#3-the-manifest");
+  assert.equal(guideLink("../template", ctx), "https://git.openrac.dev/OpenRAC/OpenRAC/src/tag/sdk-v1.2.0/sdk/template");
+  assert.equal(guideLink("../../docs/port/MODS.md#3-the-manifest", ctx), "https://git.openrac.dev/OpenRAC/OpenRAC/src/tag/sdk-v1.2.0/docs/port/MODS.md#3-the-manifest");
   assert.equal(guideLink("https://luau.org", ctx), "https://luau.org");
   assert.equal(guideLink("#the-sandbox", ctx), "#the-sandbox");
 });

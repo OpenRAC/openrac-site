@@ -23,14 +23,14 @@ weighted by size because small functions are matched first, and it is the figure
 
 Sources (see `src/lib/progress/`):
 
-- **Ratchet & Clank (PAL)**: `progress/report.json` (objdiff report) of [`OpenRAC/rac1-decomp`](https://github.com/OpenRAC/rac1-decomp).
+- **Ratchet & Clank (PAL)**: `progress/report.json` (objdiff report) of [`OpenRAC/rac1-decomp`](https://git.openrac.dev/OpenRAC/rac1-decomp).
 - **Ratchet & Clank (NTSC-U)**: `report.json` (objdiff report) on the `progress` branch of [`lombyte-project/Lombyte`](https://github.com/lombyte-project/Lombyte), which the project's own workflow publishes and [ByteMatch](https://bytematch.dev/lombyte-project/Lombyte) reads. Shown beside the PAL card.
-- **Going Commando**: the committed `progress/report.json` on the `master` branch of [`OpenRAC/rac2-gc-decomp`](https://github.com/OpenRAC/rac2-gc-decomp), which is also the report [ByteMatch](https://bytematch.dev/OpenRAC/rac2-gc-decomp) reads. The site uses its matched code and total code bytes directly, so the percentage and function counts match ByteMatch. Shared level code is counted in the report's scope, rather than once per overlay placement.
-- **Up Your Arsenal (PAL)**: `progress/report.json` (objdiff report) of [`OpenRAC/rac3-decomp`](https://github.com/OpenRAC/rac3-decomp), which the project commits and refreshes with its own tooling (`python3 tools/progress.py --write`). It is the same figure [ByteMatch](https://bytematch.dev/OpenRAC/rac3-decomp) shows.
-- **Ratchet: Deadlocked (NTSC-U)**: `progress/report.json` (objdiff report) of [`OpenRAC/rac4-decomp`](https://github.com/OpenRAC/rac4-decomp).
+- **Going Commando**: the committed `progress/report.json` on the `master` branch of [`OpenRAC/rac2-decomp`](https://git.openrac.dev/OpenRAC/rac2-decomp), which is also the report [ByteMatch](https://bytematch.dev/OpenRAC/rac2-gc-decomp) reads. The site uses its matched code and total code bytes directly, so the percentage and function counts match ByteMatch. Shared level code is counted in the report's scope, rather than once per overlay placement.
+- **Up Your Arsenal (PAL)**: `progress/report.json` (objdiff report) of [`OpenRAC/rac3-decomp`](https://git.openrac.dev/OpenRAC/rac3-decomp), which the project commits and refreshes with its own tooling (`python3 tools/progress.py --write`). It is the same figure [ByteMatch](https://bytematch.dev/OpenRAC/rac3-decomp) shows.
+- **Ratchet: Deadlocked (NTSC-U)**: `progress/report.json` (objdiff report) of [`OpenRAC/rac4-decomp`](https://git.openrac.dev/OpenRAC/rac4-decomp).
 - **Going Mobile**: the verified method count in the `README.md` of [`Clank700/going-mobile-decomp`](https://github.com/Clank700/going-mobile-decomp), applied to the size of the reconstructed source.
-- **Size Matters (PS2, NTSC-U)**: `progress/report.json` of [`OpenRAC/rac5-sm-decomp`](https://github.com/OpenRAC/rac5-sm-decomp), its objdiff progress report. It is the same file [ByteMatch](https://bytematch.dev/OpenRAC/rac5-sm-decomp) shows.
-- **Secret Agent Clank (PS2, NTSC-U)**: `progress/report.json` of [`OpenRAC/rac-sac-decomp`](https://github.com/OpenRAC/rac-sac-decomp) (objdiff report), deduplicating shared level code and matching [ByteMatch](https://bytematch.dev/OpenRAC/rac-sac-decomp). If the report is unavailable, candidate tables are read as a fallback.
+- **Size Matters (PS2, NTSC-U)**: `progress/report.json` of [`OpenRAC/rac5-sm-decomp`](https://git.openrac.dev/OpenRAC/rac5-sm-decomp), its objdiff progress report. It is the same file [ByteMatch](https://bytematch.dev/OpenRAC/rac5-sm-decomp) shows.
+- **Secret Agent Clank (PS2, NTSC-U)**: `progress/report.json` of [`OpenRAC/rac-sac-decomp`](https://git.openrac.dev/OpenRAC/rac-sac-decomp) (objdiff report), deduplicating shared level code and matching [ByteMatch](https://bytematch.dev/OpenRAC/rac-sac-decomp). If the report is unavailable, candidate tables are read as a fallback.
 
 If GitHub cannot be reached, the last known snapshot (`FALLBACK` in `src/lib/progress/index.ts`) is shown and labelled as such.
 
@@ -54,7 +54,7 @@ The home page and every mod page also carry schema.org JSON-LD (the projects as 
 ## Mods
 
 `/mods` lists the community mods of the PC port, read on the server from the signed mod index that
-[openrac-mods](https://github.com/OpenRAC/openrac-mods) publishes (`MOD_INDEXES` in `.env.example`). **Install** opens
+[openrac-mods](https://git.openrac.dev/OpenRAC/openrac-mods) publishes (`MOD_INDEXES` in `.env.example`). **Install** opens
 the launcher through its `openrac://` link, which installs the mod with its dependencies. Pictures are resized by
 the index build and served from this site (`/mods/media/...`), so visitors never load anything from GitHub.
 
@@ -183,9 +183,10 @@ A clip whose files are missing drops out of the turn, so they can be added one a
 ### Adding a title
 
 Add an entry to `PROJECTS` in `src/lib/projects.ts`. If the project publishes progress, add a loader and a
-snapshot to `LOADERS` and `FALLBACK` in `src/lib/progress/index.ts`; a title without one is shown as "Not started". `maintainers` (GitHub user names) puts
+snapshot to `LOADERS` and `FALLBACK` in `src/lib/progress/index.ts`; a title without one is shown as "Not started". `maintainers` (accounts on git.openrac.dev, or GitHub for people not there) puts
 "maintained by" with their pictures on the card. Another project for a game that is already listed can be named
 in the FAQ without a card of its own: add it to `ALSO_WORKED_ON`.
+`forge` is the repository's name on git.openrac.dev once it moved there: links go there, progress is still read from `repo`.
 `phase: "research"` marks a project that is still mapping its game (shown on its card and in the FAQ; its
 progress is tracked as usual). `contributing` and `guide` link the project's own contributing guide and best
 introduction for newcomers; they feed the "Contribute" buttons and the "Project guides" under Resources.

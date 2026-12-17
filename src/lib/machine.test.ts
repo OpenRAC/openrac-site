@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { breadcrumbLd, homeLd, ldJson, llmsFullTxt, llmsTxt, modLd, modsIndexLd, newsIndexLd, newsWeekLd, progressJson } from "./machine.ts";
-import { PROJECTS } from "./projects.ts";
+import { PROJECTS, repoUrl } from "./projects.ts";
 
 const SITE = "https://openrac.dev";
 const progress = {
@@ -14,9 +14,9 @@ test("progress.json lists every project with the shared measure", () => {
   const j = progressJson(progress);
   assert.equal(j.projects.length, PROJECTS.length);
   const rac1 = j.projects.find((p) => p.id === "rac1")!;
-  assert.equal(rac1.repository, "https://github.com/OpenRAC/rac1-decomp");
+  assert.equal(rac1.repository, "https://git.openrac.dev/OpenRAC/rac1-decomp");
   assert.equal(rac1.region, "PAL");
-  assert.deepEqual(rac1.maintainers, ["Lynder063", "Veradictus"]);
+  assert.deepEqual(rac1.maintainers, ["Lynder063", "keros"]);
   assert.equal(rac1.progress?.codePercent, 22.59);
   assert.equal(rac1.progress?.dataPercent, 0.57);
   assert.equal(j.projects.find((p) => p.id === "gc")!.progress?.data, null); // no data measure: null, not 0
@@ -27,28 +27,29 @@ test("progress.json lists every project with the shared measure", () => {
   assert.equal(j.projects.find((p) => p.id === "uya")!.progress, null); // not loaded: no invented numbers
 });
 
-test("Up Your Arsenal is listed as the PAL project of Lynder063 and Veradictus", () => {
+test("Up Your Arsenal is listed as the PAL project of Lynder063 and keros", () => {
   const uya = PROJECTS.find((p) => p.id === "uya")!;
   assert.equal(uya.repo, "OpenRAC/rac3-decomp");
   assert.equal(uya.region, "PAL");
-  assert.deepEqual(uya.maintainers, ["Lynder063", "Veradictus"]);
-  assert.equal(uya.contributing, "https://github.com/OpenRAC/rac3-decomp/blob/master/CONTRIBUTING.md");
+  assert.deepEqual(uya.maintainers, [{ login: "Lynder063", on: "forge" }, { login: "keros", on: "forge", aka: "Veradictus" }]);
+  assert.equal(uya.contributing, "https://git.openrac.dev/OpenRAC/rac3-decomp/src/branch/master/CONTRIBUTING.md");
 });
 
 test("Deadlocked is listed under its new repository name", () => {
   const dl = PROJECTS.find((p) => p.id === "deadlocked")!;
   assert.equal(dl.repo, "OpenRAC/rac4-decomp");
-  assert.equal(dl.contributing, "https://github.com/OpenRAC/rac4-decomp/blob/main/CONTRIBUTING.md");
+  assert.equal(dl.contributing, "https://git.openrac.dev/OpenRAC/rac4-decomp/src/branch/main/CONTRIBUTING.md");
 });
 
 test("llms.txt names every project, its numbers and the mods", () => {
   const t = llmsTxt(SITE, progress, [mod]);
   assert.match(t, /^# OpenRAC\n\n> /);
-  for (const p of PROJECTS) if (p.repo) assert.ok(t.includes(`https://github.com/${p.repo}`), p.id);
+  for (const p of PROJECTS) if (p.repo) assert.ok(t.includes(repoUrl(p)), p.id);
+  assert.ok(t.includes("[rac2-decomp](https://git.openrac.dev/OpenRAC/rac2-decomp)")); // moved and renamed: the link follows
   assert.ok(t.includes("22.59% of code matched (838,628 of 3,712,808 bytes), 0.57% of data matched."));
   assert.ok(t.includes("last known snapshot"));
   assert.ok(!t.includes("research phase")); // no project is in its research phase any more
-  assert.ok(t.includes("Maintained by [@Lynder063](https://github.com/Lynder063), [@Veradictus](https://github.com/Veradictus)."));
+  assert.ok(t.includes("Maintained by [@Lynder063](https://git.openrac.dev/Lynder063), [@keros](https://git.openrac.dev/keros)."));
   assert.ok(t.includes(`- [Lock-strafe](${SITE}/mods/lock-strafe) by OpenRAC contributors: Strafe as in the later games.`));
   assert.ok(t.includes(`[Mods](${SITE}/mods)`));
   assert.ok(!t.includes("/blog"));

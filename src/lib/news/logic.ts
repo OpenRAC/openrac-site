@@ -1,3 +1,4 @@
+import { FORGE } from "../projects.ts";
 import type { NewsCommit, NewsDayFacts, NewsIndex, NewsItem, NewsMeasures, NewsProgress, NewsProject, NewsRatio, NewsRelease, NewsReport, NewsReportSection, NewsSegment, NewsSource, NewsTotals, NewsWeekEntry, NewsWeekFacts } from "./types.ts";
 
 /**
@@ -8,9 +9,9 @@ import type { NewsCommit, NewsDayFacts, NewsIndex, NewsItem, NewsMeasures, NewsP
  */
 
 export const NEWS_ORG = "OpenRAC";
-export const NEWS_FOLDER = `https://github.com/${NEWS_ORG}/openrac-site/tree/main/news`;
-export const NEWS_CONTRIBUTING = `https://github.com/${NEWS_ORG}/openrac-site/blob/main/news/CONTRIBUTING.md`;
-export const NEWS_ISSUES = `https://github.com/${NEWS_ORG}/openrac-site/issues`;
+export const NEWS_FOLDER = `${FORGE}/${NEWS_ORG}/openrac-site/src/branch/main/news`;
+export const NEWS_CONTRIBUTING = `${FORGE}/${NEWS_ORG}/openrac-site/src/branch/main/news/CONTRIBUTING.md`;
+export const NEWS_ISSUES = `${FORGE}/${NEWS_ORG}/openrac-site/issues`;
 
 const FORMAT = 1;
 const SAFE_REPO = /^[A-Za-z0-9._-]+$/;
@@ -168,6 +169,8 @@ export function parseReport(raw: unknown, week: string): NewsReport | null {
 }
 
 export const githubUrl = (repo: string) => `https://github.com/${NEWS_ORG}/${repo}`;
+/** A tracked repository's page. Items, commits and releases above stay on GitHub: the facts and their numbers come from there. */
+export const repoPageUrl = (repo: string) => `${FORGE}/${NEWS_ORG}/${repo}`;
 /** GitHub sends an issue address on to the pull request when that is what the number is. */
 export const itemUrl = (repo: string, number: number) => `${githubUrl(repo)}/issues/${number}`;
 export const commitUrl = (repo: string, sha: string) => `${githubUrl(repo)}/commit/${sha}`;

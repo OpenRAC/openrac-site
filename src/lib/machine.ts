@@ -1,4 +1,4 @@
-import { DISCORD_URL, DOWNLOAD_URL, PROJECTS, type ProjectId } from "./projects.ts";
+import { DISCORD_URL, DOWNLOAD_URL, FORGE, profileUrl, PROJECTS, type ProjectId, repoName, repoUrl } from "./projects.ts";
 import { percent, type Progress } from "./progress/types.ts";
 import type { LauncherRelease } from "./releases.ts";
 
@@ -25,7 +25,7 @@ const orgLd = (site: string) => ({
   url: `${site}/`,
   // Google wants a logo of at least 112 px; the 64 px icon is too small.
   logo: `${site}/apple-icon.png`,
-  sameAs: ["https://github.com/OpenRAC", DISCORD_URL],
+  sameAs: [`${FORGE}/OpenRAC`, "https://github.com/OpenRAC", DISCORD_URL],
 });
 
 type Shown = Progress & { stale: boolean };
@@ -57,8 +57,8 @@ export function progressJson(progress: ProgressMap) {
         platform: p.platform ?? null,
         region: p.region ?? null,
         phase: p.phase ?? "active",
-        maintainers: p.maintainers ?? [],
-        repository: p.repo ? `https://github.com/${p.repo}` : null,
+        maintainers: (p.maintainers ?? []).map((m) => m.login),
+        repository: p.repo ? repoUrl(p) : null,
         contributing: p.contributing ?? null,
         progress: pr
           ? {
@@ -86,8 +86,8 @@ function projectLines(progress: ProgressMap): string[] {
     const done = pr
       ? ` ${round(percent(pr.code)).toFixed(2)}% of code matched (${num(pr.code.done)} of ${num(pr.code.total)} bytes)${pr.data ? `, ${round(percent(pr.data)).toFixed(2)}% of data matched` : ""}${pr.stale ? ", last known snapshot" : ""}.`
       : "";
-    const who = p.maintainers?.length ? ` Maintained by ${p.maintainers.map((u) => `[@${u}](https://github.com/${u})`).join(", ")}.` : "";
-    return `- [${p.repo!.split("/")[1]}](https://github.com/${p.repo}): ${what}.${done}${who}`;
+    const who = p.maintainers?.length ? ` Maintained by ${p.maintainers.map((m) => `[@${m.login}](${profileUrl(m)})`).join(", ")}.` : "";
+    return `- [${repoName(p)}](${repoUrl(p)}): ${what}.${done}${who}`;
   });
 }
 
@@ -129,7 +129,7 @@ ${modsSection(site, mods)}
 
 - [Download](${DOWNLOAD_URL}): direct GitHub releases of the OpenRAC launcher, the desktop app that sets a game up from your own disc and builds the native PC port
 - [Discord](${DISCORD_URL}): the community chat, open to everyone
-- [Website source](https://github.com/OpenRAC/openrac-site): this site, MIT licensed
+- [Website source](${FORGE}/OpenRAC/openrac-site): this site, MIT licensed
 `;
 }
 
@@ -208,8 +208,8 @@ export function homeLd(site: string, release?: LauncherRelease | null) {
           position: i + 1,
           item: {
             "@type": "SoftwareSourceCode",
-            name: p.repo!.split("/")[1],
-            codeRepository: `https://github.com/${p.repo}`,
+            name: repoName(p),
+            codeRepository: repoUrl(p),
             description: `Decompilation of ${p.name} (${p.year})${p.region ? `, ${p.region} release` : ""}${p.phase === "research" ? ", in its research phase" : ""}.`,
             about: { "@type": "VideoGame", name: p.name, ...(p.platform && { gamePlatform: p.platform }) },
           },

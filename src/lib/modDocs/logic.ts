@@ -6,7 +6,15 @@
 import type { CParam, Hook, Release, ReleaseIndex } from "./types.ts";
 
 export const DOCS = "/mods/docs";
-export const REPO = "https://github.com/OpenRAC/OpenRAC";
+export const REPO = "https://git.openrac.dev/OpenRAC/OpenRAC";
+/** The same repository on GitHub, which still holds its releases and its older pull requests. */
+export const GITHUB_REPO = "https://github.com/OpenRAC/OpenRAC";
+/** The day OpenRAC moved to its own git server. Pull requests merged before it are on GitHub. */
+export const MOVED_TO_FORGE = "2026-12-13";
+
+/** A changelog line's pull request: GitHub's number before the move, the git server's after it. */
+export const pullUrl = (pr: number, date: string): string =>
+  date.slice(0, 10) < MOVED_TO_FORGE ? `${GITHUB_REPO}/pull/${pr}` : `${REPO}/pulls/${pr}`;
 
 const VERSION = /^\d+\.\d+\.\d+$/;
 
@@ -89,9 +97,9 @@ export function slugger() {
 }
 
 /**
- * A link in one of the release's guides (written for sdk/docs/ on GitHub), as an address on this site:
+ * A link in one of the release's guides (written for sdk/docs/), as an address on this site:
  * another guide or reference page becomes its page here, any other file of the repository its page on
- * GitHub at the release's tag. Outside links and in-page anchors stay as they are.
+ * OpenRAC's git server at the release's tag. Outside links and in-page anchors stay as they are.
  */
 export function guideLink(href: string, opts: { from: string; tag: string; version: string; latest: string; guides: string[] }): string {
   if (!href || href.startsWith("#") || /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//")) return href;
@@ -110,8 +118,7 @@ export function guideLink(href: string, opts: { from: string; tag: string; versi
   if (guide && opts.guides.includes(guide[1])) return page(guide[1]);
   const ref = path.match(/^sdk\/docs\/reference\/((?:c|cpp|luau)-api|hooks-\w+)\.md$/);
   if (ref) return page(`reference/${ref[1]}`);
-  const kind = /\.\w+$/.test(path) ? "blob" : "tree";
-  return `${REPO}/${kind}/${opts.tag}/${path}${anchor}`;
+  return `${REPO}/src/tag/${opts.tag}/${path}${anchor}`;
 }
 
 // ---- Code from a signature ----

@@ -53,10 +53,11 @@ const nextConfig: NextConfig = {
     qualities: [70, 75],
     // Backdrops keep their file names, so do not cache them for a year.
     minimumCacheTTL: 86400,
-    // Video thumbnails and GitHub avatars: fetched and resized by our server, so visitors never contact YouTube or GitHub for them.
+    // Video thumbnails and GitHub and git.openrac.dev avatars: fetched and resized by our server, so visitors never contact those sites for them.
     remotePatterns: [
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
       { protocol: "https", hostname: "avatars.githubusercontent.com", pathname: "/u/**" },
+      { protocol: "https", hostname: "git.openrac.dev", pathname: "/avatars/**" },
     ],
   },
   async headers() {
