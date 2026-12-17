@@ -44,7 +44,7 @@ function projects(): Entry[] {
     k: "Project",
     h: "/#progress",
     d: [p.platform, p.year, p.repo].filter(Boolean).join(" · "),
-    a: [p.id, p.tag, p.region, p.repo?.replace("/", " "), ...(p.maintainers ?? []), NICKNAMES[p.id], "decompilation decomp"].filter(Boolean).join(" "),
+    a: [p.id, p.tag, p.region, p.repo?.replace("/", " "), ...(p.maintainers ?? []).map((m) => m.login), NICKNAMES[p.id], "decompilation decomp"].filter(Boolean).join(" "),
   }));
 }
 

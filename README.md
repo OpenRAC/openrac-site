@@ -183,7 +183,7 @@ A clip whose files are missing drops out of the turn, so they can be added one a
 ### Adding a title
 
 Add an entry to `PROJECTS` in `src/lib/projects.ts`. If the project publishes progress, add a loader and a
-snapshot to `LOADERS` and `FALLBACK` in `src/lib/progress/index.ts`; a title without one is shown as "Not started". `maintainers` (GitHub user names) puts
+snapshot to `LOADERS` and `FALLBACK` in `src/lib/progress/index.ts`; a title without one is shown as "Not started". `maintainers` (accounts on git.openrac.dev, or GitHub for people not there) puts
 "maintained by" with their pictures on the card. Another project for a game that is already listed can be named
 in the FAQ without a card of its own: add it to `ALSO_WORKED_ON`.
 `forge` is the repository's name on git.openrac.dev once it moved there: links go there, progress is still read from `repo`.

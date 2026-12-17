@@ -2,6 +2,12 @@ export type ProjectId = "rac1" | "rac1us" | "gc" | "uya" | "deadlocked" | "gm" |
 
 export type ProjectCategory = "mainline" | "spinoff";
 
+/** A person's account: on OpenRAC's git server when they have one there, else on GitHub. */
+export interface Maintainer {
+  login: string;
+  on: "forge" | "github";
+}
+
 export interface Project {
   id: ProjectId;
   name: string;
@@ -31,8 +37,8 @@ export interface Project {
   tag?: string;
   /** Release the project works from, e.g. "PAL". */
   region?: string;
-  /** GitHub user names of the people who run the project, shown on its card: the work is theirs. */
-  maintainers?: string[];
+  /** The people who run the project, shown on its card with their pictures: the work is theirs. */
+  maintainers?: Maintainer[];
   /**
    * "research": the project is still mapping the game and setting up its toolchain. Its card says so,
    * but its progress is read and shown exactly like every other project's.
@@ -47,6 +53,8 @@ export interface Project {
 const GH = "https://github.com";
 /** OpenRAC's own git server (Forgejo). */
 export const FORGE = "https://git.openrac.dev";
+const fj = (login: string): Maintainer => ({ login, on: "forge" });
+const gh = (login: string): Maintainer => ({ login, on: "github" });
 
 export const PROJECTS: readonly Project[] = [
   {
@@ -61,7 +69,7 @@ export const PROJECTS: readonly Project[] = [
     category: "mainline",
     platform: "PlayStation 2",
     tag: "RaC1",
-    maintainers: ["Lynder063", "Veradictus"],
+    maintainers: [fj("Lynder063"), fj("keros")],
     region: "PAL",
     contributing: `${FORGE}/OpenRAC/rac1-decomp/src/branch/main/CONTRIBUTING.md`,
     guide: { label: "From assembly to a match", url: `${FORGE}/OpenRAC/rac1-decomp/src/branch/main/docs/contributing/workflow.md` },
@@ -80,7 +88,7 @@ export const PROJECTS: readonly Project[] = [
     platform: "PlayStation 2",
     tag: "RaC1 US",
     region: "NTSC-U",
-    maintainers: ["nickyyOO", "pezzadev"],
+    maintainers: [fj("nickyy00"), gh("pezzadev")],
     contributing: `${GH}/lombyte-project/Lombyte/blob/main/CONTRIBUTING.md`,
     guide: { label: "Build guide", url: `${GH}/lombyte-project/Lombyte/blob/main/docs/build/building.md` },
   },
@@ -96,7 +104,7 @@ export const PROJECTS: readonly Project[] = [
     category: "mainline",
     platform: "PlayStation 2",
     tag: "GC",
-    maintainers: ["llesieur99", "Lynder063", "Veradictus", ],
+    maintainers: [fj("llesieur99"), fj("Lynder063"), fj("keros")],
     contributing: `${FORGE}/OpenRAC/rac2-decomp/src/branch/master/CONTRIBUTING.md`,
     guide: { label: "Start here", url: `${FORGE}/OpenRAC/rac2-decomp/src/branch/master/README.md` },
   },
@@ -112,7 +120,7 @@ export const PROJECTS: readonly Project[] = [
     category: "mainline",
     platform: "PlayStation 2",
     tag: "UYA",
-    maintainers: ["Lynder063", "Veradictus"],
+    maintainers: [fj("Lynder063"), fj("keros")],
     region: "PAL",
     contributing: `${FORGE}/OpenRAC/rac3-decomp/src/branch/master/CONTRIBUTING.md`,
     guide: { label: "Start here", url: `${FORGE}/OpenRAC/rac3-decomp/src/branch/master/docs/wiki/Home.md` },
@@ -129,7 +137,7 @@ export const PROJECTS: readonly Project[] = [
     category: "mainline",
     platform: "PlayStation 2",
     tag: "DL",
-    maintainers: ["Lynder063"],
+    maintainers: [fj("Lynder063")],
     region: "NTSC-U",
     contributing: `${FORGE}/OpenRAC/rac4-decomp/src/branch/main/CONTRIBUTING.md`,
     guide: { label: "Docs", url: `${FORGE}/OpenRAC/rac4-decomp/src/branch/main/docs/README.md` },
@@ -146,7 +154,7 @@ export const PROJECTS: readonly Project[] = [
     platform: "Mobile (J2ME)",
     subtitle: "Java reconstruction · 2005 · J2ME",
     tag: "GM",
-    maintainers: ["Clank700"],
+    maintainers: [gh("Clank700")],
     guide: { label: "Build and verify", url: `${GH}/Clank700/going-mobile-decomp#readme` },
   },
   {
@@ -162,7 +170,7 @@ export const PROJECTS: readonly Project[] = [
     platform: "PlayStation 2",
     subtitle: "decompilation · 2008 · NTSC-U · PS2 port",
     tag: "SM",
-    maintainers: ["llesieur99"],
+    maintainers: [fj("llesieur99")],
     region: "NTSC-U",
     contributing: `${FORGE}/OpenRAC/rac5-sm-decomp/src/branch/master/CONTRIBUTING.md`,
     guide: { label: "Roadmap and status", url: `${FORGE}/OpenRAC/rac5-sm-decomp/src/branch/master/docs/contributing/roadmap.md` },
@@ -180,7 +188,7 @@ export const PROJECTS: readonly Project[] = [
     platform: "PlayStation 2",
     subtitle: "decompilation · 2009 · NTSC-U · PS2 port",
     tag: "SAC",
-    maintainers: ["llesieur99"],
+    maintainers: [fj("llesieur99")],
     region: "NTSC-U",
     contributing: `${FORGE}/OpenRAC/rac-sac-decomp/src/branch/main/CONTRIBUTING.md`,
     guide: { label: "Start here", url: `${FORGE}/OpenRAC/rac-sac-decomp/src/branch/main/README.md` },
@@ -189,6 +197,9 @@ export const PROJECTS: readonly Project[] = [
 
 /** Where people see a project's code: OpenRAC's git server once it moved there, else GitHub. */
 export const repoUrl = (p: Pick<Project, "repo" | "forge">): string => (p.forge ? `${FORGE}/${p.forge}` : `${GH}/${p.repo}`);
+
+/** A maintainer's profile page. */
+export const profileUrl = (m: Maintainer): string => `${m.on === "forge" ? FORGE : GH}/${m.login}`;
 
 /** The repository's own name, as its link shows it ("rac2-decomp"). */
 export const repoName = (p: Pick<Project, "repo" | "forge">): string => (p.forge ?? p.repo ?? "").split("/")[1] ?? "";

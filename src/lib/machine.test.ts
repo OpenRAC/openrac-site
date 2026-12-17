@@ -16,7 +16,7 @@ test("progress.json lists every project with the shared measure", () => {
   const rac1 = j.projects.find((p) => p.id === "rac1")!;
   assert.equal(rac1.repository, "https://git.openrac.dev/OpenRAC/rac1-decomp");
   assert.equal(rac1.region, "PAL");
-  assert.deepEqual(rac1.maintainers, ["Lynder063", "Veradictus"]);
+  assert.deepEqual(rac1.maintainers, ["Lynder063", "keros"]);
   assert.equal(rac1.progress?.codePercent, 22.59);
   assert.equal(rac1.progress?.dataPercent, 0.57);
   assert.equal(j.projects.find((p) => p.id === "gc")!.progress?.data, null); // no data measure: null, not 0
@@ -27,11 +27,11 @@ test("progress.json lists every project with the shared measure", () => {
   assert.equal(j.projects.find((p) => p.id === "uya")!.progress, null); // not loaded: no invented numbers
 });
 
-test("Up Your Arsenal is listed as the PAL project of Lynder063 and Veradictus", () => {
+test("Up Your Arsenal is listed as the PAL project of Lynder063 and keros", () => {
   const uya = PROJECTS.find((p) => p.id === "uya")!;
   assert.equal(uya.repo, "OpenRAC/rac3-decomp");
   assert.equal(uya.region, "PAL");
-  assert.deepEqual(uya.maintainers, ["Lynder063", "Veradictus"]);
+  assert.deepEqual(uya.maintainers, [{ login: "Lynder063", on: "forge" }, { login: "keros", on: "forge" }]);
   assert.equal(uya.contributing, "https://git.openrac.dev/OpenRAC/rac3-decomp/src/branch/master/CONTRIBUTING.md");
 });
 
@@ -49,7 +49,7 @@ test("llms.txt names every project, its numbers and the mods", () => {
   assert.ok(t.includes("22.59% of code matched (838,628 of 3,712,808 bytes), 0.57% of data matched."));
   assert.ok(t.includes("last known snapshot"));
   assert.ok(!t.includes("research phase")); // no project is in its research phase any more
-  assert.ok(t.includes("Maintained by [@Lynder063](https://github.com/Lynder063), [@Veradictus](https://github.com/Veradictus)."));
+  assert.ok(t.includes("Maintained by [@Lynder063](https://git.openrac.dev/Lynder063), [@keros](https://git.openrac.dev/keros)."));
   assert.ok(t.includes(`- [Lock-strafe](${SITE}/mods/lock-strafe) by OpenRAC contributors: Strafe as in the later games.`));
   assert.ok(t.includes(`[Mods](${SITE}/mods)`));
   assert.ok(!t.includes("/blog"));

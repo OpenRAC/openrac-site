@@ -1,4 +1,4 @@
-import { DISCORD_URL, DOWNLOAD_URL, FORGE, PROJECTS, type ProjectId, repoName, repoUrl } from "./projects.ts";
+import { DISCORD_URL, DOWNLOAD_URL, FORGE, profileUrl, PROJECTS, type ProjectId, repoName, repoUrl } from "./projects.ts";
 import { percent, type Progress } from "./progress/types.ts";
 import type { LauncherRelease } from "./releases.ts";
 
@@ -57,7 +57,7 @@ export function progressJson(progress: ProgressMap) {
         platform: p.platform ?? null,
         region: p.region ?? null,
         phase: p.phase ?? "active",
-        maintainers: p.maintainers ?? [],
+        maintainers: (p.maintainers ?? []).map((m) => m.login),
         repository: p.repo ? repoUrl(p) : null,
         contributing: p.contributing ?? null,
         progress: pr
@@ -86,7 +86,7 @@ function projectLines(progress: ProgressMap): string[] {
     const done = pr
       ? ` ${round(percent(pr.code)).toFixed(2)}% of code matched (${num(pr.code.done)} of ${num(pr.code.total)} bytes)${pr.data ? `, ${round(percent(pr.data)).toFixed(2)}% of data matched` : ""}${pr.stale ? ", last known snapshot" : ""}.`
       : "";
-    const who = p.maintainers?.length ? ` Maintained by ${p.maintainers.map((u) => `[@${u}](https://github.com/${u})`).join(", ")}.` : "";
+    const who = p.maintainers?.length ? ` Maintained by ${p.maintainers.map((m) => `[@${m.login}](${profileUrl(m)})`).join(", ")}.` : "";
     return `- [${repoName(p)}](${repoUrl(p)}): ${what}.${done}${who}`;
   });
 }
