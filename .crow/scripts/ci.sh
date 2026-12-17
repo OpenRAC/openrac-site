@@ -118,8 +118,11 @@ job_test() {
     retry timeout 300 npx playwright install chromium
     unlock_cache
     # A plain container lacks the browser's system libraries; only root can add them.
-    if find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome -o -name chrome-headless-shell -o -name headless_shell \) \
-        -exec ldd {} + 2> /dev/null | grep -q 'not found'; then
+    # Not a pipe into grep -q: with pipefail, find's own exit status would hide a match.
+    local libs
+    libs=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome -o -name chrome-headless-shell -o -name headless_shell \) \
+        -exec ldd {} + 2> /dev/null) || true
+    if [[ $libs == *'not found'* ]]; then
         retry timeout 600 npx playwright install-deps chromium
     fi
     say "browser tests (they build the site first)"
