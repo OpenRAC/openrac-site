@@ -19,6 +19,18 @@ export function GithubIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
+/** A git branch: a repository on OpenRAC's own git server, which has no mark of its own here. */
+export function GitIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className={`flex-none fill-none stroke-current ${className}`} strokeWidth="1.5" strokeLinecap="round">
+      <circle cx="4" cy="3.5" r="1.75" />
+      <circle cx="4" cy="12.5" r="1.75" />
+      <circle cx="12" cy="5.5" r="1.75" />
+      <path d="M4 5.25v5.5M12 7.25c0 2.5-3 2.75-6.5 4.25" />
+    </svg>
+  );
+}
+
 /** A newspaper, filled like the GitHub and Discord marks: the mark of News. */
 export function NewsIcon({ className = "size-5" }: { className?: string }) {
   return (

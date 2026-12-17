@@ -6,8 +6,10 @@ export interface Project {
   id: ProjectId;
   name: string;
   year: number;
-  /** GitHub "owner/name" of the community project, if one exists. */
+  /** GitHub "owner/name" of the community project, if one exists. Progress and activity are read from it. */
   repo?: string;
+  /** "owner/name" on OpenRAC's own git server, once the project moved there. Links go here instead of GitHub. */
+  forge?: string;
   /** Tailwind class for the card's typeface. */
   fontClass: string;
   /** Card colours, exposed to CSS as custom properties. */
@@ -43,6 +45,8 @@ export interface Project {
 }
 
 const GH = "https://github.com";
+/** OpenRAC's own git server (Forgejo). */
+export const FORGE = "https://git.openrac.dev";
 
 export const PROJECTS: readonly Project[] = [
   {
@@ -50,6 +54,7 @@ export const PROJECTS: readonly Project[] = [
     name: "Ratchet & Clank",
     year: 2002,
     repo: "OpenRAC/rac1-decomp",
+    forge: "OpenRAC/rac1-decomp",
     fontClass: "font-audiowide",
     theme: { box: "#181820", border: "#747669", text: "#c8d2ff", text2: "#9ca1d4", from: "#3c7a3a", to: "#12331f" },
     image: "/img/rac1-bg.webp",
@@ -58,8 +63,8 @@ export const PROJECTS: readonly Project[] = [
     tag: "RaC1",
     maintainers: ["Lynder063", "Veradictus"],
     region: "PAL",
-    contributing: `${GH}/OpenRAC/rac1-decomp/blob/main/CONTRIBUTING.md`,
-    guide: { label: "From assembly to a match", url: `${GH}/OpenRAC/rac1-decomp/blob/main/docs/WORKFLOW.md` },
+    contributing: `${FORGE}/OpenRAC/rac1-decomp/src/branch/main/CONTRIBUTING.md`,
+    guide: { label: "From assembly to a match", url: `${FORGE}/OpenRAC/rac1-decomp/src/branch/main/docs/contributing/workflow.md` },
   },
   {
     // The same game from the North American disc, by its own team; shown beside the PAL card.
@@ -84,6 +89,7 @@ export const PROJECTS: readonly Project[] = [
     name: "Going Commando",
     year: 2003,
     repo: "OpenRAC/rac2-gc-decomp",
+    forge: "OpenRAC/rac2-decomp",
     fontClass: "font-orbitron font-semibold",
     theme: { box: "#101a2a", border: "#5a7fa6", text: "#9fd3ff", text2: "#6fa8d6", from: "#7a4d1a", to: "#2a1a0c" },
     image: "/img/gc-bg.webp",
@@ -91,14 +97,15 @@ export const PROJECTS: readonly Project[] = [
     platform: "PlayStation 2",
     tag: "GC",
     maintainers: ["llesieur99", "Lynder063", "Veradictus", ],
-    contributing: `${GH}/OpenRAC/rac2-gc-decomp/blob/master/CONTRIBUTING.md`,
-    guide: { label: "Start here", url: `${GH}/OpenRAC/rac2-gc-decomp/blob/master/README.md` },
+    contributing: `${FORGE}/OpenRAC/rac2-decomp/src/branch/master/CONTRIBUTING.md`,
+    guide: { label: "Start here", url: `${FORGE}/OpenRAC/rac2-decomp/src/branch/master/README.md` },
   },
   {
     id: "uya",
     name: "Up Your Arsenal",
     year: 2004,
     repo: "OpenRAC/rac3-decomp",
+    forge: "OpenRAC/rac3-decomp",
     fontClass: "font-orbitron font-semibold",
     theme: { box: "rgba(98,66,27,.8)", border: "#a0742e", text: "#ebbe67", text2: "#c99a45", from: "#25514f", to: "#0d1f24" },
     image: "/img/uya-bg.webp",
@@ -107,14 +114,15 @@ export const PROJECTS: readonly Project[] = [
     tag: "UYA",
     maintainers: ["Lynder063", "Veradictus"],
     region: "PAL",
-    contributing: `${GH}/OpenRAC/rac3-decomp/blob/master/CONTRIBUTING.md`,
-    guide: { label: "Start here", url: `${GH}/OpenRAC/rac3-decomp/blob/master/docs/wiki/Home.md` },
+    contributing: `${FORGE}/OpenRAC/rac3-decomp/src/branch/master/CONTRIBUTING.md`,
+    guide: { label: "Start here", url: `${FORGE}/OpenRAC/rac3-decomp/src/branch/master/docs/wiki/Home.md` },
   },
   {
     id: "deadlocked",
     name: "Ratchet: Deadlocked",
     year: 2005,
     repo: "OpenRAC/rac4-decomp",
+    forge: "OpenRAC/rac4-decomp",
     fontClass: "font-orbitron font-bold",
     theme: { box: "#16141a", border: "#8a2a2a", text: "#e9e2e2", text2: "#d07070", from: "#4a1616", to: "#100f13" },
     image: "/img/deadlocked-bg.webp",
@@ -123,8 +131,8 @@ export const PROJECTS: readonly Project[] = [
     tag: "DL",
     maintainers: ["Lynder063"],
     region: "NTSC-U",
-    contributing: `${GH}/OpenRAC/rac4-decomp/blob/main/CONTRIBUTING.md`,
-    guide: { label: "Research notes", url: `${GH}/OpenRAC/rac4-decomp/blob/main/docs/RESEARCH.md` },
+    contributing: `${FORGE}/OpenRAC/rac4-decomp/src/branch/main/CONTRIBUTING.md`,
+    guide: { label: "Docs", url: `${FORGE}/OpenRAC/rac4-decomp/src/branch/main/docs/README.md` },
   },
   {
     id: "gm",
@@ -146,6 +154,7 @@ export const PROJECTS: readonly Project[] = [
     name: "Size Matters",
     year: 2008,
     repo: "OpenRAC/rac5-sm-decomp",
+    forge: "OpenRAC/rac5-sm-decomp",
     fontClass: "font-chakra font-semibold",
     theme: { box: "#1a2530", border: "#a8842e", text: "#ebe6da", text2: "#d2ae58", from: "#223040", to: "#121a22" },
     image: "/img/size-matters-bg.webp",
@@ -155,14 +164,15 @@ export const PROJECTS: readonly Project[] = [
     tag: "SM",
     maintainers: ["llesieur99"],
     region: "NTSC-U",
-    contributing: `${GH}/OpenRAC/rac5-sm-decomp/blob/master/CONTRIBUTING.md`,
-    guide: { label: "Roadmap and status", url: `${GH}/OpenRAC/rac5-sm-decomp/blob/master/docs/ROADMAP.md` },
+    contributing: `${FORGE}/OpenRAC/rac5-sm-decomp/src/branch/master/CONTRIBUTING.md`,
+    guide: { label: "Roadmap and status", url: `${FORGE}/OpenRAC/rac5-sm-decomp/src/branch/master/docs/contributing/roadmap.md` },
   },
   {
     id: "sac",
     name: "Secret Agent Clank",
     year: 2009,
     repo: "OpenRAC/rac-sac-decomp",
+    forge: "OpenRAC/rac-sac-decomp",
     fontClass: "font-orbitron font-semibold",
     theme: { box: "#121a22", border: "#3b7f9e", text: "#dbe8ef", text2: "#72a8c0", from: "#17435a", to: "#0b1f2c" },
     image: "/img/sac-bg.webp",
@@ -172,10 +182,16 @@ export const PROJECTS: readonly Project[] = [
     tag: "SAC",
     maintainers: ["llesieur99"],
     region: "NTSC-U",
-    contributing: `${GH}/OpenRAC/rac-sac-decomp/blob/main/CONTRIBUTING.md`,
-    guide: { label: "Start here", url: `${GH}/OpenRAC/rac-sac-decomp/blob/main/README.md` },
+    contributing: `${FORGE}/OpenRAC/rac-sac-decomp/src/branch/main/CONTRIBUTING.md`,
+    guide: { label: "Start here", url: `${FORGE}/OpenRAC/rac-sac-decomp/src/branch/main/README.md` },
   },
 ];
+
+/** Where people see a project's code: OpenRAC's git server once it moved there, else GitHub. */
+export const repoUrl = (p: Pick<Project, "repo" | "forge">): string => (p.forge ? `${FORGE}/${p.forge}` : `${GH}/${p.repo}`);
+
+/** The repository's own name, as its link shows it ("rac2-decomp"). */
+export const repoName = (p: Pick<Project, "repo" | "forge">): string => (p.forge ?? p.repo ?? "").split("/")[1] ?? "";
 
 /**
  * Other community projects for a game listed above. They are named in the FAQ ("Are the other titles

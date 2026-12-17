@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageTransition from "@/components/layout/PageTransition";
-import { accentStyle, Block, githubLink, ProjectCard } from "@/components/news/parts";
+import { accentStyle, Block, repoLink, ProjectCard } from "@/components/news/parts";
 import ProjectFacts from "@/components/news/ProjectFacts";
 import { getNewsDay, getNewsIndex } from "@/lib/news";
 import { commitUrl, formatDay, isActive, isNewsDay, plainTitle } from "@/lib/news/logic";
@@ -59,7 +59,7 @@ export default async function NewsDayProjectPage(props: PageProps<"/news/days/[d
           </Block>
         )}
         {!isActive(project) && <p className="text-soft">Nothing landed on this project this day.</p>}
-        <p className="text-[14px]">{githubLink(repo)}</p>
+        <p className="text-[14px]">{repoLink(repo)}</p>
         {others.length > 0 && (
           <nav aria-label="Other projects this day" className="flex flex-wrap gap-2">
             {others.map((p) => (

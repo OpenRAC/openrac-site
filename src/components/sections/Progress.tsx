@@ -2,11 +2,11 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { formatSize } from "@/lib/format";
 import { getGithubAvatar } from "@/lib/github";
-import { PROJECTS, type Project, type ProjectId } from "@/lib/projects";
+import { PROJECTS, type Project, type ProjectId, repoUrl } from "@/lib/projects";
 import { percent } from "@/lib/progress/types";
 import type { ProjectProgress } from "@/lib/progress";
 import Backdrop from "@/components/ui/Backdrop";
-import { GithubIcon } from "@/components/ui/icons";
+import { GithubIcon, GitIcon } from "@/components/ui/icons";
 import Section from "@/components/ui/Section";
 
 /** Two decimals, like ByteMatch. */
@@ -156,9 +156,9 @@ function Card({ project: g, progress: p, release = false }: { project: Project; 
         {/* Narrow card: repository, maintainers and size each on a line of their own; wide card: one row. */}
         <div className={`flex min-w-0 flex-col items-start gap-2 text-dim @xl:flex-row @xl:flex-wrap @xl:items-center @xl:gap-x-5 ${SIZES.small}`}>
           {g.repo && (
-            <a href={`https://github.com/${g.repo}`} className="inline-flex min-h-8 min-w-0 max-w-full items-center gap-2 text-text no-underline transition-colors hover:text-hi">
-              <GithubIcon />
-              <span className="truncate">{g.repo}</span>
+            <a href={repoUrl(g)} className="inline-flex min-h-8 min-w-0 max-w-full items-center gap-2 text-text no-underline transition-colors hover:text-hi">
+              {g.forge ? <GitIcon /> : <GithubIcon />}
+              <span className="truncate">{g.forge ?? g.repo}</span>
             </a>
           )}
           <Maintainers users={g.maintainers} />

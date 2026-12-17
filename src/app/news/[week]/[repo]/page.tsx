@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageTransition from "@/components/layout/PageTransition";
-import { accentStyle, githubLink, ProjectCard, ReportSection, WrittenBy } from "@/components/news/parts";
+import { accentStyle, repoLink, ProjectCard, ReportSection, WrittenBy } from "@/components/news/parts";
 import ProjectFacts from "@/components/news/ProjectFacts";
 import { getNewsIndex, getNewsWeek } from "@/lib/news";
 import { formatWeekName, isActive, isNewsWeek } from "@/lib/news/logic";
@@ -52,7 +52,7 @@ export default async function NewsWeekProjectPage(props: PageProps<"/news/[week]
         )}
         <ProjectFacts project={project} period="week" />
         {!isActive(project) && <p className="text-soft">Nothing landed on this project this week.</p>}
-        <p className="text-[14px]">{githubLink(repo)}</p>
+        <p className="text-[14px]">{repoLink(repo)}</p>
         {others.length > 0 && (
           <nav aria-label="Other projects this week" className="flex flex-wrap gap-2">
             {others.map((p) => (

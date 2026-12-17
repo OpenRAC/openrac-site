@@ -6,7 +6,7 @@ import { TrustBadge } from "./Badges";
 import Sheet from "./Sheet";
 import { useIntroSeen } from "./store";
 
-const READ_MORE = "https://github.com/OpenRAC/openrac-mods#labels";
+const READ_MORE = "https://git.openrac.dev/OpenRAC/openrac-mods#labels";
 
 /**
  * "Before you install mods": once per browser, on the first visit to the list. What the four labels mean,

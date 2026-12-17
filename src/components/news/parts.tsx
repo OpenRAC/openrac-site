@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import Backdrop from "@/components/ui/Backdrop";
-import { authorUrl, formatPercent, formatWeekName, formatWeekRange, NEWS_CONTRIBUTING, NEWS_ISSUES, newsPercent, plainTitle, progressChange, progressGain, reportSources, segments, splitLabel } from "@/lib/news/logic";
+import { authorUrl, formatPercent, formatWeekName, formatWeekRange, NEWS_CONTRIBUTING, NEWS_ISSUES, newsPercent, plainTitle, progressChange, progressGain, repoPageUrl, reportSources, segments, splitLabel } from "@/lib/news/logic";
 import type { NewsItem, NewsProgress, NewsProject, NewsRatio, NewsReport, NewsReportSection, NewsWeekEntry } from "@/lib/news/types";
 import { type Project, PROJECTS, type ProjectId } from "@/lib/projects";
 
@@ -16,9 +16,9 @@ export const accentStyle = (repo?: string) => ({ "--tx": gameOf(repo)?.theme.tex
 export const LINK = "text-amber underline underline-offset-2";
 
 /** The way to a project's own repository. */
-export const githubLink = (repo: string) => (
-  <a href={`https://github.com/OpenRAC/${repo}`} className="text-soft underline underline-offset-2 hover:text-amber">
-    {repo} on GitHub
+export const repoLink = (repo: string) => (
+  <a href={repoPageUrl(repo)} className="text-soft underline underline-offset-2 hover:text-amber">
+    {repo} source code
   </a>
 );
 const QUIET_LINK = "text-soft underline underline-offset-2 hover:text-amber";

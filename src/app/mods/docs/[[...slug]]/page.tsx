@@ -196,11 +196,11 @@ export default async function DocsPage(props: PageProps<"/mods/docs/[[...slug]]"
   const source = (path: string) => (
     <p className="mt-10 text-[13.5px] text-dim">
       Generated from{" "}
-      <a href={`${REPO}/blob/${r.tag}/${path}`} className="text-soft underline" rel="noopener">
+      <a href={`${REPO}/src/tag/${r.tag}/${path}`} className="text-soft underline" rel="noopener">
         {path}
       </a>{" "}
       at {r.tag}.{" "}
-      <a href={`${REPO}/edit/develop/${path}`} className="text-soft underline" rel="noopener">
+      <a href={`${REPO}/_edit/develop/${path}`} className="text-soft underline" rel="noopener">
         Edit this page
       </a>{" "}
       or{" "}

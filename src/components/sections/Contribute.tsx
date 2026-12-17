@@ -1,7 +1,7 @@
 import { Arrow, DiscordIcon } from "@/components/ui/icons";
 import Cards from "@/components/ui/Cards";
 import Section, { SUBHEADING } from "@/components/ui/Section";
-import { DISCORD_URL, listName, PROJECTS } from "@/lib/projects";
+import { DISCORD_URL, listName, PROJECTS, repoUrl } from "@/lib/projects";
 
 /** "Get involved": three first steps, then every project's contributing guide in one list. */
 export default function Contribute() {
@@ -27,7 +27,7 @@ export default function Contribute() {
         <ul className="grid gap-x-8 min-[480px]:grid-cols-2 lg:grid-cols-4">
           {PROJECTS.filter((p) => p.repo).map((p) => (
             <li key={p.id} className="border-t border-line first:border-0 min-[480px]:[&:nth-child(2)]:border-0 lg:[&:nth-child(-n+4)]:border-0">
-              <a href={p.contributing ?? `https://github.com/${p.repo}`} className="group flex min-h-11 items-center gap-2.5 py-2 font-semibold text-text no-underline hover:text-amber">
+              <a href={p.contributing ?? repoUrl(p)} className="group flex min-h-11 items-center gap-2.5 py-2 font-semibold text-text no-underline hover:text-amber">
                 <i aria-hidden className="size-2 flex-none rounded-full" style={{ background: p.theme.text2 }} />
                 <span className="min-w-0 truncate">{listName(p)}</span>
                 <Arrow />
