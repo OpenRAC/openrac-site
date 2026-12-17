@@ -1,6 +1,6 @@
 # OpenRAC News
 
-The data behind [openrac.dev/news](https://openrac.dev/news). A GitHub job collects each finished week's facts with no AI, people write the reports with their own AI tools, and the site builds its pages from these files.
+The data behind [openrac.dev/news](https://openrac.dev/news). A CI job collects each finished week's facts with no AI, people write the reports with their own AI tools, and the site builds its pages from these files.
 
 - Writing a report: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Instructions for AI tools: [AGENTS.md](AGENTS.md)

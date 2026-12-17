@@ -7,7 +7,7 @@ Each SDK release is a tag `sdk-v<version>` of OpenRAC/OpenRAC. For every tag thi
 release shipped under sdk/ (the headers, the Luau types, the hook tables, the guides) and writes
 mod-docs/data/<version>.json; mod-docs/data/index.json lists the releases, newest first, with what
 each one changed. Nothing here is written by hand, so the docs never drift from the SDK: a new tag
-is a new version on the site the next time this runs (.github/workflows/mod-docs-sync.yml, daily).
+is a new version on the site the next time this runs (the mod-docs-sync CI job in .crow/, daily).
 
 The C header is read by cheader.py; the C++ header and the Luau types by the SDK's own
 sdk/tools/gen_reference.py (taken from the newest release); the hook points by each release's own

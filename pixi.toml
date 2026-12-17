@@ -1,0 +1,14 @@
+# Every tool CI uses, at fixed versions, from conda-forge: `pixi install --locked` puts them in one
+# folder (.crow/README.md). Playwright's Chromium is not here: CI fetches the one package-lock.json
+# pins.
+[workspace]
+name = "openrac-site"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+nodejs = "24.*"
+python = "3.12.*"
+git = "*"
+curl = "*"
+shellcheck = "0.11.*"

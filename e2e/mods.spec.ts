@@ -171,6 +171,18 @@ test("README from a second index renders inert", async ({ page }) => {
   await expect(page.locator('#about a', { hasText: "docs" })).toHaveAttribute("href", /^https:\/\/github\.com\/OpenRAC\/openrac-mods\/blob\/evil-readme-v1\.2\.0\/camera-base\/docs\/setup\.md$/);
 });
 
+test("this week: checked mods only, never a not checked or withdrawn one", async ({ page }) => {
+  await page.goto("/mods");
+  const week = page.locator("section[aria-labelledby='this-week']");
+  // The fixtures have one checked mod for the game (evil-readme, Trusted): the rest are not checked.
+  await expect(week.getByRole("link")).toHaveCount(1);
+  await expect(week.getByRole("link")).toHaveAttribute("href", "/mods/evil-readme");
+  await expect(week.getByRole("link")).toContainText("Popular · 900 total");
+  // A search hides it, as before.
+  await page.getByRole("searchbox", { name: "Search mods" }).fill("camera");
+  await expect(week).toHaveCount(0);
+});
+
 test("a mod whose every field is hostile renders inert", async ({ page }) => {
   const outside: string[] = [];
   page.on("request", (r) => void (/^https?:\/\/(localhost|127\.0\.0\.1)/.test(r.url()) || outside.push(r.url())));

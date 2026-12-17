@@ -1,0 +1,35 @@
+# /mods/docs in step with OpenRAC's mod SDK: reads the sdk-v* release tags, rewrites mod-docs/data/
+# and pushes it to main as openrac-ci (the next deploy builds it in). Every day (cron "daily") and on
+# a manual run with MOD_DOCS=true. .crow/scripts/ci.sh mod-docs-sync.
+labels:
+  platform: linux/amd64
+
+when:
+  - event: cron
+    cron: daily
+  - event: manual
+    evaluate: '(MOD_DOCS ?? "false") == "true"'
+
+variables:
+  MOD_DOCS:
+    description: Read the SDK's releases into /mods/docs now
+    options: ['false', 'true']
+    default: 'false'
+
+# Crow's own clone, pinned by digest.
+clone:
+  - name: clone
+    image: codefloe.com/crow-plugins/clone:1.2.3@sha256:928b804d6a397a222479020221b7ff1621ef322ed33b7b4b3f389fb6de3b03c7
+    settings:
+      depth: 0
+      partial: false
+      lfs: false
+
+steps:
+  - name: mod-docs-sync
+    image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+    environment:
+      FORGEJO_REPO_TOKEN:
+        from_secret: forgejo_repo_token
+    commands:
+      - bash .crow/scripts/ci.sh mod-docs-sync

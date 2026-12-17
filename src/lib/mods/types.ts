@@ -138,7 +138,7 @@ export interface ModIndex {
   tags: string[];
   mods: Mod[];
   revoked: Revoked[];
-  /** The weekly picks: up to three mod ids per game. */
+  /** The index's own weekly picks. The site picks its own (weeklyPicks in logic.ts) and does not read these. */
   picks?: { week: string; games: Record<string, string[]> };
 }
 
@@ -158,7 +158,6 @@ export interface ModCatalog {
   revoked: Revoked[];
   ports: { stable: Port; dev: Port };
   tags: string[];
-  picks?: { week: string; games: Record<string, string[]> };
   generated: string | null;
   /** True when the data is older than its index allows, or comes from the last good copy after a failure. */
   stale: boolean;

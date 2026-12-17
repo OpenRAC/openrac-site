@@ -76,7 +76,7 @@ Browser tests: `npm run test:e2e` (Playwright) builds the site against the share
 ## News
 
 `/news` shows what happens across the projects, built from the [`news/`](news/) folder, so new news appears with the
-next deploy. A GitHub job collects each finished week's facts on Monday with no AI, and people add weekly reports through
+next deploy. A CI job collects each finished week's facts on Monday with no AI, and people add weekly reports through
 pull requests using their own AI tools ([how](news/CONTRIBUTING.md)). Every report names its author and tool and lists its
 sources, and text from those files is only ever shown as plain text.
 

@@ -28,6 +28,7 @@ import {
   repoLinks,
   sortMods,
   trendingScore,
+  weeklyPicks,
   worksWith,
 } from "./logic.ts";
 import { closest, highlight, prepare, search } from "./search.ts";
@@ -120,6 +121,40 @@ test("trending lets a new mod with uptake pass an old one with a big total", () 
   assert.ok(order.indexOf("archipelago") < order.indexOf("lock-strafe")); // 400 this week beats a bigger total
   assert.deepEqual(sortMods(catalog.mods, "name", NOW)[0].id, "ammo-max");
   assert.equal(sortMods(catalog.mods, "downloads", NOW)[0].id, "item-randomizer");
+});
+
+test("this week: always three checked mods, rising new ones first, then the most downloaded", () => {
+  const day = 86_400_000;
+  const at = (days: number) => new Date(NOW - days * day).toISOString();
+  const m = (id: string, downloads: number, downloads7d: number, age: number, trust: string | null = "trusted", works = "release", games: Record<string, string[]> = { rac1: ["ntsc"] }) =>
+    ({ id, downloads, downloads7d, created: at(age), games, works, ...(trust && { trust }) }) as Parameters<typeof weeklyPicks>[0][number];
+  const ids = (list: ReturnType<typeof weeklyPicks>) => list.map((p) => `${p.why}:${p.mod.id}`);
+  const mods = [
+    m("big-old", 20000, 900, 60, "openrac"),
+    m("mid-old", 9000, 300, 50, "verified"),
+    m("fast-new", 120, 120, 2), // 60 a day
+    m("slow-new", 400, 140, 20), // 20 a day
+    m("faster-new", 500, 490, 6), // ~82 a day
+    m("unchecked-hit", 90000, 9000, 3, "unchecked"),
+    m("no-label", 90000, 9000, 3, null),
+    m("dev-only", 90000, 9000, 3, "openrac", "dev"),
+    m("other-game", 90000, 9000, 3, "openrac", "release", { rac2: ["pal"] }),
+  ];
+  assert.deepEqual(ids(weeklyPicks(mods, "rac1", NOW)), ["rising:faster-new", "rising:fast-new", "popular:big-old"]);
+  // No new mods: the three most downloaded.
+  assert.deepEqual(ids(weeklyPicks(mods.filter((x) => !x.id.includes("new")), "rac1", NOW)), ["popular:big-old", "popular:mid-old"]);
+  // A new mod nobody downloaded this week is not rising, but still fills a place by its total.
+  assert.deepEqual(ids(weeklyPicks([m("a", 10, 0, 1), m("b", 30, 0, 40), m("c", 20, 0, 2), m("d", 5, 0, 90)], "rac1", NOW)), ["popular:b", "popular:c", "popular:a"]);
+  // Ties go by id, whatever the order in the index.
+  const tie = [m("zeta", 100, 10, 60), m("alpha", 100, 10, 60), m("mu", 100, 10, 60), m("beta", 100, 10, 60)];
+  assert.deepEqual(ids(weeklyPicks(tie, "rac1", NOW)), ids(weeklyPicks([...tie].reverse(), "rac1", NOW)));
+  assert.deepEqual(ids(weeklyPicks(tie, "rac1", NOW)), ["popular:alpha", "popular:beta", "popular:mu"]);
+  // Empty, or a game with no checked mod: nothing, never an unchecked one.
+  assert.deepEqual(weeklyPicks([], "rac1", NOW), []);
+  assert.deepEqual(weeklyPicks(mods, "rac3", NOW), []);
+  // From the shared fixture: three, all checked, all working with the release.
+  const picks = weeklyPicks(catalog.mods.map((x) => ({ ...x, works: worksWith(x, catalog.ports, catalog.revoked) })), "rac1", NOW);
+  assert.ok(picks.length <= 3 && picks.every((p) => p.mod.trust && p.mod.trust !== "unchecked" && p.mod.works === "release"));
 });
 
 test("install links: short form, list form, Android intent", () => {

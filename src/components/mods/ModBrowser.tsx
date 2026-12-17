@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ago, CHECKED, discLabel, formatCount, formatNumber, gameLabel, gameOf, SORTS, sortMods, TRUSTS, type Sort } from "@/lib/mods/logic";
+import { ago, CHECKED, discLabel, formatCount, formatNumber, gameLabel, gameOf, SORTS, sortMods, TRUSTS, weeklyPicks, type PickReason, type Sort } from "@/lib/mods/logic";
 import { closest, prepare, search } from "@/lib/mods/search";
 import type { SlimMod } from "@/lib/mods/slim";
 import type { Trust } from "@/lib/mods/types";
@@ -33,7 +33,6 @@ const ChangeSetDialog = dynamic(() => import("./ChangeSetDialog"), {
 });
 
 const PAGE = 48;
-const DAY = 86_400_000;
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 
 /** The three rows of "Checked by OpenRAC": the four labels, OpenRAC and Verified together. */
@@ -142,14 +141,13 @@ function ModRow({ mod, now, query, picked, onPick, i }: { mod: SlimMod; now: num
 }
 
 /** This week's picks, one small card each: picture, why it is here, name and line. */
-function Pick({ mod, now }: { mod: SlimMod; now: number }) {
-  const days = Math.floor((now - Date.parse(mod.updated)) / DAY);
-  const why = mod.featured ? "Featured" : days < 3 ? `Updated ${days < 1 ? "today" : ago(mod.updated, now)}` : mod.downloads7d > 0 ? `Trending · +${formatCount(mod.downloads7d)} this week` : `Popular · ${formatCount(mod.downloads)} downloads`;
+function Pick({ mod, why }: { mod: SlimMod; why: PickReason }) {
+  const reason = why === "rising" ? `New · +${formatCount(mod.downloads7d)} this week` : `Popular · ${formatCount(mod.downloads)} total`;
   return (
     <Link href={`/mods/${mod.id}`} prefetch={false} className="m-pick d-card d-card-link grid grid-cols-[42%_minmax(0,1fr)] overflow-hidden no-underline">
-      <span className="m-thumb block overflow-hidden">{mod.card ? <ModImage img={mod.card} sizes="200px" className="aspect-video size-full object-cover" /> : <span aria-hidden className="block aspect-video bg-no-picture" />}</span>
+      <span className="m-thumb block overflow-hidden">{mod.card ? <ModImage img={mod.card} sizes="200px" className="aspect-video size-full object-cover" /> : <span aria-hidden className="block aspect-video size-full bg-no-picture" />}</span>
       <span className="grid min-w-0 content-center gap-0.5 px-4 py-3">
-        <span className="truncate text-[12.5px] text-dim">{why}</span>
+        <span className="truncate text-[12.5px] text-dim">{reason}</span>
         <span className="truncate text-[15px] font-semibold text-hi">{mod.name}</span>
         <span className="truncate text-[13.5px] text-soft">{mod.description}</span>
       </span>
@@ -162,7 +160,7 @@ function Pick({ mod, now }: { mod: SlimMod; now: number }) {
  * show, all kept in the address so a filtered list can be shared. Filtering runs here in the browser
  * on the slim list, so it answers as you type. Picked mods gather in the bar at the bottom.
  */
-export default function ModBrowser({ mods: listed, now, picks, notice, children }: { mods: SlimMod[]; now: number; picks: Record<string, string[]>; notice?: ReactNode; children?: ReactNode }) {
+export default function ModBrowser({ mods: listed, now, notice, children }: { mods: SlimMod[]; now: number; notice?: ReactNode; children?: ReactNode }) {
   const pathname = usePathname();
   // With labels in the list, a mod from an index that gives none counts as not checked: it stays
   // listed and the label filter treats it like any other.
@@ -309,10 +307,8 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
     }
   };
 
-  // This week's picks for the game; without any, the busiest checked mods.
-  const byId = useMemo(() => new Map(mods.map((m) => [m.id, m])), [mods]);
-  const weekly = (picks[game] ?? []).flatMap((id) => byId.get(id) ?? []);
-  const top = (weekly.length ? weekly : sortMods(inGame.filter((m) => m.trust && m.trust !== "unchecked" && m.works === "release"), "trending", now)).slice(0, 3);
+  // This week's three: new mods rising fastest, then the most downloaded (checked mods only).
+  const top = useMemo(() => weeklyPicks(mods, game, now), [mods, game, now]);
 
   const side = (
     <>
@@ -438,12 +434,12 @@ export default function ModBrowser({ mods: listed, now, picks, notice, children 
         {top.length > 0 && !query && (
           <section aria-labelledby="this-week" className="mb-9">
             <h2 id="this-week" className="mb-3 flex flex-wrap items-baseline gap-x-3 text-[18px] font-semibold text-hi">
-              This week <small className="text-[14px] font-normal text-dim">picked from OpenRAC, verified and trusted mods</small>
+              This week <small className="text-[14px] font-normal text-dim">new and popular mods checked by OpenRAC</small>
             </h2>
             <div className="grid gap-3 md:grid-cols-3">
-              {top.map((m, i) => (
+              {top.map(({ mod: m, why }, i) => (
                 <div key={`${game}-${m.id}`} className="m-in" style={{ "--i": i + 1 } as CSSProperties}>
-                  <Pick mod={m} now={now} />
+                  <Pick mod={m} why={why} />
                 </div>
               ))}
             </div>

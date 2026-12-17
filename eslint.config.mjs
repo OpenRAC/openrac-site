@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Crow CI's tools and downloads (.crow/scripts/lib.sh).
+    ".crow-out/**",
+    ".crow-cache/**",
   ]),
 ]);
 

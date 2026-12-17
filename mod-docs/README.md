@@ -20,7 +20,7 @@ the newest one's pages have no version in their address (`/mods/docs/hooks`), ol
 
 ## A new SDK release
 
-Nothing to do. `.github/workflows/mod-docs-sync.yml` runs every day: it rebuilds `data/`, runs the
+Nothing to do. The `mod-docs-sync` CI job (`.crow/`) runs every day: it rebuilds `data/`, runs the
 docs' tests against it, and commits it when a release was added. The next deploy shows it. To do it
 by hand:
 
