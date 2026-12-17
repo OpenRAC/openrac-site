@@ -9,6 +9,12 @@ export const DOCS = "/mods/docs";
 export const REPO = "https://git.openrac.dev/OpenRAC/OpenRAC";
 /** The same repository on GitHub, which still holds its releases and its older pull requests. */
 export const GITHUB_REPO = "https://github.com/OpenRAC/OpenRAC";
+/** The day OpenRAC moved to its own git server. Pull requests merged before it are on GitHub. */
+export const MOVED_TO_FORGE = "2026-12-13";
+
+/** A changelog line's pull request: GitHub's number before the move, the git server's after it. */
+export const pullUrl = (pr: number, date: string): string =>
+  date.slice(0, 10) < MOVED_TO_FORGE ? `${GITHUB_REPO}/pull/${pr}` : `${REPO}/pulls/${pr}`;
 
 const VERSION = /^\d+\.\d+\.\d+$/;
 

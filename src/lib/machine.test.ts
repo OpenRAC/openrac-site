@@ -31,7 +31,7 @@ test("Up Your Arsenal is listed as the PAL project of Lynder063 and keros", () =
   const uya = PROJECTS.find((p) => p.id === "uya")!;
   assert.equal(uya.repo, "OpenRAC/rac3-decomp");
   assert.equal(uya.region, "PAL");
-  assert.deepEqual(uya.maintainers, [{ login: "Lynder063", on: "forge" }, { login: "keros", on: "forge" }]);
+  assert.deepEqual(uya.maintainers, [{ login: "Lynder063", on: "forge" }, { login: "keros", on: "forge", aka: "Veradictus" }]);
   assert.equal(uya.contributing, "https://git.openrac.dev/OpenRAC/rac3-decomp/src/branch/master/CONTRIBUTING.md");
 });
 

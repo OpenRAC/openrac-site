@@ -1,4 +1,4 @@
-import { docsHref, GITHUB_REPO, REPO } from "@/lib/modDocs/logic";
+import { docsHref, GITHUB_REPO, pullUrl, REPO } from "@/lib/modDocs/logic";
 import type { PartDiff, Release } from "@/lib/modDocs/types";
 
 const PARTS: { key: keyof Release["changes"]["api"]; label: string }[] = [
@@ -113,7 +113,7 @@ export default function Changelog({ releases, latest }: { releases: Release[]; l
                     <span>
                       {c.subject}{" "}
                       {c.pr ? (
-                        <a href={`${GITHUB_REPO}/pull/${c.pr}`} className="text-[13px] text-amber" rel="noopener">
+                        <a href={pullUrl(c.pr, c.date)} className="text-[13px] text-amber" rel="noopener">
                           #{c.pr}
                         </a>
                       ) : (

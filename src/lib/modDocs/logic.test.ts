@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { callShape, compareVersions, docsHref, guideLink, hookStubC, hookStubCpp, hookStubLuau, hookTopic, manifestExamples, manifestHelp, pagesOf, parseSlug, plainAbout, splitReturns, withoutSince } from "./logic.ts";
+import { callShape, compareVersions, docsHref, guideLink, pullUrl, hookStubC, hookStubCpp, hookStubLuau, hookTopic, manifestExamples, manifestHelp, pagesOf, parseSlug, plainAbout, splitReturns, withoutSince } from "./logic.ts";
 import type { Hook } from "./types.ts";
 
 const index = { latest: "1.11.0", versions: [{ version: "1.11.0" }, { version: "1.10.1" }, { version: "1.2.0" }] } as Parameters<typeof parseSlug>[1];
@@ -17,6 +17,12 @@ test("the latest release's pages have no version in their address, older ones do
   assert.deepEqual(parseSlug(undefined, index), { version: "1.11.0", path: "" });
   assert.deepEqual(parseSlug(["1.2.0", "reference", "c-api"], index), { version: "1.2.0", path: "reference/c-api" });
   assert.equal(parseSlug(["9.9.9"], index), null);
+});
+
+test("a changelog's pull request is on GitHub before the move and on the git server after it", () => {
+  assert.equal(pullUrl(136, "2026-10-21"), "https://github.com/OpenRAC/OpenRAC/pull/136");
+  assert.equal(pullUrl(136, "2026-12-12T23:59:59Z"), "https://github.com/OpenRAC/OpenRAC/pull/136");
+  assert.equal(pullUrl(1350, "2026-12-13"), "https://git.openrac.dev/OpenRAC/OpenRAC/pulls/1350");
 });
 
 test("links in a guide become this site's pages, or the git server at the release's tag", () => {

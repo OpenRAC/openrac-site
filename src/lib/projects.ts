@@ -6,6 +6,8 @@ export type ProjectCategory = "mainline" | "spinoff";
 export interface Maintainer {
   login: string;
   on: "forge" | "github";
+  /** Their name on GitHub when it differs, so search still finds them by it. */
+  aka?: string;
 }
 
 export interface Project {
@@ -53,7 +55,7 @@ export interface Project {
 const GH = "https://github.com";
 /** OpenRAC's own git server (Forgejo). */
 export const FORGE = "https://git.openrac.dev";
-const fj = (login: string): Maintainer => ({ login, on: "forge" });
+const fj = (login: string, aka?: string): Maintainer => ({ login, on: "forge", ...(aka && { aka }) });
 const gh = (login: string): Maintainer => ({ login, on: "github" });
 
 export const PROJECTS: readonly Project[] = [
@@ -69,7 +71,7 @@ export const PROJECTS: readonly Project[] = [
     category: "mainline",
     platform: "PlayStation 2",
     tag: "RaC1",
-    maintainers: [fj("Lynder063"), fj("keros")],
+    maintainers: [fj("Lynder063"), fj("keros", "Veradictus")],
     region: "PAL",
     contributing: `${FORGE}/OpenRAC/rac1-decomp/src/branch/main/CONTRIBUTING.md`,
     guide: { label: "From assembly to a match", url: `${FORGE}/OpenRAC/rac1-decomp/src/branch/main/docs/contributing/workflow.md` },
@@ -104,7 +106,7 @@ export const PROJECTS: readonly Project[] = [
     category: "mainline",
     platform: "PlayStation 2",
     tag: "GC",
-    maintainers: [fj("llesieur99"), fj("Lynder063"), fj("keros")],
+    maintainers: [fj("llesieur99"), fj("Lynder063"), fj("keros", "Veradictus")],
     contributing: `${FORGE}/OpenRAC/rac2-decomp/src/branch/master/CONTRIBUTING.md`,
     guide: { label: "Start here", url: `${FORGE}/OpenRAC/rac2-decomp/src/branch/master/README.md` },
   },
@@ -120,7 +122,7 @@ export const PROJECTS: readonly Project[] = [
     category: "mainline",
     platform: "PlayStation 2",
     tag: "UYA",
-    maintainers: [fj("Lynder063"), fj("keros")],
+    maintainers: [fj("Lynder063"), fj("keros", "Veradictus")],
     region: "PAL",
     contributing: `${FORGE}/OpenRAC/rac3-decomp/src/branch/master/CONTRIBUTING.md`,
     guide: { label: "Start here", url: `${FORGE}/OpenRAC/rac3-decomp/src/branch/master/docs/wiki/Home.md` },
