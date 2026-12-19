@@ -146,6 +146,7 @@ function checkSetting(i: number, s: unknown, errors: string[], keys: ReadonlySet
   else where = `setting ${key}`;
   if (!isStr(s.name) || !s.name) errors.push(`${where}: no name`);
   if ("description" in s && !isStr(s.description)) errors.push(`${where}: description is not text`);
+  if ("section" in s && !isStr(s.section)) errors.push(`${where}: section is not text`);
   const kind = s.type;
   if (!isStr(kind) || !SETTING_TYPES.includes(kind)) {
     errors.push(`${where}: type must be one of ${[...SETTING_TYPES].sort().join(", ")}`);
@@ -362,6 +363,11 @@ export function checkManifest(m: unknown, t: Tables): string[] {
   if (assets !== undefined && assets !== null) {
     const ok = isStr(assets) && assets && !assets.includes("\\") && !assets.includes(":");
     if (!ok || (assets as string).startsWith("/") || (assets as string).split("/").some((part) => part === "" || part === "." || part === "..")) errors.push('assets: a folder inside the mod, with / ("assets")');
+  }
+  const touch = m.touch;
+  if (touch !== undefined && touch !== null) {
+    const ok = isStr(touch) && touch.endsWith(".json") && !touch.includes("\\") && !touch.includes(":");
+    if (!ok || (touch as string).startsWith("/") || (touch as string).split("/").some((part) => part === "" || part === "." || part === "..")) errors.push('touch: a .json file inside the mod, with / ("touch.json")');
   }
   if (isStr(mid)) {
     for (const name of ["requires", "conflicts"]) {
